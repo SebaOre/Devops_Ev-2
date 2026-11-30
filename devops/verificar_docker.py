@@ -106,8 +106,8 @@ def main():
         docker(
             "exec", users, "python", "-c",
             "from pathlib import Path; "
-            "assert not Path('/app/backend/.env').exists(); "
-            "assert not Path('/app/backend/microservicio.db').exists(); "
+            "assert not Path('/app/services/usuarios/.env').exists(); "
+            "assert not Path('/app/services/usuarios/microservicio.db').exists(); "
             "assert Path('/data/microservicio.db').exists()",
         )
         assert request(stats_base, "/stats")[1]["total_users"] == 0

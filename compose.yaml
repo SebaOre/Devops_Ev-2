@@ -23,7 +23,7 @@ services:
     image: ${USUARIOS_IMAGE:-ep2-usuarios:local}
     build:
       context: .
-      dockerfile: backend/Dockerfile
+      dockerfile: services/usuarios/Dockerfile
     user: "10001:10001"
     environment:
       DATABASE_URL: sqlite:////data/microservicio.db
@@ -45,7 +45,7 @@ services:
     image: ${ESTADISTICAS_IMAGE:-ep2-estadisticas:local}
     build:
       context: .
-      dockerfile: estadisticas/Dockerfile
+      dockerfile: services/estadisticas/Dockerfile
     user: "10001:10001"
     environment:
       USERS_SERVICE_URL: http://usuarios:8000

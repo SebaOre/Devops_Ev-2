@@ -11,7 +11,7 @@ def manifest():
     revision = "a" * 40
     return {
         "schema_version": 1, "revision": revision, "tag": revision,
-        "source": "https://github.com/SebaOre/Devops_Ev-1",
+        "source": "https://github.com/SebaOre/Devops_Ev-2",
         "working_tree_dirty": False,
         "archive": {"file": "images.tar.gz", "sha256": hashlib.sha256(b"image-data").hexdigest()},
         "images": {

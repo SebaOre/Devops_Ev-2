@@ -23,8 +23,7 @@ aws ecr get-login-password --region "$AWS_REGION" \
   | docker login --username AWS --password-stdin "$ECR_REGISTRY"
 
 for servicio in usuarios estadisticas; do
-  origen="$RAIZ/backend"
-  [[ "$servicio" == "estadisticas" ]] && origen="$RAIZ/estadisticas"
+  origen="$RAIZ/services/$servicio"
   imagen="$ECR_REGISTRY/devops-ep3/$servicio:$IMAGE_TAG"
   info "Construyendo $imagen"
   docker build \

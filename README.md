@@ -37,24 +37,32 @@ conservan en [`docs/evidencias/EP3/`](docs/evidencias/EP3/).
 
 ## Organización según la pauta
 
-El repositorio se agrupa en siete carpetas. La interfaz pertenece al servicio
-de usuarios y la automatización y sus configuraciones están reunidas en `devops/`.
+Los dos microservicios están reunidos en `services/`, cada uno con su código,
+dependencias y Dockerfile. La interfaz está en `frontend/`, fuera de los servicios.
+Usuarios sigue sirviendo esa interfaz para conservar las rutas `/` y `/static`.
 
 ```text
-.github/        Pipeline de Actions y Dependabot                    (puntos 2 y 3)
-backend/        Usuarios: código, frontend y Dockerfile              (punto 1)
-estadisticas/   Estadísticas: código y Dockerfile                    (punto 1)
-tests/          Pruebas automatizadas                               (punto 2)
-devops/         Automatización, Nginx y configuración de SonarQube   (puntos 2 a 4)
-docs/           Manual, guía EP3 y evidencias                        (punto 5 y EP3)
-k8s/            Cluster EKS, Istio, Kiali y CloudWatch               (EP3)
-README.md       Informe principal                                   (punto 5)
-compose.yaml    Orquestación de los contenedores                     (punto 4)
+.github/                 Pipeline de Actions y Dependabot
+services/
+  usuarios/              API de usuarios, dependencias y Dockerfile
+  estadisticas/          API de estadísticas, dependencias y Dockerfile
+frontend/                Interfaz HTML/JavaScript
+tests/                   Pruebas de ambos servicios y artefactos
+devops/                  Automatización local, Nginx y SonarQube
+docs/                    Manual, guías y evidencias históricas
+k8s/                     Manifiestos y scripts de EP3
+README.md                Informe principal
+compose.yaml             Orquestación local
 ```
 
-La [revisión de esta estructura en Actions](https://github.com/SebaOre/Devops_Ev-1/actions/workflows/CI.yml?query=branch%3Acodex%2Fordenar-estructura)
-registra las comprobaciones de la reorganización. La configuración local del
-editor y los archivos temporales están excluidos de GitHub.
+Los dos Dockerfile utilizan la raíz del repositorio como contexto de construcción;
+usuarios necesita copiar también `frontend/`. Compose, los scripts locales y la
+publicación de EP3 usan ese mismo contexto. Kubernetes consume las imágenes por
+nombre y no depende de la ubicación del código fuente.
+
+La configuración local del editor y los archivos temporales están excluidos de Git.
+Las evidencias de `docs/evidencias/` conservan sus rutas y bytes originales: describen
+ejecuciones anteriores y no certifican esta reorganización.
 
 ## Qué revisar primero
 
@@ -79,8 +87,8 @@ se presentan como nuevas ejecuciones del código.
 
 | Microservicio | Qué hace | Código y Dockerfile |
 | --- | --- | --- |
-| **Usuarios** | Crear, listar, consultar, actualizar y eliminar usuarios; sirve la interfaz web y guarda SQLite. | [Código](backend/app) · [Dockerfile](backend/Dockerfile) |
-| **Estadísticas** | Consulta usuarios por HTTP y calcula totales y dominios de correo. Tiene su propia API y no accede directamente a SQLite. | [Código](estadisticas/app) · [Dockerfile](estadisticas/Dockerfile) |
+| **Usuarios** | Crear, listar, consultar, actualizar y eliminar usuarios; sirve la interfaz web y guarda SQLite. | [Código](services/usuarios/app) · [Dockerfile](services/usuarios/Dockerfile) |
+| **Estadísticas** | Consulta usuarios por HTTP y calcula totales y dominios de correo. Tiene su propia API y no accede directamente a SQLite. | [Código](services/estadisticas/app) · [Dockerfile](services/estadisticas/Dockerfile) |
 
 Nginx es el proxy de entrada. Por eso Compose muestra **tres contenedores**:
 dos microservicios y el proxy.

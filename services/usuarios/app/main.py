@@ -9,8 +9,8 @@ from fastapi.staticfiles import StaticFiles
 from .database import get_db, init_db
 from .routers import users
 
-BACKEND_DIR = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = BACKEND_DIR / "frontend"
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
 
 @asynccontextmanager

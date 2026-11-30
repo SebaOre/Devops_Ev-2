@@ -96,7 +96,7 @@ def configure_project(base, password):
 
 def prepare_scan_context(destination):
     """Copia solo fuentes y configuracion, sin caches, bases ni credenciales."""
-    for folder in ("backend/app", "estadisticas/app", "backend/frontend", "tests"):
+    for folder in ("services/usuarios/app", "services/estadisticas/app", "frontend", "tests"):
         shutil.copytree(
             ROOT / folder, destination / folder,
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
@@ -105,9 +105,9 @@ def prepare_scan_context(destination):
         "sonar-project.properties", ".coveragerc", "pytest.ini",
         "requirements-test.txt", "requirements-security.txt",
         "requirements-ci.lock",
-        "backend/requirements.txt", "estadisticas/requirements.txt",
-        "backend/requirements.lock", "estadisticas/requirements.lock",
-        "backend/Dockerfile", "estadisticas/Dockerfile", "estadisticas/__init__.py",
+        "services/usuarios/requirements.txt", "services/estadisticas/requirements.txt",
+        "services/usuarios/requirements.lock", "services/estadisticas/requirements.lock",
+        "services/usuarios/Dockerfile", "services/estadisticas/Dockerfile", "services/estadisticas/__init__.py",
         "reports/coverage.xml",
     ):
         target = destination / filename

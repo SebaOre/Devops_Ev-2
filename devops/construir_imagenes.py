@@ -38,7 +38,7 @@ def main():
         if revision != base_commit or dirty:
             raise RuntimeError("El checkout no coincide con el commit o tiene cambios sin registrar")
         tag = revision
-    repository = os.getenv("GITHUB_REPOSITORY", "SebaOre/Devops_Ev-1")
+    repository = os.getenv("GITHUB_REPOSITORY", "SebaOre/Devops_Ev-2")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
         raise RuntimeError("Nombre de repositorio invalido")
     source = f"https://github.com/{repository}"
@@ -57,8 +57,8 @@ def main():
         "images": {},
     }
     for service, dockerfile in (
-        ("usuarios", "backend/Dockerfile"),
-        ("estadisticas", "estadisticas/Dockerfile"),
+        ("usuarios", "services/usuarios/Dockerfile"),
+        ("estadisticas", "services/estadisticas/Dockerfile"),
     ):
         reference = f"ep2-{service}:{tag}"
         print(f"Construyendo {reference}...", flush=True)

@@ -79,6 +79,11 @@ El script crea los repositorios `devops-ep3/usuarios` y `devops-ep3/estadisticas
 compila para `linux/amd64`, autentica Docker contra ECR y publica las imagenes
 con la etiqueta del commit (`IMAGE_TAG`).
 
+Los Dockerfile están en `services/usuarios/Dockerfile` y
+`services/estadisticas/Dockerfile`. Ambas imágenes se construyen con la raíz
+del repositorio como contexto; la de usuarios incluye también `frontend/`.
+Los nombres de las imágenes y de los servicios Kubernetes se mantienen.
+
 ## 4. Instalar Istio (IE2)
 
 ```bash
