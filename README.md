@@ -26,8 +26,8 @@ después de un fallo temporal de enrutamiento.
 | --- | --- | --- |
 | [IE1 · EKS — 20%](#ie1) | Configuración reproducible, roles existentes, dos nodos y stacks completos. | Verificado mediante registros y captura de la consola EKS. |
 | [IE2 · Istio — 20%](#ie2) | Inyección automática, proxies y aplicaciones `2/2`. | Verificado en los cuatro pods. |
-| [IE3 · Malla — 20%](#ie3) | Kiali + Prometheus, tráfico, rutas, latencias y errores. | APIs y resultados registrados; captura de interfaz pendiente. |
-| [IE4 · CloudWatch — 15%](#ie4) | CPU, memoria, agentes y logs. | Series y eventos conservados; captura de consola pendiente. |
+| [IE3 · Malla — 20%](#ie3) | Kiali + Prometheus, tráfico, rutas, latencias y errores. | Registros de API y capturas de Kiali incorporados. |
+| [IE4 · CloudWatch — 15%](#ie4) | CPU, memoria, agentes y logs. | Series, eventos y capturas del dashboard incorporados. |
 | [IE5 · Arquitectura — 15%](#ie5) | Diagrama, funciones y análisis de decisiones. | Documentado en este informe. |
 | [IE6 · Operación responsable — 10%](#ie6) | Inventario y procedimiento de retiro. | Limpieza final pendiente. |
 
@@ -106,6 +106,11 @@ El inventario registró dos balanceadores y ningún NAT Gateway en la VPC del pr
 preexistente `LabEksClusterRole`. La captura acredita el estado del plano de
 control; la disponibilidad de los nodos se documenta por separado.
 
+![Dos nodos t3.medium preparados y grupo workers activo](docs/evidencias/EP3/2026-11-30/capturas/02-eks-nodos-preparados.png)
+
+**Captura 2.** Los dos nodos `t3.medium` figuran como **Preparado** y el grupo
+`workers` aparece **Activo**, con tamaño deseado de dos nodos.
+
 **Evidencias:** [estados de AWS e inventario](docs/evidencias/EP3/2026-11-30/infraestructura.json),
 [aprovisionamiento final](docs/evidencias/EP3/2026-11-30/cluster-final-check.log)
 y [lectura posterior de nodos y pods](docs/evidencias/EP3/2026-11-30/readme/estado-y-metricas.json).
@@ -130,6 +135,27 @@ El namespace `devops-ep3` tiene `istio-injection=enabled`. Se desplegaron
 Istio utiliza sidecars nativos: `istio-proxy` aparece en `initContainers` con
 `restartPolicy: Always`. La columna `2/2` considera la aplicación y ese proxy.
 El verificador contempla tanto este formato como los sidecars tradicionales.
+
+![Cuatro pods del namespace devops-ep3 en ejecución](docs/evidencias/EP3/2026-11-30/capturas/03-pods-devops-ep3-ejecucion.png)
+
+**Captura 3.** La consola filtrada por `devops-ep3` muestra usuarios, dos réplicas
+de estadísticas y el generador de tráfico en ejecución. Esta vista muestra el
+estado de los pods; los conteos `2/2` de la tabla proceden del registro de verificación.
+
+<details>
+<summary>Capturas 4 y 5: aplicación usuarios y sidecar nativo de Istio</summary>
+
+![Contenedor usuarios con imagen de ECR, puerto 8000 y estado en ejecución](docs/evidencias/EP3/2026-11-30/capturas/04a-usuarios-contenedor-ejecucion.png)
+
+**Captura 4.** El contenedor `usuarios` ejecuta la imagen publicada en ECR,
+expone `8000/TCP` y utiliza SQLite en `/data`.
+
+![Sidecar istio-proxy 1.32.0 en ejecución dentro de los contenedores init](docs/evidencias/EP3/2026-11-30/capturas/04b-usuarios-istio-proxy-ejecucion.png)
+
+**Captura 5.** `istio-proxy`, imagen `istio/proxyv2:1.32.0`, figura **En ejecución**
+dentro de los contenedores init del mismo pod, conforme al formato de sidecar nativo.
+
+</details>
 
 La [PeerAuthentication](k8s/istio/peerauthentication.yaml) establece mTLS `STRICT`;
 los [DestinationRule](k8s/istio/destinationrule.yaml) definen políticas de
@@ -163,7 +189,31 @@ Se instalaron Kiali y Prometheus desde los manifiestos de Istio 1.32.0. Kiali
 se expuso por LoadBalancer, puerto público 80 y destino 20001. El generador
 consulta ambas API e inserta un usuario cada veinte iteraciones.
 
+<details>
+<summary>Captura 6: exposición de Kiali mediante LoadBalancer</summary>
+
+![Servicio kiali de tipo LoadBalancer en istio-system, puerto 80 hacia 20001](docs/evidencias/EP3/2026-11-30/capturas/10-kiali-loadbalancer-puerto80.png)
+
+**Captura 6.** El servicio `kiali` pertenece a `istio-system`, es de tipo
+`LoadBalancer` y publica HTTP en el puerto **80** hacia el puerto **20001**.
+La consola muestra el nombre DNS asignado por AWS.
+
+</details>
+
 ### Grafo y dependencias
+
+![Interfaz de Kiali con tasas de tráfico, tiempos de respuesta y errores](docs/evidencias/EP3/2026-11-30/capturas/06-kiali-tasas-latencias-errores.png)
+
+**Captura 7.** Grafo real de Kiali para `devops-ep3`, ventana de cinco minutos
+del 30 de noviembre de 2026, de 16:21:43 a 16:26:43 en la interfaz. Se distinguen
+el generador, estadísticas, usuarios y el ingress. Las conexiones muestran tasas,
+tiempos de respuesta y errores; el resumen registra **2,75 solicitudes/s**,
+**99,75% de éxito** y **0,25% de error**. La conexión naranja señala errores
+en esa ventana; la imagen no identifica su código HTTP ni acredita por sí sola
+su causa. Esta captura y la prueba controlada siguiente corresponden a ventanas distintas.
+
+<details>
+<summary>Figura 1: grafo reconstruido del registro de API de la prueba controlada</summary>
 
 ![Grafo elaborado con los nodos y tasas devueltos por Kiali](docs/evidencias/EP3/2026-11-30/figuras/01-malla-observada.png)
 
@@ -171,7 +221,10 @@ consulta ambas API e inserta un usuario cada veinte iteraciones.
 interfaz. La ventana de 600 segundos contiene seis nodos y siete conexiones.
 Los nodos `Service` y `Workload` se muestran por separado.
 
-Se observa la dependencia `estadisticas → usuarios`, el tráfico del generador
+</details>
+
+En el registro de API de esa prueba controlada se observa la dependencia
+`estadisticas → usuarios`, el tráfico del generador
 y las solicitudes del ingress. La entrada hacia estadísticas registró 5,0% de
 5xx en esa ventana; el tráfico interno del generador hacia estadísticas conservó
 respuestas 200. Las banderas de Envoy `FI` y `DI,FI` identifican la inyección
@@ -259,10 +312,25 @@ Se registraron los grupos `/aws/containerinsights/devops-ep3/application`,
 
 ### Recursos de los nodos
 
+![Dashboard real de CloudWatch con CPU y memoria de los dos nodos](docs/evidencias/EP3/2026-11-30/capturas/07-cloudwatch-dashboard-cpu-memoria-nodos.png)
+
+**Captura 8.** Dashboard `DevOps-EP3-devops-ep3` en CloudWatch, intervalo de una
+hora y zona horaria UTC. Los gráficos de CPU y memoria distinguen los dos nodos;
+en la parte inferior se ven las curvas de las aplicaciones. Los datos de ambas
+aplicaciones se presentan completos en la figura 5 y en sus registros enlazados.
+
+<details>
+<summary>Figura 4: series conservadas de recursos de nodos</summary>
+
 ![CPU y memoria de los dos nodos, separadas por NodeName](docs/evidencias/EP3/2026-11-30/figuras/04-cloudwatch-nodos.png)
 
 **Figura 4.** Series de CloudWatch con `Average` y períodos de 60 segundos.
 Se muestran los nodos por separado; no se suma el agregado del clúster.
+
+</details>
+
+Los siguientes rangos corresponden a esa consulta conservada, cuya ventana
+es distinta de la captura manual:
 
 | Nodo | CPU: mínimo–máximo | Memoria: mínimo–máximo |
 | --- | ---: | ---: |
@@ -296,6 +364,14 @@ y [lectura original de nodos](docs/evidencias/EP3/2026-11-30/observabilidad.json
 Se conserva además un [gráfico generado directamente por AWS](docs/evidencias/EP3/2026-11-30/cloudwatch-metricas.png).
 
 ### Logs correlacionados con las solicitudes
+
+![CloudWatch con reinicios, red de los nodos y logs HTTP de la aplicación](docs/evidencias/EP3/2026-11-30/capturas/09-cloudwatch-logs-reinicios-red.png)
+
+**Captura 9.** El dashboard muestra cero reinicios en las series visibles,
+tráfico de red de ambos nodos y eventos recientes del namespace `devops-ep3`.
+Los logs incluyen solicitudes a `/users/` y `/` con respuesta HTTP 200.
+Esta lectura de interfaz complementa los eventos conservados por API que se
+describen a continuación.
 
 La lectura conservó treinta eventos de CloudWatch Logs. Entre ellos aparecen
 registros de Envoy del pod de estadísticas con solicitudes hacia usuarios y
@@ -439,8 +515,8 @@ error HTTP con saturación de nodos ni confundir disponibilidad con latencia.
 
 Los límites son explícitos: carga de demostración, muestras breves, SQLite
 efímero y ausencia de trazas distribuidas. La limpieza IE6 sigue pendiente.
-Las figuras de datos se complementan con la captura real de la consola EKS.
-Las capturas de las interfaces de Kiali y CloudWatch aún deben incorporarse.
+Las figuras de datos se complementan con nueve capturas reales de EKS, Kiali
+y CloudWatch, vinculadas a cada resultado y conservadas sin modificaciones.
 La evaluación no se presenta como completamente cerrada.
 
 ### Procedencia y herramientas utilizadas

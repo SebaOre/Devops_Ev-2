@@ -24,8 +24,7 @@ corresponde a una version del verificador que no contaba los sidecars nativos
 de Istio: ese defecto se corrigio y la verificacion posterior aprobo. No es una
 evidencia de entrega aprobada.
 
-**Pendiente:** capturas de la interfaz de Kiali y de la consola, y la limpieza
-verificable del indicador IE6. El analisis tecnico y las conclusiones se
+**Pendiente:** limpieza verificable del indicador IE6. El analisis tecnico y las conclusiones se
 encuentran en el README actualizado. Los recursos siguen
 activos y consumen saldo del laboratorio. SQLite usa `emptyDir` en esta
 demostracion; sus datos se pierden al recrear el pod de usuarios.
@@ -43,24 +42,30 @@ El grafico de CloudWatch se obtuvo por API; no se presenta como captura del nave
 | Archivo | Indicador | Contenido comprobado |
 | --- | --- | --- |
 | [01-eks-cluster-activo.png](2026-11-30/capturas/01-eks-cluster-activo.png) | IE1 | Consola EKS: devops-ep3 Activo, Kubernetes 1.36, plataforma eks.19 y rol existente del Lab. |
+| [02-eks-nodos-preparados.png](2026-11-30/capturas/02-eks-nodos-preparados.png) | IE1 | Dos nodos t3.medium preparados y grupo workers activo. |
+| [03-pods-devops-ep3-ejecucion.png](2026-11-30/capturas/03-pods-devops-ep3-ejecucion.png) | IE2 | Cuatro pods del namespace devops-ep3 en ejecucion. |
+| [04a-usuarios-contenedor-ejecucion.png](2026-11-30/capturas/04a-usuarios-contenedor-ejecucion.png) | IE2 | Aplicacion usuarios ejecutando la imagen de ECR, puerto 8000 y SQLite en /data. |
+| [04b-usuarios-istio-proxy-ejecucion.png](2026-11-30/capturas/04b-usuarios-istio-proxy-ejecucion.png) | IE2 | istio-proxy 1.32.0 en ejecucion como sidecar nativo del pod. |
+| [10-kiali-loadbalancer-puerto80.png](2026-11-30/capturas/10-kiali-loadbalancer-puerto80.png) | IE3 | Servicio Kiali de tipo LoadBalancer, puerto 80 y destino 20001. |
+| [06-kiali-tasas-latencias-errores.png](2026-11-30/capturas/06-kiali-tasas-latencias-errores.png) | IE3 | Grafo de Kiali con tasas, tiempos de respuesta y errores en una ventana de cinco minutos. |
+| [07-cloudwatch-dashboard-cpu-memoria-nodos.png](2026-11-30/capturas/07-cloudwatch-dashboard-cpu-memoria-nodos.png) | IE4 | CPU y memoria de los dos nodos y vista parcial de recursos de aplicaciones. |
+| [09-cloudwatch-logs-reinicios-red.png](2026-11-30/capturas/09-cloudwatch-logs-reinicios-red.png) | IE4 | Reinicios, red de nodos y logs HTTP recibidos en CloudWatch. |
 
-La imagen fue proporcionada por el integrante durante la recoleccion manual de
-capturas y se conserva sin modificaciones. No muestra el estado de los nodos.
+Las nueve imagenes fueron proporcionadas por el integrante durante la recoleccion
+manual y se conservan sin modificaciones. Sus hashes figuran en
+[capturas/SHA256SUMS.txt](2026-11-30/capturas/SHA256SUMS.txt). La numeracion de los
+archivos conserva el orden de recoleccion; los pies del README siguen el orden de lectura.
 
-## Capturas de interfaz pendientes
+La tabla de pods de la consola muestra el estado de ejecucion, no la columna
+`2/2`. Ese conteo se acredita mediante el JSON de verificacion y se complementa
+con las capturas de la aplicacion y su proxy. Las ventanas de las capturas
+manuales son distintas de las consultas de API y de la prueba de fallo; sus
+porcentajes y tiempos no deben equipararse.
 
-| Archivo sugerido | Indicador | Contenido |
-| --- | --- | --- |
-| `eks-nodos.png` | IE1 | Nodos del cluster en estado Ready. |
-| `pods-2-2.png` | IE2 | `kubectl get pods` con todos los pods en `2/2`. |
-| `kiali-grafo.png` | IE3 | Grafo de la malla con trafico real. |
-| `kiali-latencias.png` | IE3 | Latencia y tasa de error por ruta. |
-| `cloudwatch-dashboard.png` | IE4 | CPU y memoria de nodos y pods. |
-| `cloudwatch-logs.png` | IE4 | Logs de la aplicacion en CloudWatch Logs. |
-| `limpieza-consola.png` | IE6 | Consola sin cluster, balanceadores ni volumenes. |
+## Cierre pendiente
 
-Las capturas deben corresponder a una ejecucion real del procedimiento descrito
-en `docs/EP3_GUIA_DESPLIEGUE.md`.
+IE6 permanece pendiente: aun no se ha ejecutado ni acreditado el retiro final
+de los recursos. El procedimiento esta descrito en `docs/EP3_GUIA_DESPLIEGUE.md`.
 
 ## Figuras incorporadas al informe
 

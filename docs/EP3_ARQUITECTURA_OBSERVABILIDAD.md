@@ -136,3 +136,6 @@ recuperacion de latencia y explicitan el alcance de la demostracion.
 Los datos originales se conservan en `docs/evidencias/EP3/2026-11-30/`.
 Las figuras son visualizaciones de esos datos; no se presentan como capturas
 de las interfaces de Kiali o de la consola AWS.
+El informe incorpora ademas nueve capturas reales de EKS, Kiali y CloudWatch,
+conservadas sin modificaciones en `docs/evidencias/EP3/2026-11-30/capturas/`.
+Los pies distinguen las ventanas de las capturas de las consultas de API.
