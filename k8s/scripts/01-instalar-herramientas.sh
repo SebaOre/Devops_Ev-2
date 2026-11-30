@@ -18,7 +18,9 @@ descomprimir() {
   local archivo="$1"
   local destino="$2"
   local python_bin=python3
-  command -v python3 >/dev/null 2>&1 || python_bin=python
+  if ! python3 -c "import sys" >/dev/null 2>&1; then
+    python_bin=python
+  fi
   "$python_bin" - "$archivo" "$destino" <<'PY'
 import sys
 import zipfile

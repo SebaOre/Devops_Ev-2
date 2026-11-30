@@ -19,7 +19,7 @@ export ISTIO_VERSION="${ISTIO_VERSION:-1.24.3}"
 export IMAGE_TAG="${IMAGE_TAG:-$(git -C "$RAIZ" rev-parse --short HEAD 2>/dev/null || echo latest)}"
 export TMP_EP3="$RAIZ/tmp/ep3"
 
-if command -v python3 >/dev/null 2>&1; then
+if command -v python3 >/dev/null 2>&1 && python3 -c "import sys" >/dev/null 2>&1; then
   export PYTHON=python3
 else
   export PYTHON=python
