@@ -9,6 +9,10 @@ requerir_comando kubectl
 requerir_comando istioctl
 
 info "Version de Istio: $ISTIO_VERSION"
+version_instalada="$(istioctl version --remote=false | sed -E 's/^client version:[[:space:]]*//;s/\r$//')"
+[[ "$version_instalada" == "$ISTIO_VERSION" ]] \
+  || fallar "istioctl $version_instalada no coincide con ISTIO_VERSION=$ISTIO_VERSION."
+istioctl x precheck
 istioctl install \
   --set profile=demo \
   --set meshConfig.accessLogFile=/dev/stdout \

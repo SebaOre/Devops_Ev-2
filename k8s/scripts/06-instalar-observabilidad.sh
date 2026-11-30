@@ -17,7 +17,7 @@ kubectl apply -f "${ADDONS}/prometheus.yaml"
 info "Instalando Kiali..."
 kubectl apply -f "${ADDONS}/kiali.yaml"
 
-kubectl -n istio-system rollout status deployment/prometheus --timeout=300s || true
+kubectl -n istio-system rollout status deployment/prometheus --timeout=300s
 kubectl -n istio-system rollout status deployment/kiali --timeout=300s
 
 info "Exponiendo Kiali con un Service LoadBalancer (IE3)..."
@@ -38,8 +38,8 @@ curl -fsSL \
   | sed "s/{{cluster_name}}/${ClusterName}/;s/{{region_name}}/${Region}/;s/{{http_server_toggle}}/\"${FluentBitHttpServer}\"/;s/{{http_server_port}}/\"${FluentBitHttpPort}\"/;s/{{read_from_head}}/\"${FluentBitReadFromHead}\"/;s/{{read_from_tail}}/\"${FluentBitReadFromTail}\"/" \
   | kubectl apply -f -
 
-kubectl -n amazon-cloudwatch rollout status daemonset/cloudwatch-agent --timeout=300s || true
-kubectl -n amazon-cloudwatch rollout status daemonset/fluent-bit --timeout=300s || true
+kubectl -n amazon-cloudwatch rollout status daemonset/cloudwatch-agent --timeout=300s
+kubectl -n amazon-cloudwatch rollout status daemonset/fluent-bit --timeout=300s
 
 info "Creando dashboard de CloudWatch..."
 renderizar "k8s/observability/cloudwatch" "tmp/ep3/cloudwatch"

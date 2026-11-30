@@ -3,7 +3,10 @@
 # Funciona en Linux, macOS y Git Bash de Windows.
 set -euo pipefail
 
-BIN="$HOME/.local/bin"
+source "$(dirname "$0")/comun.sh"
+
+BIN="${EP3_BIN_DIR:-$HOME/.local/bin}"
+EKSCTL_VERSION="${EKSCTL_VERSION:-0.232.0}"
 mkdir -p "$BIN"
 
 sistema="$(uname -s)"
@@ -37,17 +40,17 @@ instalar_eksctl() {
   echo "Descargando eksctl..."
   case "$sistema" in
     MINGW*|MSYS*|CYGWIN*)
-      url="https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Windows_${arq}.zip"
+      url="https://github.com/eksctl-io/eksctl/releases/download/v${EKSCTL_VERSION}/eksctl_Windows_${arq}.zip"
       archivo="$(mktemp --suffix=.zip)"
       curl -fsSL "$url" -o "$archivo"
       descomprimir "$archivo" "$BIN"
       ;;
     Darwin)
-      url="https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Darwin_${arq}.tar.gz"
+      url="https://github.com/eksctl-io/eksctl/releases/download/v${EKSCTL_VERSION}/eksctl_Darwin_${arq}.tar.gz"
       curl -fsSL "$url" | tar -xz -C "$BIN" eksctl
       ;;
     *)
-      url="https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Linux_${arq}.tar.gz"
+      url="https://github.com/eksctl-io/eksctl/releases/download/v${EKSCTL_VERSION}/eksctl_Linux_${arq}.tar.gz"
       curl -fsSL "$url" | tar -xz -C "$BIN" eksctl
       ;;
   esac
@@ -55,7 +58,7 @@ instalar_eksctl() {
 }
 
 instalar_istioctl() {
-  local version="${ISTIO_VERSION:-1.24.3}"
+  local version="${ISTIO_VERSION:-1.32.0}"
   if command -v istioctl >/dev/null 2>&1; then
     echo "istioctl ya instalado: $(istioctl version --remote=false 2>/dev/null | head -n 1)"
     return

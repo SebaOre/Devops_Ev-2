@@ -11,7 +11,7 @@ kind: ClusterConfig
 metadata:
   name: ${CLUSTER_NAME}
   region: ${AWS_REGION}
-  version: "1.32"
+  version: "${EKS_VERSION}"
   tags:
     proyecto: devops-ep3
     asignatura: DOY0101
@@ -22,12 +22,17 @@ iam:
   serviceRoleARN: ${LAB_CLUSTER_ROLE_ARN}
   withOIDC: false
 
+vpc:
+  # Los nodos usan subredes publicas; no se necesita un NAT Gateway.
+  nat:
+    gateway: Disable
+
 managedNodeGroups:
   - name: workers
     instanceType: t3.medium
     desiredCapacity: 2
     minSize: 2
-    maxSize: 3
+    maxSize: 2
     volumeSize: 20
     volumeType: gp3
     privateNetworking: false

@@ -15,7 +15,9 @@ fi
 export AWS_REGION="${AWS_REGION:-us-east-1}"
 export CLUSTER_NAME="${CLUSTER_NAME:-devops-ep3}"
 export NAMESPACE="${NAMESPACE:-devops-ep3}"
-export ISTIO_VERSION="${ISTIO_VERSION:-1.24.3}"
+export EKS_VERSION="${EKS_VERSION:-1.36}"
+export ISTIO_VERSION="${ISTIO_VERSION:-1.32.0}"
+export EKSCTL_VERSION="${EKSCTL_VERSION:-0.232.0}"
 export IMAGE_TAG="${IMAGE_TAG:-$(git -C "$RAIZ" rev-parse --short HEAD 2>/dev/null || echo latest)}"
 export TMP_EP3="$RAIZ/tmp/ep3"
 

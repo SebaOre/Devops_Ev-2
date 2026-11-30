@@ -1,6 +1,6 @@
 # EP3 - Arquitectura de observabilidad
 
-Este documento responde al indicador **IE5**: describe la arquitectura desplegada,
+Este documento responde al indicador **IE5**: describe la arquitectura objetivo,
 que muestra cada herramienta y como se complementan la malla de servicios y la
 observabilidad de infraestructura.
 
@@ -39,13 +39,13 @@ flowchart LR
 La malla responde **que pasa entre servicios**. CloudWatch responde **que pasa en
 la infraestructura que sostiene esos servicios**.
 
-## 2. Componentes desplegados
+## 2. Componentes previstos
 
 | Componente | Version o imagen | Namespace | Funcion |
 | --- | --- | --- | --- |
-| Cluster EKS | Kubernetes 1.32 | - | Orquestacion de los microservicios y de la malla. |
-| Nodos administrados | 2 a 3 instancias `t3.medium` | - | Capacidad de computo. |
-| istiod | Perfil `demo` de Istio 1.24.3 | `istio-system` | Plano de control: entrega configuracion a los sidecars. |
+| Cluster EKS | Kubernetes 1.36 | - | Orquestacion de los microservicios y de la malla. |
+| Nodos administrados | 2 instancias `t3.medium` | - | Capacidad de computo, en subredes publicas sin NAT Gateway. |
+| istiod | Perfil `demo` de Istio 1.32.0 | `istio-system` | Plano de control: entrega configuracion a los sidecars. |
 | Ingress gateway | `istio-ingressgateway` | `istio-system` | Punto de entrada publico con `Service` tipo LoadBalancer. |
 | Sidecars Envoy | Inyectados por el namespace | `devops-ep3` | Proxy de cada pod: aplica rutas, mTLS, reintentos y genera metricas. |
 | Prometheus | Addon de Istio | `istio-system` | Almacena las metricas de la malla. |
