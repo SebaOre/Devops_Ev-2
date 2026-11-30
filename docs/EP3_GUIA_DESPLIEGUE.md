@@ -56,6 +56,9 @@ El instalador admite `EP3_BIN_DIR` para guardar las herramientas en otra carpeta
 Antes de instalar observabilidad, comprobar que el rol de nodos tenga
 `CloudWatchAgentServerPolicy` o permisos equivalentes para metricas y logs.
 Los roles especificos de EKS del Learner Lab pueden incluir solamente EKS y ECR.
+Si el laboratorio impide adjuntar politicas y `LabRole` ya tiene esos permisos,
+se puede indicar su ARN en `LAB_NODE_ROLE_ARN`. Validar previamente sus permisos
+de EKS, red, ECR y CloudWatch; no crear un rol nuevo ni ampliar sus politicas.
 
 ## 2. Crear el cluster EKS (IE1)
 
@@ -72,6 +75,8 @@ ese mismo rol para el plano de control y para los nodos.
 
 El grupo tiene dos nodos `t3.medium` como minimo y maximo. Usa subredes publicas
 y desactiva el NAT Gateway, que no se necesita para esos nodos.
+El paso 2 tambien puede reanudarse si ya existe el plano de control y falta
+el grupo `workers`; espera a que ambos esten activos antes de consultar nodos.
 
 Verificacion:
 
@@ -176,7 +181,7 @@ opcional, observar el aumento de errores y luego retirarlo:
 ```bash
 kubectl apply -f k8s/istio/opcional-fallo.yaml
 # observar 5 minutos en Kiali
-kubectl delete -f k8s/istio/opcional-fallo.yaml
+kubectl apply -f k8s/istio/virtualservice.yaml
 ```
 
 En CloudWatch revisar el dashboard `DevOps-EP3-devops-ep3`:

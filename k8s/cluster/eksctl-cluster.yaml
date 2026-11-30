@@ -22,6 +22,9 @@ iam:
   serviceRoleARN: ${LAB_CLUSTER_ROLE_ARN}
   withOIDC: false
 
+autoModeConfig:
+  enabled: false
+
 vpc:
   # Los nodos usan subredes publicas; no se necesita un NAT Gateway.
   nat:

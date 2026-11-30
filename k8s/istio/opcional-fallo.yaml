@@ -4,13 +4,14 @@
 # No forma parte del despliegue normal. Se aplica a proposito durante una
 # ventana de observacion y luego se retira:
 #   kubectl apply -f k8s/istio/opcional-fallo.yaml
-#   kubectl delete -f k8s/istio/opcional-fallo.yaml
+#   kubectl apply -f k8s/istio/virtualservice.yaml
 #
 # Inyecta 15% de respuestas 500 y 800 ms de latencia en /stats.
 apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
-  name: devops-ep3-fallo-controlado
+  # Reemplaza la ruta normal; no crea dos VirtualService con hosts en conflicto.
+  name: devops-ep3
   namespace: devops-ep3
   labels:
     app.kubernetes.io/part-of: devops-ep3

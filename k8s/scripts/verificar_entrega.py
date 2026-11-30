@@ -3,8 +3,8 @@
 Uso:
     python k8s/scripts/verificar_entrega.py
 
-Devuelve codigo 1 si algun pod del namespace no esta 2/2 o si el cluster no
-responde, para que la evidencia no se genere en un estado incompleto.
+Devuelve codigo 1 si faltan aplicaciones, nodos Ready, pods 2/2, hosts publicos
+o recursos de CloudWatch. Guarda tambien los estados incompletos como diagnostico.
 """
 
 from __future__ import annotations
@@ -52,15 +52,19 @@ def pods_por_estado(namespace: str) -> tuple[list[dict], bool]:
         return [], False
 
     pods = []
-    completos = True
-    for item in datos.get("items", []):
+    items = datos.get("items", [])
+    aplicaciones = {item.get("metadata", {}).get("labels", {}).get("app") for item in items}
+    completos = {"usuarios", "estadisticas"}.issubset(aplicaciones)
+    for item in items:
         nombre = item.get("metadata", {}).get("name", "?")
         estado = item.get("status", {}).get("phase", "?")
         contenedores = item.get("status", {}).get("containerStatuses") or []
         listos = sum(1 for c in contenedores if c.get("ready"))
         total = len(contenedores)
         reinicios = sum(int(c.get("restartCount", 0)) for c in contenedores)
-        if listos != total or total < 2:
+        sidecar = any(c.get("name") == "istio-proxy" for c in contenedores)
+        eliminandose = item.get("metadata", {}).get("deletionTimestamp")
+        if listos != total or total != 2 or estado != "Running" or not sidecar or eliminandose:
             completos = False
         pods.append(
             {
@@ -120,6 +124,17 @@ def main() -> int:
                 }
             )
 
+    nodos_completos = len(resumen_nodos) >= 2 and all(n["estado"] == "True" for n in resumen_nodos)
+    grupos_requeridos = {
+        f"/aws/containerinsights/{cluster}/application",
+        f"/aws/containerinsights/{cluster}/performance",
+    }
+    cloudwatch_presente = grupos_requeridos.issubset(grupos or []) and (
+        f"DevOps-EP3-{cluster}" in (paneles or [])
+    )
+    entrega_completa = bool(
+        pods_completos and nodos_completos and version and kiali and ingress and cloudwatch_presente
+    )
     evidencia = {
         "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "cuenta_aws": cuenta,
@@ -130,6 +145,10 @@ def main() -> int:
         "nodos": resumen_nodos,
         "pods": pods,
         "pods_completos_2_2": pods_completos,
+        "nodos_completos": nodos_completos,
+        "cloudwatch_recursos_presentes": cloudwatch_presente,
+        "verificacion_basica_completa": entrega_completa,
+        "alcance": "Estado de recursos; las pruebas HTTP, grafo, metricas y logs reales requieren evidencia adicional.",
         "kiali_url": f"http://{kiali}/kiali/" if kiali else None,
         "aplicacion_url": f"http://{ingress}/" if ingress else None,
         "log_groups_cloudwatch": grupos or [],
@@ -149,7 +168,7 @@ def main() -> int:
     print(f"  Log groups:       {len(evidencia['log_groups_cloudwatch'])}")
     print(f"  Dashboards:       {len(evidencia['dashboards_cloudwatch'])}")
 
-    return 0 if pods_completos else 1
+    return 0 if entrega_completa else 1
 
 
 if __name__ == "__main__":
