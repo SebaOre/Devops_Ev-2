@@ -43,7 +43,7 @@ la infraestructura que sostiene esos servicios**.
 
 | Componente | Version o imagen | Namespace | Funcion |
 | --- | --- | --- | --- |
-| Cluster EKS | Kubernetes 1.31 | - | Orquestacion de los microservicios y de la malla. |
+| Cluster EKS | Kubernetes 1.32 | - | Orquestacion de los microservicios y de la malla. |
 | Nodos administrados | 2 a 3 instancias `t3.medium` | - | Capacidad de computo. |
 | istiod | Perfil `demo` de Istio 1.24.3 | `istio-system` | Plano de control: entrega configuracion a los sidecars. |
 | Ingress gateway | `istio-ingressgateway` | `istio-system` | Punto de entrada publico con `Service` tipo LoadBalancer. |

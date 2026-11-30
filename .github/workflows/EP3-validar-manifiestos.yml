@@ -67,7 +67,7 @@ jobs:
 
       - name: Validar esquemas de Kubernetes
         run: |
-          kubeconform -strict -summary -ignore-missing-schemas -kubernetes-version 1.31.0 \
+          kubeconform -strict -summary -ignore-missing-schemas -kubernetes-version 1.32.0 \
             tmp/render/ebs.yaml tmp/render/efimero.yaml \
             k8s/istio k8s/observability/loadgenerator.yaml
 
