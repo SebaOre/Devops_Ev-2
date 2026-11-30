@@ -38,11 +38,20 @@ El grafico de CloudWatch se obtuvo por API; no se presenta como captura del nave
 | `verificacion-<fecha>.json` | `k8s/scripts/08-verificar-entrega.sh` |
 | `limpieza-<fecha>.log` | `k8s/scripts/99-limpiar.sh` |
 
+## Capturas de interfaz incorporadas
+
+| Archivo | Indicador | Contenido comprobado |
+| --- | --- | --- |
+| [01-eks-cluster-activo.png](2026-11-30/capturas/01-eks-cluster-activo.png) | IE1 | Consola EKS: devops-ep3 Activo, Kubernetes 1.36, plataforma eks.19 y rol existente del Lab. |
+
+La imagen fue proporcionada por el integrante durante la recoleccion manual de
+capturas y se conserva sin modificaciones. No muestra el estado de los nodos.
+
 ## Capturas de interfaz pendientes
 
 | Archivo sugerido | Indicador | Contenido |
 | --- | --- | --- |
-| `eks-cluster.png` | IE1 | Salida de `eksctl get cluster` y nodos `Ready`. |
+| `eks-nodos.png` | IE1 | Nodos del cluster en estado Ready. |
 | `pods-2-2.png` | IE2 | `kubectl get pods` con todos los pods en `2/2`. |
 | `kiali-grafo.png` | IE3 | Grafo de la malla con trafico real. |
 | `kiali-latencias.png` | IE3 | Latencia y tasa de error por ruta. |

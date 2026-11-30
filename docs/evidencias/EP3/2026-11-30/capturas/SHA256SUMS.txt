@@ -1,0 +1,1 @@
+51172f271e87512e97b354b3a2358af0c034b11a3e9c3f548ca26c9a4d7380fa  01-eks-cluster-activo.png

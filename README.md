@@ -24,7 +24,7 @@ después de un fallo temporal de enrutamiento.
 
 | Indicador | Implementación y evidencia | Estado documentado |
 | --- | --- | --- |
-| [IE1 · EKS — 20%](#ie1) | Configuración reproducible, roles existentes, dos nodos y stacks completos. | Verificado mediante AWS y Kubernetes. |
+| [IE1 · EKS — 20%](#ie1) | Configuración reproducible, roles existentes, dos nodos y stacks completos. | Verificado mediante registros y captura de la consola EKS. |
 | [IE2 · Istio — 20%](#ie2) | Inyección automática, proxies y aplicaciones `2/2`. | Verificado en los cuatro pods. |
 | [IE3 · Malla — 20%](#ie3) | Kiali + Prometheus, tráfico, rutas, latencias y errores. | APIs y resultados registrados; captura de interfaz pendiente. |
 | [IE4 · CloudWatch — 15%](#ie4) | CPU, memoria, agentes y logs. | Series y eventos conservados; captura de consola pendiente. |
@@ -98,6 +98,13 @@ Los complementos `vpc-cni`, `kube-proxy`, `coredns` y `metrics-server` quedaron
 `ACTIVE`. Los stacks `eksctl-devops-ep3-cluster` y
 `eksctl-devops-ep3-nodegroup-workers` finalizaron en `CREATE_COMPLETE`.
 El inventario registró dos balanceadores y ningún NAT Gateway en la VPC del proyecto.
+
+![Consola AWS: clúster devops-ep3 activo y Kubernetes 1.36](docs/evidencias/EP3/2026-11-30/capturas/01-eks-cluster-activo.png)
+
+**Captura 1.** Información del clúster en la consola de Amazon EKS: nombre
+`devops-ep3`, estado **Activo**, Kubernetes **1.36**, plataforma `eks.19` y rol
+preexistente `LabEksClusterRole`. La captura acredita el estado del plano de
+control; la disponibilidad de los nodos se documenta por separado.
 
 **Evidencias:** [estados de AWS e inventario](docs/evidencias/EP3/2026-11-30/infraestructura.json),
 [aprovisionamiento final](docs/evidencias/EP3/2026-11-30/cluster-final-check.log)
@@ -432,8 +439,8 @@ error HTTP con saturación de nodos ni confundir disponibilidad con latencia.
 
 Los límites son explícitos: carga de demostración, muestras breves, SQLite
 efímero y ausencia de trazas distribuidas. La limpieza IE6 sigue pendiente.
-Las figuras se obtuvieron de datos de las API y **no sustituyen las capturas
-de las interfaces de Kiali y de la consola AWS**, que aún deben incorporarse.
+Las figuras de datos se complementan con la captura real de la consola EKS.
+Las capturas de las interfaces de Kiali y CloudWatch aún deben incorporarse.
 La evaluación no se presenta como completamente cerrada.
 
 ### Procedencia y herramientas utilizadas
