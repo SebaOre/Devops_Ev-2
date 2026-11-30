@@ -129,13 +129,12 @@ El detalle de los comandos esta en la guia de despliegue.
 ## 8. Resultados y conclusiones tecnicas
 
 El [informe principal](../README.md) contiene los resultados de solicitudes,
-latencias, errores, CPU, memoria y logs, sus figuras y el analisis de la prueba
+latencias, errores, CPU, memoria y logs, sus capturas y el analisis de la prueba
 de fallo. Las conclusiones diferencian recuperacion de disponibilidad de
 recuperacion de latencia y explicitan el alcance de la demostracion.
 
 Los datos originales se conservan en `docs/evidencias/EP3/2026-11-30/`.
-Las figuras son visualizaciones de esos datos; no se presentan como capturas
-de las interfaces de Kiali o de la consola AWS.
-El informe incorpora ademas nueve capturas reales de EKS, Kiali y CloudWatch,
-conservadas sin modificaciones en `docs/evidencias/EP3/2026-11-30/capturas/`.
+El informe utiliza once capturas reales de EKS, CloudFormation, Kiali y CloudWatch,
+proporcionadas durante la recoleccion manual y conservadas sin modificaciones en
+`docs/evidencias/EP3/2026-11-30/capturas/`.
 Los pies distinguen las ventanas de las capturas de las consultas de API.

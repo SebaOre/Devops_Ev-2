@@ -14,7 +14,6 @@ Imagenes publicadas con la etiqueta `7de8254b2d11284b3ed90fa38a31e13eb97d9023`.
 | Grafo de Kiali, series Prometheus, CPU/memoria de nodos y pods y eventos de logs | [Observabilidad antes del fallo](2026-11-30/observabilidad-antes-del-fallo.json) |
 | Nueva lectura despues de restaurar la ruta: seis nodos en el grafo y datos de CPU, memoria y logs | [Observabilidad posterior](2026-11-30/observabilidad.json) |
 | Fallo temporal: 25 HTTP 500 de 160 solicitudes; ruta restaurada y 40 HTTP 200 posteriores | [Prueba controlada](2026-11-30/fallo-controlado.json) |
-| Grafico generado por la API de CloudWatch con metricas reales | [CPU y memoria](2026-11-30/cloudwatch-metricas-antes-del-fallo.png) |
 | 67 pruebas aprobadas; cobertura de los servicios 99,60% | [JUnit local](2026-11-30/pytest-local.xml) y [cobertura](2026-11-30/coverage-local.xml) |
 
 Se reutilizo `LabRole` para los nodos despues de comprobar sus permisos. El
@@ -28,7 +27,6 @@ evidencia de entrega aprobada.
 encuentran en el README actualizado. Los recursos siguen
 activos y consumen saldo del laboratorio. SQLite usa `emptyDir` en esta
 demostracion; sus datos se pierden al recrear el pod de usuarios.
-El grafico de CloudWatch se obtuvo por API; no se presenta como captura del navegador.
 
 ## Generadas por los scripts
 
@@ -51,7 +49,10 @@ El grafico de CloudWatch se obtuvo por API; no se presenta como captura del nave
 | [07-cloudwatch-dashboard-cpu-memoria-nodos.png](2026-11-30/capturas/07-cloudwatch-dashboard-cpu-memoria-nodos.png) | IE4 | CPU y memoria de los dos nodos y vista parcial de recursos de aplicaciones. |
 | [09-cloudwatch-logs-reinicios-red.png](2026-11-30/capturas/09-cloudwatch-logs-reinicios-red.png) | IE4 | Reinicios, red de nodos y logs HTTP recibidos en CloudWatch. |
 
-Las nueve imagenes fueron proporcionadas por el integrante durante la recoleccion
+| [11-cloudformation-pilas-completas.png](2026-11-30/capturas/11-cloudformation-pilas-completas.png) | IE1 | Pilas del cluster y del grupo de nodos en CREATE_COMPLETE. |
+| [08-cloudwatch-cpu-memoria-pods.png](2026-11-30/capturas/08-cloudwatch-cpu-memoria-pods.png) | IE4 | CPU y memoria de estadisticas, generador-trafico y usuarios con sus leyendas. |
+
+Las once imagenes fueron proporcionadas por el integrante durante la recoleccion
 manual y se conservan sin modificaciones. Sus hashes figuran en
 [capturas/SHA256SUMS.txt](2026-11-30/capturas/SHA256SUMS.txt). La numeracion de los
 archivos conserva el orden de recoleccion; los pies del README siguen el orden de lectura.
@@ -67,16 +68,9 @@ porcentajes y tiempos no deben equipararse.
 IE6 permanece pendiente: aun no se ha ejecutado ni acreditado el retiro final
 de los recursos. El procedimiento esta descrito en `docs/EP3_GUIA_DESPLIEGUE.md`.
 
-## Figuras incorporadas al informe
+## Procedencia de las imagenes
 
-El README contiene cinco figuras trazables a los registros de la ejecucion:
-
-1. [Malla observada](2026-11-30/figuras/01-malla-observada.png), representada desde el JSON de Kiali.
-2. [Solicitudes y latencia](2026-11-30/figuras/02-prometheus-trafico-latencia.png), desde Prometheus.
-3. [Fallo y recuperacion](2026-11-30/figuras/03-fallo-y-recuperacion.png), desde las muestras HTTP.
-4. [Recursos de nodos](2026-11-30/figuras/04-cloudwatch-nodos.png), desde CloudWatch.
-5. [Recursos de aplicaciones](2026-11-30/figuras/05-cloudwatch-aplicaciones.png), desde consultas explicitas de ambas API.
-
-La [lectura adicional](2026-11-30/readme/estado-y-metricas.json) conserva el estado
-de nodos y pods y las series de CPU y memoria de usuarios y estadisticas. Las
-figuras son graficos de datos y no capturas de las consolas.
+El README utiliza exclusivamente las capturas de interfaz proporcionadas durante
+la recoleccion manual. Se retiraron las cinco visualizaciones reconstruidas;
+los JSON y logs originales permanecen disponibles como respaldo. Los conteos de
+la prueba HTTP y de las pruebas locales remiten a sus registros originales.
