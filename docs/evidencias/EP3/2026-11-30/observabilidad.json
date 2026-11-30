@@ -1,0 +1,1681 @@
+{
+  "date": "2026-11-30T18:07:08.193279+00:00",
+  "metrics": {
+    "node_cpu_utilization": [
+      {
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-002bf4d98a7deafb9"
+          },
+          {
+            "Name": "NodeName",
+            "Value": "ip-192-168-7-140.ec2.internal"
+          },
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 7.748382104331662,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 6.117898462630016,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 7.3841967677488505,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 6.746421905245091,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 6.52913586662343,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 6.543962889157924,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 6.720461124965574,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0bb36b3d7e2e1ed58"
+          },
+          {
+            "Name": "NodeName",
+            "Value": "ip-192-168-35-164.ec2.internal"
+          },
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 6.455482300614006,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 6.566133361400671,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 6.023324400395287,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 6.23779960033553,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 6.434356963155991,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 5.9273528707519905,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 6.1463761574383495,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 7.101932202472834,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 6.342015912015343,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 6.703760584072069,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 6.49211075279031,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 6.48174641488971,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 6.235657879954957,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 6.433418641201962,
+            "Unit": "Percent"
+          }
+        ]
+      }
+    ],
+    "node_memory_utilization": [
+      {
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-002bf4d98a7deafb9"
+          },
+          {
+            "Name": "NodeName",
+            "Value": "ip-192-168-7-140.ec2.internal"
+          },
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 29.302529728716863,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 28.012358917800366,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 29.541744444546282,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 28.63234154443701,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 28.662281572727284,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 28.589366401789068,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 29.07869237435626,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 26.18418412913725,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 24.7065621509216,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 23.812537119305595,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 24.90931911192807,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 24.27329755372294,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 24.296312661124965,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 24.23729826354952,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 24.540670063283695,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 22.720082878905185,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0bb36b3d7e2e1ed58"
+          },
+          {
+            "Name": "NodeName",
+            "Value": "ip-192-168-35-164.ec2.internal"
+          },
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 20.110594573126335,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 19.61271532081082,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 20.276893779309855,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 19.914253563008867,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 19.930343749522642,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 19.885230125309967,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 20.00264775221113,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 19.25598162867312,
+            "Unit": "Percent"
+          }
+        ]
+      }
+    ],
+    "pod_cpu_utilization": [
+      {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Service",
+            "Value": "istio-egressgateway"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "istio-system"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 0.12360754462808195,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 0.12438557282007441,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 0.1182453851677465,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 0.12377105155459726,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 0.13379542353716953,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 0.11727039986108997,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 0.11838622168278991,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "PodName",
+            "Value": "istio-egressgateway"
+          },
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "istio-system"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 0.12360754462808195,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 0.12438557282007441,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 0.1182453851677465,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 0.12377105155459726,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 0.13379542353716953,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 0.11727039986108997,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 0.11838622168278991,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Service",
+            "Value": "istio-ingressgateway"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "istio-system"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 0.2650627621795219,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 0.128202404806495,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 0.1963249450814478,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 0.16093319581293636,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 0.13716940701412375,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 0.14516176745395246,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 0.1479996478577264,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Service",
+            "Value": "metrics-server"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "kube-system"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 0.12827035759897393,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 0.15807295893944381,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 0.11721397302358755,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 0.13405390202146789,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 0.12830450842190633,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 0.12787880369312446,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 0.12815516041046804,
+            "Unit": "Percent"
+          }
+        ]
+      }
+    ],
+    "pod_memory_utilization": [
+      {
+        "dimensions": [
+          {
+            "Name": "PodName",
+            "Value": "usuarios"
+          },
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "devops-ep3"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 2.3693357081682307,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 2.333285470022801,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 2.3733073445740827,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 2.351717936419193,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 2.3283973021386752,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 2.2966242108918564,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 2.362818150989396,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 2.2902084905439413,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "PodName",
+            "Value": "fluent-bit"
+          },
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "amazon-cloudwatch"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 0.8154066814245542,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 0.8080744206795468,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 0.8042555485425991,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 0.8057830935394706,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 0.8069542230063524,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 0.80216789216056,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 0.8089400408981569,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 0.7982980899929473,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Service",
+            "Value": "istiod-revision-tag-default"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "istio-system"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 1.212163798432324,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 1.1337494386244695,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 1.1409798536197393,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 1.1343604596099854,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 1.1360916857356134,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 1.1951570476688023,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Service",
+            "Value": "prometheus"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "istio-system"
+          }
+        ],
+        "datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 7.3308261105561,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 6.294127171797716,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 7.504254233611653,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 6.862478525158281,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 6.958816167207929,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 6.939059822009587,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 7.217278044081091,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 4.859857245130417,
+            "Unit": "Percent"
+          }
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "istio_requests": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "200",
+            "source_workload": "estadisticas"
+          },
+          "value": [
+            1796062030.932,
+            "2.952380952380952"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "200",
+            "source_workload": "generador-trafico"
+          },
+          "value": [
+            1796062030.932,
+            "1.8095238095238093"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "estadisticas",
+            "response_code": "200",
+            "source_workload": "generador-trafico"
+          },
+          "value": [
+            1796062030.932,
+            "0.9047619047619047"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "201",
+            "source_workload": "generador-trafico"
+          },
+          "value": [
+            1796062030.932,
+            "0.047619047619047616"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "200",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796062030.932,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "201",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796062030.932,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "estadisticas",
+            "response_code": "200",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796062030.932,
+            "1.6666666666666665"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "204",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796062030.932,
+            "0"
+          ]
+        }
+      ]
+    }
+  },
+  "istio_latency_p95_ms": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "destination_workload": "usuarios"
+          },
+          "value": [
+            1796062034.346,
+            "7.342224223493451"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "estadisticas"
+          },
+          "value": [
+            1796062034.346,
+            "21.933193126857752"
+          ]
+        }
+      ]
+    }
+  },
+  "kiali_graph": {
+    "timestamp": 1796062004,
+    "duration": 600,
+    "graphType": "workload",
+    "elements": {
+      "nodes": [
+        {
+          "data": {
+            "id": "86507c577c1bc7049cf58ab2d7c74d2f289e3beba3d16459179cc1318f53a9a5",
+            "nodeType": "service",
+            "cluster": "Kubernetes",
+            "namespace": "devops-ep3",
+            "app": "estadisticas",
+            "service": "estadisticas",
+            "destServices": [
+              {
+                "cluster": "Kubernetes",
+                "namespace": "devops-ep3",
+                "name": "estadisticas"
+              }
+            ],
+            "labels": {
+              "app.kubernetes.io/part-of": "devops-ep3"
+            },
+            "traffic": [
+              {
+                "protocol": "http",
+                "rates": {
+                  "httpIn": "1.51",
+                  "httpIn5xx": "0.03",
+                  "httpOut": "1.48"
+                }
+              }
+            ],
+            "healthData": {
+              "requests": {
+                "healthAnnotations": {},
+                "inbound": {
+                  "http": {
+                    "200": 1.4769999999999999,
+                    "500": 0.03
+                  }
+                },
+                "outbound": {
+                  "http": {
+                    "200": 1.4769999999999999
+                  }
+                }
+              },
+              "status": {
+                "errorRatio": 1.9907100199071004,
+                "status": "Degraded",
+                "totalRequestRate": 2.984
+              }
+            },
+            "hasCB": true,
+            "hasRequestRouting": true,
+            "hasRequestTimeout": true,
+            "hasVS": {
+              "hostnames": [
+                "*"
+              ]
+            },
+            "isInjected": true
+          }
+        },
+        {
+          "data": {
+            "id": "828f956249d956af273f1eb541c3a01eb7299abd562c1ff773ae02556f8c54fa",
+            "nodeType": "workload",
+            "cluster": "Kubernetes",
+            "namespace": "devops-ep3",
+            "workload": "estadisticas",
+            "app": "estadisticas",
+            "version": "v1",
+            "destServices": [
+              {
+                "cluster": "Kubernetes",
+                "namespace": "devops-ep3",
+                "name": "estadisticas"
+              }
+            ],
+            "traffic": [
+              {
+                "protocol": "http",
+                "rates": {
+                  "httpIn": "1.48",
+                  "httpOut": "1.51"
+                }
+              }
+            ],
+            "healthData": {
+              "requests": {
+                "healthAnnotations": {},
+                "inbound": {
+                  "http": {
+                    "200": 1.4769999999999999
+                  }
+                },
+                "outbound": {
+                  "http": {
+                    "200": 1.511
+                  }
+                }
+              },
+              "status": {
+                "status": "Healthy",
+                "totalRequestRate": 2.9879999999999995
+              },
+              "workloadStatus": {
+                "availableReplicas": 2,
+                "currentReplicas": 2,
+                "desiredReplicas": 2,
+                "name": "estadisticas",
+                "syncedProxies": 2
+              }
+            },
+            "hasCB": true
+          }
+        },
+        {
+          "data": {
+            "id": "ff1911a70c37a1628090b3e6576c55d6d8f1be645241a440ba12ab797e304163",
+            "nodeType": "workload",
+            "cluster": "Kubernetes",
+            "namespace": "devops-ep3",
+            "workload": "generador-trafico",
+            "app": "generador-trafico",
+            "version": "latest",
+            "traffic": [
+              {
+                "protocol": "http",
+                "rates": {
+                  "httpOut": "2.75"
+                }
+              }
+            ],
+            "healthData": {
+              "requests": {
+                "healthAnnotations": {},
+                "inbound": {},
+                "outbound": {
+                  "http": {
+                    "200": 2.709,
+                    "201": 0.044
+                  }
+                }
+              },
+              "status": {
+                "status": "Healthy",
+                "totalRequestRate": 2.753
+              },
+              "workloadStatus": {
+                "availableReplicas": 1,
+                "currentReplicas": 1,
+                "desiredReplicas": 1,
+                "name": "generador-trafico",
+                "syncedProxies": 1
+              }
+            },
+            "isRoot": true
+          }
+        },
+        {
+          "data": {
+            "id": "05366d554d5835764ce796c7ff972585b5869e3a7b4dcb61c42d9dab25da93b0",
+            "nodeType": "service",
+            "cluster": "Kubernetes",
+            "namespace": "devops-ep3",
+            "app": "usuarios",
+            "service": "usuarios",
+            "destServices": [
+              {
+                "cluster": "Kubernetes",
+                "namespace": "devops-ep3",
+                "name": "usuarios"
+              }
+            ],
+            "labels": {
+              "app.kubernetes.io/part-of": "devops-ep3"
+            },
+            "traffic": [
+              {
+                "protocol": "http",
+                "rates": {
+                  "httpIn": "3.38",
+                  "httpOut": "3.38"
+                }
+              }
+            ],
+            "healthData": {
+              "requests": {
+                "healthAnnotations": {},
+                "inbound": {
+                  "http": {
+                    "200": 3.3339999999999996,
+                    "201": 0.047,
+                    "204": 0.003
+                  }
+                },
+                "outbound": {
+                  "http": {
+                    "200": 3.334,
+                    "201": 0.047,
+                    "204": 0.003
+                  }
+                }
+              },
+              "status": {
+                "status": "Healthy",
+                "totalRequestRate": 6.767999999999999
+              }
+            },
+            "hasCB": true,
+            "hasRequestRouting": true,
+            "hasRequestTimeout": true,
+            "hasVS": {
+              "hostnames": [
+                "*"
+              ]
+            },
+            "isInjected": true
+          }
+        },
+        {
+          "data": {
+            "id": "eeb6e3ab11244e04bc38d7c9984fe49404406dd5fdbe327eef635bdd83ccb3d9",
+            "nodeType": "workload",
+            "cluster": "Kubernetes",
+            "namespace": "devops-ep3",
+            "workload": "usuarios",
+            "app": "usuarios",
+            "version": "v1",
+            "destServices": [
+              {
+                "cluster": "Kubernetes",
+                "namespace": "devops-ep3",
+                "name": "usuarios"
+              }
+            ],
+            "traffic": [
+              {
+                "protocol": "http",
+                "rates": {
+                  "httpIn": "3.38"
+                }
+              }
+            ],
+            "healthData": {
+              "requests": {
+                "healthAnnotations": {},
+                "inbound": {
+                  "http": {
+                    "200": 3.334,
+                    "201": 0.047,
+                    "204": 0.003
+                  }
+                },
+                "outbound": {}
+              },
+              "status": {
+                "status": "Healthy",
+                "totalRequestRate": 3.384
+              },
+              "workloadStatus": {
+                "availableReplicas": 1,
+                "currentReplicas": 1,
+                "desiredReplicas": 1,
+                "name": "usuarios",
+                "syncedProxies": 1
+              }
+            },
+            "hasCB": true
+          }
+        },
+        {
+          "data": {
+            "id": "fb2af2d28a813df08e9e0bfae5ba846c2c0276495482e1618a45ddea1f4db418",
+            "nodeType": "workload",
+            "cluster": "Kubernetes",
+            "namespace": "istio-system",
+            "workload": "istio-ingressgateway",
+            "app": "istio-ingressgateway",
+            "version": "latest",
+            "traffic": [
+              {
+                "protocol": "http",
+                "rates": {
+                  "httpOut": "0.63"
+                }
+              }
+            ],
+            "healthData": {
+              "requests": {
+                "healthAnnotations": {},
+                "inbound": {},
+                "outbound": {
+                  "http": {
+                    "200": 0.591,
+                    "201": 0.003,
+                    "204": 0.003,
+                    "500": 0.03
+                  }
+                }
+              },
+              "status": {
+                "errorRatio": 4.784688995215311,
+                "status": "Degraded",
+                "totalRequestRate": 0.627
+              },
+              "workloadStatus": {
+                "availableReplicas": 1,
+                "currentReplicas": 1,
+                "desiredReplicas": 1,
+                "name": "istio-ingressgateway",
+                "syncedProxies": -1
+              }
+            },
+            "isGateway": {
+              "ingressInfo": {
+                "hostnames": [
+                  "*"
+                ]
+              },
+              "egressInfo": {},
+              "gatewayAPIInfo": {}
+            },
+            "isOutside": true,
+            "isRoot": true
+          }
+        }
+      ],
+      "edges": [
+        {
+          "data": {
+            "id": "f7baa9501bf79eca5134555f61df84bc441eedcc77dae9d925547e0d981f80b5",
+            "source": "05366d554d5835764ce796c7ff972585b5869e3a7b4dcb61c42d9dab25da93b0",
+            "target": "eeb6e3ab11244e04bc38d7c9984fe49404406dd5fdbe327eef635bdd83ccb3d9",
+            "destPrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "healthStatus": "Healthy",
+            "isMTLS": "100",
+            "responseTime": "8",
+            "sourcePrincipal": "spiffe://cluster.local/ns/istio-system/sa/istio-ingressgateway-service-account",
+            "throughput": "16383",
+            "traffic": {
+              "protocol": "http",
+              "rates": {
+                "http": "3.38",
+                "httpPercentReq": "100.0"
+              },
+              "responses": {
+                "200": {
+                  "flags": {
+                    "-": "98.5"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "98.5"
+                  }
+                },
+                "201": {
+                  "flags": {
+                    "-": "1.4"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "1.4"
+                  }
+                },
+                "204": {
+                  "flags": {
+                    "-": "0.1"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "0.1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "id": "8f8c6d0ba849254959341ba1aa4daad356b3e3696c9ebecf2b0f952918bceb59",
+            "source": "828f956249d956af273f1eb541c3a01eb7299abd562c1ff773ae02556f8c54fa",
+            "target": "05366d554d5835764ce796c7ff972585b5869e3a7b4dcb61c42d9dab25da93b0",
+            "destPrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "healthStatus": "Healthy",
+            "isMTLS": "100",
+            "sourcePrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "traffic": {
+              "protocol": "http",
+              "rates": {
+                "http": "1.51",
+                "httpPercentReq": "100.0"
+              },
+              "responses": {
+                "200": {
+                  "flags": {
+                    "-": "100.0"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "100.0"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "id": "852c563f817db924bb6d30c6ff9f54f58cdd5e926beac5164a82e9da449790cd",
+            "source": "86507c577c1bc7049cf58ab2d7c74d2f289e3beba3d16459179cc1318f53a9a5",
+            "target": "828f956249d956af273f1eb541c3a01eb7299abd562c1ff773ae02556f8c54fa",
+            "destPrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "healthStatus": "Healthy",
+            "isMTLS": "100",
+            "responseTime": "20",
+            "sourcePrincipal": "spiffe://cluster.local/ns/istio-system/sa/istio-ingressgateway-service-account",
+            "throughput": "1396",
+            "traffic": {
+              "protocol": "http",
+              "rates": {
+                "http": "1.48",
+                "httpPercentReq": "100.0"
+              },
+              "responses": {
+                "200": {
+                  "flags": {
+                    "-": "100.0"
+                  },
+                  "hosts": {
+                    "estadisticas.devops-ep3.svc.cluster.local": "100.0"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "id": "fbfadb8a68cc85d6a8f64c7310409dc4f7b71fade1423e647228cba28d708104",
+            "source": "fb2af2d28a813df08e9e0bfae5ba846c2c0276495482e1618a45ddea1f4db418",
+            "target": "05366d554d5835764ce796c7ff972585b5869e3a7b4dcb61c42d9dab25da93b0",
+            "destPrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "healthStatus": "Healthy",
+            "isMTLS": "100",
+            "sourcePrincipal": "spiffe://cluster.local/ns/istio-system/sa/istio-ingressgateway-service-account",
+            "traffic": {
+              "protocol": "http",
+              "rates": {
+                "http": "0.02",
+                "httpPercentReq": "3.7"
+              },
+              "responses": {
+                "200": {
+                  "flags": {
+                    "-": "73.9"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "73.9"
+                  }
+                },
+                "201": {
+                  "flags": {
+                    "-": "13.0"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "13.0"
+                  }
+                },
+                "204": {
+                  "flags": {
+                    "-": "13.0"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "13.0"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "id": "fd009b76900f4b98600a14039996571d3e25a0163755020edc0f5dfb62c73a7a",
+            "source": "fb2af2d28a813df08e9e0bfae5ba846c2c0276495482e1618a45ddea1f4db418",
+            "target": "86507c577c1bc7049cf58ab2d7c74d2f289e3beba3d16459179cc1318f53a9a5",
+            "destPrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "healthStatus": "Degraded",
+            "isMTLS": "100",
+            "sourcePrincipal": "spiffe://cluster.local/ns/istio-system/sa/istio-ingressgateway-service-account",
+            "traffic": {
+              "protocol": "http",
+              "rates": {
+                "http": "0.60",
+                "http5xx": "0.03",
+                "httpPercentErr": "5.0",
+                "httpPercentReq": "96.3"
+              },
+              "responses": {
+                "200": {
+                  "flags": {
+                    "-": "95.0"
+                  },
+                  "hosts": {
+                    "estadisticas.devops-ep3.svc.cluster.local": "95.0"
+                  }
+                },
+                "500": {
+                  "flags": {
+                    "DI,FI": "1.0",
+                    "FI": "4.0"
+                  },
+                  "hosts": {
+                    "estadisticas.devops-ep3.svc.cluster.local": "5.0"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "id": "ee754e4d4a923c4e9ca7cd245ff5c79d021d9a20a98cf496d66680d048878a92",
+            "source": "ff1911a70c37a1628090b3e6576c55d6d8f1be645241a440ba12ab797e304163",
+            "target": "05366d554d5835764ce796c7ff972585b5869e3a7b4dcb61c42d9dab25da93b0",
+            "destPrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "healthStatus": "Healthy",
+            "isMTLS": "100",
+            "sourcePrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "traffic": {
+              "protocol": "http",
+              "rates": {
+                "http": "1.85",
+                "httpPercentReq": "67.2"
+              },
+              "responses": {
+                "200": {
+                  "flags": {
+                    "-": "97.6"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "97.6"
+                  }
+                },
+                "201": {
+                  "flags": {
+                    "-": "2.4"
+                  },
+                  "hosts": {
+                    "usuarios.devops-ep3.svc.cluster.local": "2.4"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "data": {
+            "id": "67b2aa4cf718f5f24e7e0ad1999d5d575d61310b37f2798d7c4c486865fa8ccd",
+            "source": "ff1911a70c37a1628090b3e6576c55d6d8f1be645241a440ba12ab797e304163",
+            "target": "86507c577c1bc7049cf58ab2d7c74d2f289e3beba3d16459179cc1318f53a9a5",
+            "destPrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "healthStatus": "Healthy",
+            "isMTLS": "100",
+            "sourcePrincipal": "spiffe://cluster.local/ns/devops-ep3/sa/default",
+            "traffic": {
+              "protocol": "http",
+              "rates": {
+                "http": "0.90",
+                "httpPercentReq": "32.8"
+              },
+              "responses": {
+                "200": {
+                  "flags": {
+                    "-": "100.0"
+                  },
+                  "hosts": {
+                    "estadisticas.devops-ep3.svc.cluster.local": "100.0"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "application_logs": {
+    "streams": [
+      {
+        "logStreamName": "ip-192-168-7-140.ec2.internal-application.var.log.containers.estadisticas-5dd7bbb97f-jt6xh_devops-ep3_istio-proxy-aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521.log",
+        "creationTime": 1796061677925,
+        "firstEventTimestamp": 1796061674048,
+        "lastEventTimestamp": 1796061676037,
+        "lastIngestionTime": 1796061677933,
+        "uploadSequenceToken": "49039859695083907932441788920576301424900512945297578348",
+        "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application:log-stream:ip-192-168-7-140.ec2.internal-application.var.log.containers.estadisticas-5dd7bbb97f-jt6xh_devops-ep3_istio-proxy-aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521.log",
+        "storedBytes": 0
+      },
+      {
+        "logStreamName": "ip-192-168-7-140.ec2.internal-application.var.log.containers.istio-ingressgateway-6f797d44bb-khc22_istio-system_istio-proxy-8f3e7c870f06b31ed486142f337a3f7dd5587f0c58174a4285ca92a5daa97916.log",
+        "creationTime": 1796061672958,
+        "firstEventTimestamp": 1796061672833,
+        "lastEventTimestamp": 1796061672833,
+        "lastIngestionTime": 1796061672966,
+        "uploadSequenceToken": "49039859695083901330166333856899161527887212200435800480",
+        "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application:log-stream:ip-192-168-7-140.ec2.internal-application.var.log.containers.istio-ingressgateway-6f797d44bb-khc22_istio-system_istio-proxy-8f3e7c870f06b31ed486142f337a3f7dd5587f0c58174a4285ca92a5daa97916.log",
+        "storedBytes": 0
+      },
+      {
+        "logStreamName": "ip-192-168-7-140.ec2.internal-application.var.log.containers.prometheus-84d94cc786-bmnzf_istio-system_prometheus-server-configmap-reload-a63250a5d7cee60ec9ec9c3431b4a3206d59fffd956d969571e2fe0cf77c1b9c.log",
+        "creationTime": 1796061652968,
+        "firstEventTimestamp": 1796061652341,
+        "lastEventTimestamp": 1796061652341,
+        "lastIngestionTime": 1796061652976,
+        "uploadSequenceToken": "49039859695083874758898698116430862500647737130709833987",
+        "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application:log-stream:ip-192-168-7-140.ec2.internal-application.var.log.containers.prometheus-84d94cc786-bmnzf_istio-system_prometheus-server-configmap-reload-a63250a5d7cee60ec9ec9c3431b4a3206d59fffd956d969571e2fe0cf77c1b9c.log",
+        "storedBytes": 0
+      },
+      {
+        "logStreamName": "ip-192-168-7-140.ec2.internal-application.var.log.containers.prometheus-84d94cc786-bmnzf_istio-system_prometheus-server-19ca1df312b9639e86bf088aba4370c8e14be17b8cabedd5d3e6ba57202a4b69.log",
+        "creationTime": 1796061652967,
+        "firstEventTimestamp": 1796061652336,
+        "lastEventTimestamp": 1796061652341,
+        "lastIngestionTime": 1796061652975,
+        "uploadSequenceToken": "49039859695083874757569470120645946917271342914823936453",
+        "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application:log-stream:ip-192-168-7-140.ec2.internal-application.var.log.containers.prometheus-84d94cc786-bmnzf_istio-system_prometheus-server-19ca1df312b9639e86bf088aba4370c8e14be17b8cabedd5d3e6ba57202a4b69.log",
+        "storedBytes": 0
+      },
+      {
+        "logStreamName": "ip-192-168-35-164.ec2.internal-application.var.log.containers.metrics-server-d8c969cfb-tn6kh_kube-system_metrics-server-c5ede698968e167c1674f19ecae98a8e601610b5fdc2c3acd51de618d1ff58db.log",
+        "creationTime": 1796061627233,
+        "firstEventTimestamp": 1796061622539,
+        "lastEventTimestamp": 1796061625098,
+        "lastIngestionTime": 1796061627241,
+        "uploadSequenceToken": "49039859695083840551216226591620873892950049507000342980",
+        "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application:log-stream:ip-192-168-35-164.ec2.internal-application.var.log.containers.metrics-server-d8c969cfb-tn6kh_kube-system_metrics-server-c5ede698968e167c1674f19ecae98a8e601610b5fdc2c3acd51de618d1ff58db.log",
+        "storedBytes": 0
+      }
+    ],
+    "events": [
+      {
+        "timestamp": 1796061964084,
+        "message": "{\"time\":\"2026-11-30T18:06:04.084584207Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.035Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"f0c165af-dea4-4ce0-b545-0ef0fcf84307\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36870 10.100.180.19:8000 192.168.5.115:53678 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061964084,
+        "message": "{\"time\":\"2026-11-30T18:06:04.084586997Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.032Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 10 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"7e2115d8-4cfb-4a2d-8e91-45778d525174\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086214178Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.286Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"f00dbfdb-87d3-4aab-b797-2ba005552e0a\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36870 10.100.180.19:8000 192.168.5.115:53686 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086262253Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.284Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"82fc073a-bae7-4644-810c-efd7e0122891\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086267561Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.326Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 4 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"767f6111-2ed4-4281-abda-c127d7ff7019\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36870 10.100.180.19:8000 192.168.5.115:53696 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086269884Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.323Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"fd0f39b4-f8e5-4c16-b35c-e5f556bea045\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52950 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086272132Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.557Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 4 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"42a38ba9-2602-40ac-9ed2-6b6eeab20ac6\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36872 10.100.180.19:8000 192.168.5.115:53700 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086274444Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.554Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"9b8427fc-7fe5-4682-ad97-6899ff5e0bcd\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086289015Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.855Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"7a7faecb-ad48-4397-9805-8dba3c8f40be\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36872 10.100.180.19:8000 192.168.5.115:53704 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086292324Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:04.852Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"956bee78-8821-4ca4-acff-c9159b29ca88\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086295524Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:05.016Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"a47a6030-c9b1-46be-bfde-361acdb94549\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36870 10.100.180.19:8000 192.168.5.115:53716 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061965086,
+        "message": "{\"time\":\"2026-11-30T18:06:05.086298358Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:05.014Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"99455002-3395-4717-acb2-cd602278963d\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061966077,
+        "message": "{\"time\":\"2026-11-30T18:06:06.07794445Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:05.612Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 6 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"5c719f4e-dfbb-45b5-b287-65e95730f54a\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36870 10.100.180.19:8000 192.168.5.115:53732 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061966077,
+        "message": "{\"time\":\"2026-11-30T18:06:06.077991065Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:05.609Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 10 10 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"b965f5fe-c395-4589-9608-a90ea28d2c71\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061966077,
+        "message": "{\"time\":\"2026-11-30T18:06:06.07799702Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:05.913Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"f2da34f4-a883-4850-bfe4-602cb3089bf8\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36872 10.100.180.19:8000 192.168.5.115:53740 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061966078,
+        "message": "{\"time\":\"2026-11-30T18:06:06.078000165Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:05.910Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"48632609-bab8-40d8-b16e-92554f8ccff1\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52950 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.080141525Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.152Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"17ba6e6a-df5f-4ab0-89ae-acdaca3675db\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36870 10.100.180.19:8000 192.168.5.115:53752 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.08018901Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.149Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"90863033-df10-4478-8c26-8e16bd5d86ae\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.080193906Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.217Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"314248e2-3021-41b3-a742-3fe2b4a87ae5\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36872 10.100.180.19:8000 192.168.5.115:53762 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.080206506Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.214Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"912a30e0-5287-4710-9d8c-eb394cde9d61\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.080209876Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.442Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"a11460a7-e2fa-4d82-8c36-ea2f0a3d3037\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36872 10.100.180.19:8000 192.168.5.115:53770 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.080212703Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.439Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"0b3fcba6-dd23-4daf-99fa-ffc5e7b4f9c3\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.080215667Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.535Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 5 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"e5e7822d-b079-4ee3-a537-dce11413b36f\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36872 10.100.180.19:8000 192.168.5.115:53780 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.08021856Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.532Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 9 9 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"6afffa98-5957-4f3c-81bc-5131d5d6a48e\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.080221465Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.724Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 7 6 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"58be1102-5f88-4f15-bdbd-10e717b4ea3e\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36872 10.100.180.19:8000 192.168.5.115:53796 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061967080,
+        "message": "{\"time\":\"2026-11-30T18:06:07.080224481Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:06.721Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 11 11 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"b847acb2-1ed0-4f82-acfe-5ba603420048\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061967921
+      },
+      {
+        "timestamp": 1796061969083,
+        "message": "{\"time\":\"2026-11-30T18:06:09.083702854Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:08.355Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 6 5 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"a653a6c5-8a5a-4a0e-8f64-93a7c2c6a74d\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36870 10.100.180.19:8000 192.168.5.115:53806 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061972921
+      },
+      {
+        "timestamp": 1796061969083,
+        "message": "{\"time\":\"2026-11-30T18:06:09.083749171Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:08.353Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 11 11 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"bd879fd2-6dbb-44c7-999c-d79c74d87fbf\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52964 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061972921
+      },
+      {
+        "timestamp": 1796061969083,
+        "message": "{\"time\":\"2026-11-30T18:06:09.083755367Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:08.360Z] \\\"GET /users/?skip=0&limit=100 HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 2252 7 6 \\\"-\\\" \\\"Python-urllib/3.11\\\" \\\"94b42804-4db8-48a9-ba6b-00f130c6c518\\\" \\\"usuarios:8000\\\" \\\"192.168.13.237:8000\\\" outbound|8000||usuarios.devops-ep3.svc.cluster.local 192.168.5.115:36872 10.100.180.19:8000 192.168.5.115:53822 - default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061972921
+      },
+      {
+        "timestamp": 1796061969083,
+        "message": "{\"time\":\"2026-11-30T18:06:09.083767804Z\",\"stream\":\"stdout\",\"_p\":\"F\",\"log\":\"[2026-11-30T18:06:08.357Z] \\\"GET /stats HTTP/1.1\\\" 200 - via_upstream - \\\"-\\\" 0 70 11 11 \\\"192.168.7.140\\\" \\\"Python-urllib/3.13\\\" \\\"588c94f3-ed97-445c-b59c-528af746caa3\\\" \\\"a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com\\\" \\\"192.168.5.115:8001\\\" inbound|8001|| 127.0.0.6:52950 192.168.5.115:8001 192.168.7.140:0 outbound_.8001_._.estadisticas.devops-ep3.svc.cluster.local default\",\"kubernetes\":{\"pod_name\":\"estadisticas-5dd7bbb97f-jt6xh\",\"namespace_name\":\"devops-ep3\",\"pod_id\":\"7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55\",\"host\":\"ip-192-168-7-140.ec2.internal\",\"pod_ip\":\"192.168.5.115\",\"container_name\":\"istio-proxy\",\"docker_id\":\"aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521\",\"container_hash\":\"docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0\",\"container_image\":\"docker.io/istio/proxyv2:1.32.0\"}}",
+        "ingestionTime": 1796061972921
+      }
+    ]
+  },
+  "status": "passed"
+}

@@ -8,6 +8,7 @@ on:
       - "feature/**"
       - "codex/**"
       - "refactor/**"
+      - "ep3/**"
 
   pull_request:
     branches:

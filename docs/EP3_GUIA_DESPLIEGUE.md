@@ -46,6 +46,20 @@ bash k8s/scripts/01-instalar-herramientas.sh
 El script instala `eksctl` e `istioctl` en `~/.local/bin` si faltan y muestra el
 estado de `aws`, `kubectl` y `docker`.
 
+La configuracion usa Kubernetes 1.36, Istio 1.32.0 y eksctl 0.232.0.
+Las variables `EKS_VERSION`, `ISTIO_VERSION` y `EKSCTL_VERSION` permiten fijarlas
+en `k8s/ep3.env`. Se verifico la compatibilidad el 30 de noviembre de 2026
+contra las [versiones de EKS](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)
+y la [matriz de soporte de Istio](https://istio.io/latest/docs/releases/supported-releases/).
+El instalador admite `EP3_BIN_DIR` para guardar las herramientas en otra carpeta.
+
+Antes de instalar observabilidad, comprobar que el rol de nodos tenga
+`CloudWatchAgentServerPolicy` o permisos equivalentes para metricas y logs.
+Los roles especificos de EKS del Learner Lab pueden incluir solamente EKS y ECR.
+Si el laboratorio impide adjuntar politicas y `LabRole` ya tiene esos permisos,
+se puede indicar su ARN en `LAB_NODE_ROLE_ARN`. Validar previamente sus permisos
+de EKS, red, ECR y CloudWatch; no crear un rol nuevo ni ampliar sus politicas.
+
 ## 2. Crear el cluster EKS (IE1)
 
 ```bash
@@ -58,6 +72,11 @@ El script detecta la cuenta, busca los roles existentes del Learner Lab
 
 No se crean roles IAM nuevos. Si el laboratorio solo expone `LabRole`, se usa
 ese mismo rol para el plano de control y para los nodos.
+
+El grupo tiene dos nodos `t3.medium` como minimo y maximo. Usa subredes publicas
+y desactiva el NAT Gateway, que no se necesita para esos nodos.
+El paso 2 tambien puede reanudarse si ya existe el plano de control y falta
+el grupo `workers`; espera a que ambos esten activos antes de consultar nodos.
 
 Verificacion:
 
@@ -162,7 +181,7 @@ opcional, observar el aumento de errores y luego retirarlo:
 ```bash
 kubectl apply -f k8s/istio/opcional-fallo.yaml
 # observar 5 minutos en Kiali
-kubectl delete -f k8s/istio/opcional-fallo.yaml
+kubectl apply -f k8s/istio/virtualservice.yaml
 ```
 
 En CloudWatch revisar el dashboard `DevOps-EP3-devops-ep3`:

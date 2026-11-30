@@ -1,0 +1,80 @@
+{
+  "apiVersion": "networking.istio.io/v1",
+  "kind": "VirtualService",
+  "metadata": {
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.istio.io/v1\",\"kind\":\"VirtualService\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/part-of\":\"devops-ep3\"},\"name\":\"devops-ep3\",\"namespace\":\"devops-ep3\"},\"spec\":{\"gateways\":[\"devops-ep3-gateway\"],\"hosts\":[\"*\"],\"http\":[{\"match\":[{\"uri\":{\"prefix\":\"/stats\"}}],\"name\":\"estadisticas\",\"retries\":{\"attempts\":2,\"perTryTimeout\":\"3s\",\"retryOn\":\"5xx,reset,connect-failure\"},\"route\":[{\"destination\":{\"host\":\"estadisticas\",\"port\":{\"number\":8001}}}],\"timeout\":\"10s\"},{\"match\":[{\"uri\":{\"prefix\":\"/\"}}],\"name\":\"usuarios\",\"retries\":{\"attempts\":2,\"perTryTimeout\":\"3s\",\"retryOn\":\"5xx,reset,connect-failure\"},\"route\":[{\"destination\":{\"host\":\"usuarios\",\"port\":{\"number\":8000}}}],\"timeout\":\"10s\"}]}}\n"
+    },
+    "creationTimestamp": "2026-11-30T17:57:59Z",
+    "generation": 3,
+    "labels": {
+      "app.kubernetes.io/part-of": "devops-ep3"
+    },
+    "name": "devops-ep3",
+    "namespace": "devops-ep3",
+    "resourceVersion": "4582",
+    "uid": "b9685734-8115-4fdf-9aca-423a0fc39989"
+  },
+  "spec": {
+    "gateways": [
+      "devops-ep3-gateway"
+    ],
+    "hosts": [
+      "*"
+    ],
+    "http": [
+      {
+        "match": [
+          {
+            "uri": {
+              "prefix": "/stats"
+            }
+          }
+        ],
+        "name": "estadisticas",
+        "retries": {
+          "attempts": 2,
+          "perTryTimeout": "3s",
+          "retryOn": "5xx,reset,connect-failure"
+        },
+        "route": [
+          {
+            "destination": {
+              "host": "estadisticas",
+              "port": {
+                "number": 8001
+              }
+            }
+          }
+        ],
+        "timeout": "10s"
+      },
+      {
+        "match": [
+          {
+            "uri": {
+              "prefix": "/"
+            }
+          }
+        ],
+        "name": "usuarios",
+        "retries": {
+          "attempts": 2,
+          "perTryTimeout": "3s",
+          "retryOn": "5xx,reset,connect-failure"
+        },
+        "route": [
+          {
+            "destination": {
+              "host": "usuarios",
+              "port": {
+                "number": 8000
+              }
+            }
+          }
+        ],
+        "timeout": "10s"
+      }
+    ]
+  }
+}

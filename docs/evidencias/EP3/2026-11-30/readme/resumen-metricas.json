@@ -1,0 +1,58 @@
+{
+  "node_cpu_utilization": [
+    {
+      "node": "7-140",
+      "minimum": 6.117898462630016,
+      "maximum": 7.748382104331662,
+      "samples": 7
+    },
+    {
+      "node": "35-164",
+      "minimum": 5.9273528707519905,
+      "maximum": 6.566133361400671,
+      "samples": 7
+    }
+  ],
+  "node_memory_utilization": [
+    {
+      "node": "7-140",
+      "minimum": 26.18418412913725,
+      "maximum": 29.541744444546282,
+      "samples": 8
+    },
+    {
+      "node": "35-164",
+      "minimum": 19.25598162867312,
+      "maximum": 20.276893779309855,
+      "samples": 8
+    }
+  ],
+  "pod_cpu_utilization": [
+    {
+      "app": "usuarios",
+      "minimum": 0.8036087395679794,
+      "maximum": 1.6071644831216056,
+      "samples": 35
+    },
+    {
+      "app": "estadisticas",
+      "minimum": 0.3019501996606257,
+      "maximum": 0.553409147521222,
+      "samples": 35
+    }
+  ],
+  "pod_memory_utilization": [
+    {
+      "app": "usuarios",
+      "minimum": 2.2902084905439413,
+      "maximum": 2.439908631995299,
+      "samples": 36
+    },
+    {
+      "app": "estadisticas",
+      "minimum": 1.8960979759456824,
+      "maximum": 2.0228338154733465,
+      "samples": 36
+    }
+  ]
+}

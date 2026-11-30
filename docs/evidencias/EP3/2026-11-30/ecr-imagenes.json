@@ -1,0 +1,34 @@
+{
+  "usuarios": [
+    [
+      null,
+      "sha256:90356599c23611e148b347979c18c26b8896c77af837ee1dac1d87c00b362d5b"
+    ],
+    [
+      null,
+      "sha256:31328bf38dd9c0d6d2a5d450cba0d0890ffd88cf94cdd14a992ed05e22784da7"
+    ],
+    [
+      [
+        "7de8254b2d11284b3ed90fa38a31e13eb97d9023"
+      ],
+      "sha256:3f37577ad82681d3f0296348f6fa68f6e83a3a9a0308aceaac2dd3d1e4d54486"
+    ]
+  ],
+  "estadisticas": [
+    [
+      null,
+      "sha256:e47592a20db171c1c69037d638e8a0b625b94c00bfa3466503eb857ea43f94da"
+    ],
+    [
+      null,
+      "sha256:4b7dad5b75732eaf3036c3c7e309f05a311e38132028d8ca8b1a63e49b12ee74"
+    ],
+    [
+      [
+        "7de8254b2d11284b3ed90fa38a31e13eb97d9023"
+      ],
+      "sha256:884efc928fbfbbf5c915879a38e600da7a28ef790b4911204094feaa627d8643"
+    ]
+  ]
+}
