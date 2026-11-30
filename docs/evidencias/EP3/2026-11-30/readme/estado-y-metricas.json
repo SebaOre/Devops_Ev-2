@@ -1,0 +1,5079 @@
+{
+  "date": "2026-11-30T18:35:42.382981+00:00",
+  "region": "us-east-1",
+  "cluster": "devops-ep3",
+  "nodes": {
+    "apiVersion": "v1",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "annotations": {
+            "alpha.kubernetes.io/provided-node-ip": "192.168.35.164",
+            "node.alpha.kubernetes.io/ttl": "0",
+            "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+          },
+          "creationTimestamp": "2026-11-30T17:54:47Z",
+          "labels": {
+            "alpha.eksctl.io/cluster-name": "devops-ep3",
+            "alpha.eksctl.io/nodegroup-name": "workers",
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/instance-type": "t3.medium",
+            "beta.kubernetes.io/os": "linux",
+            "eks.amazonaws.com/capacityType": "ON_DEMAND",
+            "eks.amazonaws.com/nodegroup": "workers",
+            "eks.amazonaws.com/nodegroup-image": "ami-0b930c93328e1d574",
+            "eks.amazonaws.com/sourceLaunchTemplateId": "lt-05b16bbf62096b8e7",
+            "eks.amazonaws.com/sourceLaunchTemplateVersion": "1",
+            "failure-domain.beta.kubernetes.io/region": "us-east-1",
+            "failure-domain.beta.kubernetes.io/zone": "us-east-1c",
+            "k8s.io/cloud-provider-aws": "07d5b782f1d20a6da9aa900ea9ff6973",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "ip-192-168-35-164.ec2.internal",
+            "kubernetes.io/os": "linux",
+            "node.kubernetes.io/instance-type": "t3.medium",
+            "proyecto": "devops-ep3",
+            "rol": "workers",
+            "topology.k8s.aws/zone-id": "use1-az6",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1c"
+          },
+          "name": "ip-192-168-35-164.ec2.internal",
+          "resourceVersion": "10880",
+          "uid": "38534753-e67f-44e9-bc25-1a8b7bd72919"
+        },
+        "spec": {
+          "providerID": "aws:///us-east-1c/i-0bb36b3d7e2e1ed58"
+        },
+        "status": {
+          "addresses": [
+            {
+              "address": "192.168.35.164",
+              "type": "InternalIP"
+            },
+            {
+              "address": "34.235.122.69",
+              "type": "ExternalIP"
+            },
+            {
+              "address": "ip-192-168-35-164.ec2.internal",
+              "type": "InternalDNS"
+            },
+            {
+              "address": "ip-192-168-35-164.ec2.internal",
+              "type": "Hostname"
+            },
+            {
+              "address": "ec2-34-235-122-69.compute-1.amazonaws.com",
+              "type": "ExternalDNS"
+            }
+          ],
+          "allocatable": {
+            "cpu": "1930m",
+            "ephemeral-storage": "18181869946",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "3372852Ki",
+            "pods": "17"
+          },
+          "capacity": {
+            "cpu": "2",
+            "ephemeral-storage": "20893676Ki",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "3927860Ki",
+            "pods": "17"
+          },
+          "conditions": [
+            {
+              "lastHeartbeatTime": "2026-11-30T18:33:32Z",
+              "lastTransitionTime": "2026-11-30T17:54:44Z",
+              "message": "kubelet has sufficient memory available",
+              "reason": "KubeletHasSufficientMemory",
+              "status": "False",
+              "type": "MemoryPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-11-30T18:33:32Z",
+              "lastTransitionTime": "2026-11-30T17:54:44Z",
+              "message": "kubelet has no disk pressure",
+              "reason": "KubeletHasNoDiskPressure",
+              "status": "False",
+              "type": "DiskPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-11-30T18:33:32Z",
+              "lastTransitionTime": "2026-11-30T17:54:44Z",
+              "message": "kubelet has sufficient PID available",
+              "reason": "KubeletHasSufficientPID",
+              "status": "False",
+              "type": "PIDPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-11-30T18:33:32Z",
+              "lastTransitionTime": "2026-11-30T17:55:00Z",
+              "message": "kubelet is posting ready status",
+              "reason": "KubeletReady",
+              "status": "True",
+              "type": "Ready"
+            }
+          ],
+          "daemonEndpoints": {
+            "kubeletEndpoint": {
+              "Port": 10250
+            }
+          },
+          "declaredFeatures": [
+            "ExtendWebSocketsToKubelet",
+            "InPlacePodLevelResourcesVerticalScaling",
+            "InPlacePodVerticalScalingInitContainers",
+            "RestartAllContainersOnContainerExits"
+          ],
+          "features": {
+            "supplementalGroupsPolicy": true
+          },
+          "images": [
+            {
+              "names": [
+                "public.ecr.aws/aws-observability/aws-for-fluent-bit@sha256:ed270666d86247f265abd2e9208b3d93abb3ac0e299168008f07a287b816c21c",
+                "public.ecr.aws/aws-observability/aws-for-fluent-bit:3.0.1"
+              ],
+              "sizeBytes": 195287456
+            },
+            {
+              "names": [
+                "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+                "docker.io/istio/proxyv2:1.32.0"
+              ],
+              "sizeBytes": 92200187
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:596bad8a528596ec01fb386dd16910884efd1d790d4590bf5e55821b58bb19a0",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.22.4-eksbuild.14"
+              ],
+              "sizeBytes": 80067980
+            },
+            {
+              "names": [
+                "quay.io/kiali/kiali@sha256:88d96c7b7b9bd9ceaf3b2a8097c0b0d2c5ae15f8d3a17017a5f3a163f5115d2c",
+                "quay.io/kiali/kiali:v2.34"
+              ],
+              "sizeBytes": 77580851
+            },
+            {
+              "names": [
+                "public.ecr.aws/cloudwatch-agent/cloudwatch-agent@sha256:f6ce19de7f57fe9c536eb01dbebfb4c997fa053fa891d02711858642dda8a3f4",
+                "public.ecr.aws/cloudwatch-agent/cloudwatch-agent:1.300074.1b2005"
+              ],
+              "sizeBytes": 61658453
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:387a1f13a9d967f800143af657a24fa68c9121f11d5e9eed4753ea9b10166406",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.22.4-eksbuild.14"
+              ],
+              "sizeBytes": 59552789
+            },
+            {
+              "names": [
+                "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas@sha256:884efc928fbfbbf5c915879a38e600da7a28ef790b4911204094feaa627d8643",
+                "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas:7de8254b2d11284b3ed90fa38a31e13eb97d9023"
+              ],
+              "sizeBytes": 58896649
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:0aaddaa5266112b225c270eb110d51f68e02b784415f3e82b3c1c071325cf432",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.36.0-eksbuild.65"
+              ],
+              "sizeBytes": 35897194
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent@sha256:fee85e9760dffe4c6434f591cc1aa5c08cbcd89433bfbd827237e024b234140a",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent:v1.4.0-eksbuild.4"
+              ],
+              "sizeBytes": 33978829
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns@sha256:d5c0cd9c24bea80df79881c040c4eb09d41074c1887fb47fdb53ff3e2f00a1c4",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/coredns:v1.14.7-eksbuild.35"
+              ],
+              "sizeBytes": 25706313
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/metrics-server@sha256:3128478ad09bb9626029c2b65eae4a94ece45a043a3a00e49e16d24e78427287",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/metrics-server:v0.9.1-eksbuild.2"
+              ],
+              "sizeBytes": 23242011
+            },
+            {
+              "names": [
+                "docker.io/curlimages/curl@sha256:d9b4541e214bcd85196d6e92e2753ac6d0ea699f0af5741f8c6cccbfcf00ef4b",
+                "docker.io/curlimages/curl:8.10.1"
+              ],
+              "sizeBytes": 9414401
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-west-2.amazonaws.com/eks/pause:3.10",
+                "localhost/kubernetes/pause:latest"
+              ],
+              "sizeBytes": 318731
+            }
+          ],
+          "nodeInfo": {
+            "architecture": "amd64",
+            "bootID": "844e88a5-7e60-4d56-8281-9bb663c8dda9",
+            "containerRuntimeVersion": "containerd://2.3.7+unknown",
+            "kernelVersion": "6.18.62-127.179.amzn2023.x86_64",
+            "kubeProxyVersion": "",
+            "kubeletVersion": "v1.36.5-eks-9adbfea",
+            "machineID": "ec25e2977639fcbc57d1484955d8e29d",
+            "operatingSystem": "linux",
+            "osImage": "Amazon Linux 2023.12.20261118",
+            "systemUUID": "ec25e297-7639-fcbc-57d1-484955d8e29d"
+          },
+          "runtimeHandlers": [
+            {
+              "features": {
+                "recursiveReadOnlyMounts": true,
+                "userNamespaces": true
+              },
+              "name": ""
+            },
+            {
+              "features": {
+                "recursiveReadOnlyMounts": true,
+                "userNamespaces": true
+              },
+              "name": "runc"
+            }
+          ]
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "annotations": {
+            "alpha.kubernetes.io/provided-node-ip": "192.168.7.140",
+            "node.alpha.kubernetes.io/ttl": "0",
+            "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+          },
+          "creationTimestamp": "2026-11-30T17:54:49Z",
+          "labels": {
+            "alpha.eksctl.io/cluster-name": "devops-ep3",
+            "alpha.eksctl.io/nodegroup-name": "workers",
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/instance-type": "t3.medium",
+            "beta.kubernetes.io/os": "linux",
+            "eks.amazonaws.com/capacityType": "ON_DEMAND",
+            "eks.amazonaws.com/nodegroup": "workers",
+            "eks.amazonaws.com/nodegroup-image": "ami-0b930c93328e1d574",
+            "eks.amazonaws.com/sourceLaunchTemplateId": "lt-05b16bbf62096b8e7",
+            "eks.amazonaws.com/sourceLaunchTemplateVersion": "1",
+            "failure-domain.beta.kubernetes.io/region": "us-east-1",
+            "failure-domain.beta.kubernetes.io/zone": "us-east-1a",
+            "k8s.io/cloud-provider-aws": "07d5b782f1d20a6da9aa900ea9ff6973",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "ip-192-168-7-140.ec2.internal",
+            "kubernetes.io/os": "linux",
+            "node.kubernetes.io/instance-type": "t3.medium",
+            "proyecto": "devops-ep3",
+            "rol": "workers",
+            "topology.k8s.aws/zone-id": "use1-az2",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1a"
+          },
+          "name": "ip-192-168-7-140.ec2.internal",
+          "resourceVersion": "11368",
+          "uid": "cf4a18b8-9687-4a72-88ac-9b9e6cd03553"
+        },
+        "spec": {
+          "providerID": "aws:///us-east-1a/i-002bf4d98a7deafb9"
+        },
+        "status": {
+          "addresses": [
+            {
+              "address": "192.168.7.140",
+              "type": "InternalIP"
+            },
+            {
+              "address": "18.212.20.40",
+              "type": "ExternalIP"
+            },
+            {
+              "address": "ip-192-168-7-140.ec2.internal",
+              "type": "InternalDNS"
+            },
+            {
+              "address": "ip-192-168-7-140.ec2.internal",
+              "type": "Hostname"
+            },
+            {
+              "address": "ec2-18-212-20-40.compute-1.amazonaws.com",
+              "type": "ExternalDNS"
+            }
+          ],
+          "allocatable": {
+            "cpu": "1930m",
+            "ephemeral-storage": "18181869946",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "3372844Ki",
+            "pods": "17"
+          },
+          "capacity": {
+            "cpu": "2",
+            "ephemeral-storage": "20893676Ki",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "3927852Ki",
+            "pods": "17"
+          },
+          "conditions": [
+            {
+              "lastHeartbeatTime": "2026-11-30T18:35:39Z",
+              "lastTransitionTime": "2026-11-30T17:54:45Z",
+              "message": "kubelet has sufficient memory available",
+              "reason": "KubeletHasSufficientMemory",
+              "status": "False",
+              "type": "MemoryPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-11-30T18:35:39Z",
+              "lastTransitionTime": "2026-11-30T17:54:45Z",
+              "message": "kubelet has no disk pressure",
+              "reason": "KubeletHasNoDiskPressure",
+              "status": "False",
+              "type": "DiskPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-11-30T18:35:39Z",
+              "lastTransitionTime": "2026-11-30T17:54:45Z",
+              "message": "kubelet has sufficient PID available",
+              "reason": "KubeletHasSufficientPID",
+              "status": "False",
+              "type": "PIDPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-11-30T18:35:39Z",
+              "lastTransitionTime": "2026-11-30T17:55:03Z",
+              "message": "kubelet is posting ready status",
+              "reason": "KubeletReady",
+              "status": "True",
+              "type": "Ready"
+            }
+          ],
+          "daemonEndpoints": {
+            "kubeletEndpoint": {
+              "Port": 10250
+            }
+          },
+          "declaredFeatures": [
+            "ExtendWebSocketsToKubelet",
+            "InPlacePodLevelResourcesVerticalScaling",
+            "InPlacePodVerticalScalingInitContainers",
+            "RestartAllContainersOnContainerExits"
+          ],
+          "features": {
+            "supplementalGroupsPolicy": true
+          },
+          "images": [
+            {
+              "names": [
+                "public.ecr.aws/aws-observability/aws-for-fluent-bit@sha256:ed270666d86247f265abd2e9208b3d93abb3ac0e299168008f07a287b816c21c",
+                "public.ecr.aws/aws-observability/aws-for-fluent-bit:3.0.1"
+              ],
+              "sizeBytes": 195287456
+            },
+            {
+              "names": [
+                "docker.io/prom/prometheus@sha256:4a61322ac1103a0e3aea2a61ef1718422a48fa046441f299d71e660a3bc71ae9",
+                "docker.io/prom/prometheus:v3.10.0"
+              ],
+              "sizeBytes": 143647004
+            },
+            {
+              "names": [
+                "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+                "docker.io/istio/proxyv2:1.32.0"
+              ],
+              "sizeBytes": 92200187
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init@sha256:596bad8a528596ec01fb386dd16910884efd1d790d4590bf5e55821b58bb19a0",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni-init:v1.22.4-eksbuild.14"
+              ],
+              "sizeBytes": 80067980
+            },
+            {
+              "names": [
+                "docker.io/istio/pilot@sha256:5383df363d976589a51ab438831f82e9b5303dfc42128f2fb1f493b3f6acca78",
+                "docker.io/istio/pilot:1.32.0"
+              ],
+              "sizeBytes": 76210550
+            },
+            {
+              "names": [
+                "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/usuarios@sha256:3f37577ad82681d3f0296348f6fa68f6e83a3a9a0308aceaac2dd3d1e4d54486",
+                "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/usuarios:7de8254b2d11284b3ed90fa38a31e13eb97d9023"
+              ],
+              "sizeBytes": 71949432
+            },
+            {
+              "names": [
+                "public.ecr.aws/cloudwatch-agent/cloudwatch-agent@sha256:f6ce19de7f57fe9c536eb01dbebfb4c997fa053fa891d02711858642dda8a3f4",
+                "public.ecr.aws/cloudwatch-agent/cloudwatch-agent:1.300074.1b2005"
+              ],
+              "sizeBytes": 61658453
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni@sha256:387a1f13a9d967f800143af657a24fa68c9121f11d5e9eed4753ea9b10166406",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon-k8s-cni:v1.22.4-eksbuild.14"
+              ],
+              "sizeBytes": 59552789
+            },
+            {
+              "names": [
+                "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas@sha256:884efc928fbfbbf5c915879a38e600da7a28ef790b4911204094feaa627d8643",
+                "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas:7de8254b2d11284b3ed90fa38a31e13eb97d9023"
+              ],
+              "sizeBytes": 58896649
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy@sha256:0aaddaa5266112b225c270eb110d51f68e02b784415f3e82b3c1c071325cf432",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/kube-proxy:v1.36.0-eksbuild.65"
+              ],
+              "sizeBytes": 35897194
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent@sha256:fee85e9760dffe4c6434f591cc1aa5c08cbcd89433bfbd827237e024b234140a",
+                "602401143452.dkr.ecr.us-east-1.amazonaws.com/amazon/aws-network-policy-agent:v1.4.0-eksbuild.4"
+              ],
+              "sizeBytes": 33978829
+            },
+            {
+              "names": [
+                "ghcr.io/prometheus-operator/prometheus-config-reloader@sha256:cb4ac6a56555bef0e202bec11e367dfe07ffb241cf4d30566b12b864692607a8",
+                "ghcr.io/prometheus-operator/prometheus-config-reloader:v0.89.0"
+              ],
+              "sizeBytes": 15134211
+            },
+            {
+              "names": [
+                "602401143452.dkr.ecr.us-west-2.amazonaws.com/eks/pause:3.10",
+                "localhost/kubernetes/pause:latest"
+              ],
+              "sizeBytes": 318731
+            }
+          ],
+          "nodeInfo": {
+            "architecture": "amd64",
+            "bootID": "a3205228-4bf0-455f-b99b-72836d686ee0",
+            "containerRuntimeVersion": "containerd://2.3.7+unknown",
+            "kernelVersion": "6.18.62-127.179.amzn2023.x86_64",
+            "kubeProxyVersion": "",
+            "kubeletVersion": "v1.36.5-eks-9adbfea",
+            "machineID": "ec2929fabf1a709c802593a2ecbba285",
+            "operatingSystem": "linux",
+            "osImage": "Amazon Linux 2023.12.20261118",
+            "systemUUID": "ec2929fa-bf1a-709c-8025-93a2ecbba285"
+          },
+          "runtimeHandlers": [
+            {
+              "features": {
+                "recursiveReadOnlyMounts": true,
+                "userNamespaces": true
+              },
+              "name": ""
+            },
+            {
+              "features": {
+                "recursiveReadOnlyMounts": true,
+                "userNamespaces": true
+              },
+              "name": "runc"
+            }
+          ]
+        }
+      }
+    ],
+    "kind": "List",
+    "metadata": {
+      "resourceVersion": ""
+    }
+  },
+  "pods": {
+    "apiVersion": "v1",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "istio.io/rev": "default",
+            "kubectl.kubernetes.io/default-container": "estadisticas",
+            "kubectl.kubernetes.io/default-logs-container": "estadisticas",
+            "prometheus.io/path": "/stats/prometheus",
+            "prometheus.io/port": "15020",
+            "prometheus.io/scrape": "true",
+            "sidecar.istio.io/inject": "true",
+            "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+          },
+          "creationTimestamp": "2026-11-30T17:57:49Z",
+          "generateName": "estadisticas-5dd7bbb97f-",
+          "generation": 1,
+          "labels": {
+            "app": "estadisticas",
+            "pod-template-hash": "5dd7bbb97f",
+            "security.istio.io/tlsMode": "istio",
+            "service.istio.io/canonical-name": "estadisticas",
+            "service.istio.io/canonical-revision": "v1",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1a",
+            "version": "v1"
+          },
+          "name": "estadisticas-5dd7bbb97f-jt6xh",
+          "namespace": "devops-ep3",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "estadisticas-5dd7bbb97f",
+              "uid": "572f5491-2c27-4667-bc14-ab8d288f3736"
+            }
+          ],
+          "resourceVersion": "2480",
+          "uid": "7c6f8ad4-8a8e-4203-9d9d-94a7d9ff7f55"
+        },
+        "spec": {
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "USERS_SERVICE_URL",
+                  "value": "http://usuarios:8000"
+                },
+                {
+                  "name": "PYTHONDONTWRITEBYTECODE",
+                  "value": "1"
+                }
+              ],
+              "image": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas:7de8254b2d11284b3ed90fa38a31e13eb97d9023",
+              "imagePullPolicy": "IfNotPresent",
+              "livenessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/app-health/estadisticas/livez",
+                  "port": 15020,
+                  "scheme": "HTTP"
+                },
+                "initialDelaySeconds": 20,
+                "periodSeconds": 20,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "name": "estadisticas",
+              "ports": [
+                {
+                  "containerPort": 8001,
+                  "name": "http",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/app-health/estadisticas/readyz",
+                  "port": 15020,
+                  "scheme": "HTTP"
+                },
+                "initialDelaySeconds": 5,
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "300m",
+                  "memory": "128Mi"
+                },
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/tmp",
+                  "name": "tmp"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-6jqht",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "initContainers": [
+            {
+              "args": [
+                "istio-iptables",
+                "-p",
+                "15001",
+                "-z",
+                "15006",
+                "-u",
+                "1337",
+                "-m",
+                "REDIRECT",
+                "-i",
+                "*",
+                "-x",
+                "",
+                "-b",
+                "*",
+                "-d",
+                "15090,15021,15020",
+                "--log_output_level=default:info"
+              ],
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "istio-init",
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "add": [
+                    "NET_ADMIN",
+                    "NET_RAW"
+                  ],
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "privileged": false,
+                "readOnlyRootFilesystem": false,
+                "runAsGroup": 0,
+                "runAsNonRoot": false,
+                "runAsUser": 0
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-6jqht",
+                  "readOnly": true
+                }
+              ]
+            },
+            {
+              "args": [
+                "proxy",
+                "sidecar",
+                "--domain",
+                "$(POD_NAMESPACE).svc.cluster.local",
+                "--proxyLogLevel=warning",
+                "--proxyComponentLogLevel=misc:error",
+                "--log_output_level=default:info"
+              ],
+              "env": [
+                {
+                  "name": "PILOT_CERT_PROVIDER",
+                  "value": "istiod"
+                },
+                {
+                  "name": "CA_ADDR",
+                  "value": "istiod.istio-system.svc:15012"
+                },
+                {
+                  "name": "POD_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.name"
+                    }
+                  }
+                },
+                {
+                  "name": "POD_NAMESPACE",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    }
+                  }
+                },
+                {
+                  "name": "INSTANCE_IP",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "status.podIP"
+                    }
+                  }
+                },
+                {
+                  "name": "SERVICE_ACCOUNT",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "spec.serviceAccountName"
+                    }
+                  }
+                },
+                {
+                  "name": "HOST_IP",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "status.hostIP"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_CPU_LIMIT",
+                  "valueFrom": {
+                    "resourceFieldRef": {
+                      "divisor": "1",
+                      "resource": "limits.cpu"
+                    }
+                  }
+                },
+                {
+                  "name": "PROXY_CONFIG",
+                  "value": "{}\n"
+                },
+                {
+                  "name": "ISTIO_META_POD_PORTS",
+                  "value": "[\n    {\"name\":\"http\",\"containerPort\":8001,\"protocol\":\"TCP\"}\n]"
+                },
+                {
+                  "name": "ISTIO_META_APP_CONTAINERS",
+                  "value": "estadisticas"
+                },
+                {
+                  "name": "GOMEMLIMIT",
+                  "valueFrom": {
+                    "resourceFieldRef": {
+                      "divisor": "1",
+                      "resource": "limits.memory"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_META_CLUSTER_ID",
+                  "value": "Kubernetes"
+                },
+                {
+                  "name": "ISTIO_META_NODE_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "spec.nodeName"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_META_INTERCEPTION_MODE",
+                  "value": "REDIRECT"
+                },
+                {
+                  "name": "ISTIO_META_WORKLOAD_NAME",
+                  "value": "estadisticas"
+                },
+                {
+                  "name": "ISTIO_META_OWNER",
+                  "value": "kubernetes://apis/apps/v1/namespaces/devops-ep3/deployments/estadisticas"
+                },
+                {
+                  "name": "ISTIO_META_MESH_ID",
+                  "value": "cluster.local"
+                },
+                {
+                  "name": "TRUST_DOMAIN",
+                  "value": "cluster.local"
+                },
+                {
+                  "name": "ISTIO_KUBE_APP_PROBERS",
+                  "value": "{\"/app-health/estadisticas/livez\":{\"httpGet\":{\"path\":\"/health\",\"port\":8001,\"scheme\":\"HTTP\"},\"timeoutSeconds\":3},\"/app-health/estadisticas/readyz\":{\"httpGet\":{\"path\":\"/health\",\"port\":8001,\"scheme\":\"HTTP\"},\"timeoutSeconds\":3}}"
+                }
+              ],
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imagePullPolicy": "IfNotPresent",
+              "lifecycle": {
+                "preStop": {
+                  "exec": {
+                    "command": [
+                      "pilot-agent",
+                      "request",
+                      "--debug-port=15020",
+                      "POST",
+                      "drain"
+                    ]
+                  }
+                }
+              },
+              "name": "istio-proxy",
+              "ports": [
+                {
+                  "containerPort": 15090,
+                  "name": "http-envoy-prom",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 4,
+                "httpGet": {
+                  "path": "/healthz/ready",
+                  "port": 15021,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 15,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartPolicy": "Always",
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "privileged": false,
+                "readOnlyRootFilesystem": true,
+                "runAsGroup": 1337,
+                "runAsNonRoot": true,
+                "runAsUser": 1337
+              },
+              "startupProbe": {
+                "failureThreshold": 600,
+                "httpGet": {
+                  "path": "/healthz/ready",
+                  "port": 15021,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                  "name": "workload-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/credential-uds",
+                  "name": "credential-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                  "name": "workload-certs"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio",
+                  "name": "istiod-ca-cert"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio/crl",
+                  "name": "istio-ca-crl"
+                },
+                {
+                  "mountPath": "/var/lib/istio/data",
+                  "name": "istio-data"
+                },
+                {
+                  "mountPath": "/etc/istio/proxy",
+                  "name": "istio-envoy"
+                },
+                {
+                  "mountPath": "/var/run/secrets/tokens",
+                  "name": "istio-token"
+                },
+                {
+                  "mountPath": "/etc/istio/pod",
+                  "name": "istio-podinfo"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-6jqht",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "nodeName": "ip-192-168-7-140.ec2.internal",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "emptyDir": {},
+              "name": "workload-socket"
+            },
+            {
+              "emptyDir": {},
+              "name": "credential-socket"
+            },
+            {
+              "emptyDir": {},
+              "name": "workload-certs"
+            },
+            {
+              "emptyDir": {
+                "medium": "Memory"
+              },
+              "name": "istio-envoy"
+            },
+            {
+              "emptyDir": {},
+              "name": "istio-data"
+            },
+            {
+              "downwardAPI": {
+                "defaultMode": 420,
+                "items": [
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.labels"
+                    },
+                    "path": "labels"
+                  },
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.annotations"
+                    },
+                    "path": "annotations"
+                  }
+                ]
+              },
+              "name": "istio-podinfo"
+            },
+            {
+              "name": "istio-token",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "audience": "istio-ca",
+                      "expirationSeconds": 43200,
+                      "path": "istio-token"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "istio-ca-root-cert"
+              },
+              "name": "istiod-ca-cert"
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "istio-ca-crl",
+                "optional": true
+              },
+              "name": "istio-ca-crl"
+            },
+            {
+              "emptyDir": {
+                "sizeLimit": "32Mi"
+              },
+              "name": "tmp"
+            },
+            {
+              "name": "kube-api-access-6jqht",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "allocatedResources": {
+            "cpu": "60m",
+            "memory": "104Mi"
+          },
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:50Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:52Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:58:10Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:58:10Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:49Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "containerID": "containerd://90960aa7f66c9686415559cd62c6758706d70b8c32fe611ab3c47bb609827775",
+              "image": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas:7de8254b2d11284b3ed90fa38a31e13eb97d9023",
+              "imageID": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas@sha256:884efc928fbfbbf5c915879a38e600da7a28ef790b4911204094feaa627d8643",
+              "lastState": {},
+              "name": "estadisticas",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "300m",
+                  "memory": "128Mi"
+                },
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-30T17:57:58Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 10001,
+                  "supplementalGroups": [
+                    10001
+                  ],
+                  "uid": 10001
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/tmp",
+                  "name": "tmp"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-6jqht",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "192.168.7.140",
+          "hostIPs": [
+            {
+              "ip": "192.168.7.140"
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "40Mi"
+              },
+              "containerID": "containerd://09a706aa301dba75004607cfcbc7518667fe621af8f090d1c8fccbe12294e210",
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imageID": "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+              "lastState": {},
+              "name": "istio-init",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "terminated": {
+                  "containerID": "containerd://09a706aa301dba75004607cfcbc7518667fe621af8f090d1c8fccbe12294e210",
+                  "exitCode": 0,
+                  "finishedAt": "2026-11-30T17:57:50Z",
+                  "reason": "Completed",
+                  "startedAt": "2026-11-30T17:57:50Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-6jqht",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            },
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "40Mi"
+              },
+              "containerID": "containerd://aba0b7e90f7b59cfcc50788eb72bbd0ef7f949acacba8cbb685092f7dd442521",
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imageID": "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+              "lastState": {},
+              "name": "istio-proxy",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-30T17:57:51Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 1337,
+                  "supplementalGroups": [
+                    1337
+                  ],
+                  "uid": 1337
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                  "name": "workload-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/credential-uds",
+                  "name": "credential-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                  "name": "workload-certs"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio",
+                  "name": "istiod-ca-cert"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio/crl",
+                  "name": "istio-ca-crl"
+                },
+                {
+                  "mountPath": "/var/lib/istio/data",
+                  "name": "istio-data"
+                },
+                {
+                  "mountPath": "/etc/istio/proxy",
+                  "name": "istio-envoy"
+                },
+                {
+                  "mountPath": "/var/run/secrets/tokens",
+                  "name": "istio-token"
+                },
+                {
+                  "mountPath": "/etc/istio/pod",
+                  "name": "istio-podinfo"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-6jqht",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "192.168.5.115",
+          "podIPs": [
+            {
+              "ip": "192.168.5.115"
+            }
+          ],
+          "qosClass": "Burstable",
+          "resources": {
+            "limits": {
+              "cpu": "2300m",
+              "memory": "1152Mi"
+            },
+            "requests": {
+              "cpu": "53m",
+              "memory": "104Mi"
+            }
+          },
+          "startTime": "2026-11-30T17:57:49Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "istio.io/rev": "default",
+            "kubectl.kubernetes.io/default-container": "estadisticas",
+            "kubectl.kubernetes.io/default-logs-container": "estadisticas",
+            "prometheus.io/path": "/stats/prometheus",
+            "prometheus.io/port": "15020",
+            "prometheus.io/scrape": "true",
+            "sidecar.istio.io/inject": "true",
+            "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+          },
+          "creationTimestamp": "2026-11-30T17:57:49Z",
+          "generateName": "estadisticas-5dd7bbb97f-",
+          "generation": 1,
+          "labels": {
+            "app": "estadisticas",
+            "pod-template-hash": "5dd7bbb97f",
+            "security.istio.io/tlsMode": "istio",
+            "service.istio.io/canonical-name": "estadisticas",
+            "service.istio.io/canonical-revision": "v1",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1c",
+            "version": "v1"
+          },
+          "name": "estadisticas-5dd7bbb97f-ttwzq",
+          "namespace": "devops-ep3",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "estadisticas-5dd7bbb97f",
+              "uid": "572f5491-2c27-4667-bc14-ab8d288f3736"
+            }
+          ],
+          "resourceVersion": "2509",
+          "uid": "ef977742-4c39-450b-a582-28118a6eb5e7"
+        },
+        "spec": {
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "USERS_SERVICE_URL",
+                  "value": "http://usuarios:8000"
+                },
+                {
+                  "name": "PYTHONDONTWRITEBYTECODE",
+                  "value": "1"
+                }
+              ],
+              "image": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas:7de8254b2d11284b3ed90fa38a31e13eb97d9023",
+              "imagePullPolicy": "IfNotPresent",
+              "livenessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/app-health/estadisticas/livez",
+                  "port": 15020,
+                  "scheme": "HTTP"
+                },
+                "initialDelaySeconds": 20,
+                "periodSeconds": 20,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "name": "estadisticas",
+              "ports": [
+                {
+                  "containerPort": 8001,
+                  "name": "http",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/app-health/estadisticas/readyz",
+                  "port": 15020,
+                  "scheme": "HTTP"
+                },
+                "initialDelaySeconds": 5,
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "300m",
+                  "memory": "128Mi"
+                },
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/tmp",
+                  "name": "tmp"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-nwz6l",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "initContainers": [
+            {
+              "args": [
+                "istio-iptables",
+                "-p",
+                "15001",
+                "-z",
+                "15006",
+                "-u",
+                "1337",
+                "-m",
+                "REDIRECT",
+                "-i",
+                "*",
+                "-x",
+                "",
+                "-b",
+                "*",
+                "-d",
+                "15090,15021,15020",
+                "--log_output_level=default:info"
+              ],
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "istio-init",
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "add": [
+                    "NET_ADMIN",
+                    "NET_RAW"
+                  ],
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "privileged": false,
+                "readOnlyRootFilesystem": false,
+                "runAsGroup": 0,
+                "runAsNonRoot": false,
+                "runAsUser": 0
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-nwz6l",
+                  "readOnly": true
+                }
+              ]
+            },
+            {
+              "args": [
+                "proxy",
+                "sidecar",
+                "--domain",
+                "$(POD_NAMESPACE).svc.cluster.local",
+                "--proxyLogLevel=warning",
+                "--proxyComponentLogLevel=misc:error",
+                "--log_output_level=default:info"
+              ],
+              "env": [
+                {
+                  "name": "PILOT_CERT_PROVIDER",
+                  "value": "istiod"
+                },
+                {
+                  "name": "CA_ADDR",
+                  "value": "istiod.istio-system.svc:15012"
+                },
+                {
+                  "name": "POD_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.name"
+                    }
+                  }
+                },
+                {
+                  "name": "POD_NAMESPACE",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    }
+                  }
+                },
+                {
+                  "name": "INSTANCE_IP",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "status.podIP"
+                    }
+                  }
+                },
+                {
+                  "name": "SERVICE_ACCOUNT",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "spec.serviceAccountName"
+                    }
+                  }
+                },
+                {
+                  "name": "HOST_IP",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "status.hostIP"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_CPU_LIMIT",
+                  "valueFrom": {
+                    "resourceFieldRef": {
+                      "divisor": "1",
+                      "resource": "limits.cpu"
+                    }
+                  }
+                },
+                {
+                  "name": "PROXY_CONFIG",
+                  "value": "{}\n"
+                },
+                {
+                  "name": "ISTIO_META_POD_PORTS",
+                  "value": "[\n    {\"name\":\"http\",\"containerPort\":8001,\"protocol\":\"TCP\"}\n]"
+                },
+                {
+                  "name": "ISTIO_META_APP_CONTAINERS",
+                  "value": "estadisticas"
+                },
+                {
+                  "name": "GOMEMLIMIT",
+                  "valueFrom": {
+                    "resourceFieldRef": {
+                      "divisor": "1",
+                      "resource": "limits.memory"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_META_CLUSTER_ID",
+                  "value": "Kubernetes"
+                },
+                {
+                  "name": "ISTIO_META_NODE_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "spec.nodeName"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_META_INTERCEPTION_MODE",
+                  "value": "REDIRECT"
+                },
+                {
+                  "name": "ISTIO_META_WORKLOAD_NAME",
+                  "value": "estadisticas"
+                },
+                {
+                  "name": "ISTIO_META_OWNER",
+                  "value": "kubernetes://apis/apps/v1/namespaces/devops-ep3/deployments/estadisticas"
+                },
+                {
+                  "name": "ISTIO_META_MESH_ID",
+                  "value": "cluster.local"
+                },
+                {
+                  "name": "TRUST_DOMAIN",
+                  "value": "cluster.local"
+                },
+                {
+                  "name": "ISTIO_KUBE_APP_PROBERS",
+                  "value": "{\"/app-health/estadisticas/livez\":{\"httpGet\":{\"path\":\"/health\",\"port\":8001,\"scheme\":\"HTTP\"},\"timeoutSeconds\":3},\"/app-health/estadisticas/readyz\":{\"httpGet\":{\"path\":\"/health\",\"port\":8001,\"scheme\":\"HTTP\"},\"timeoutSeconds\":3}}"
+                }
+              ],
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imagePullPolicy": "IfNotPresent",
+              "lifecycle": {
+                "preStop": {
+                  "exec": {
+                    "command": [
+                      "pilot-agent",
+                      "request",
+                      "--debug-port=15020",
+                      "POST",
+                      "drain"
+                    ]
+                  }
+                }
+              },
+              "name": "istio-proxy",
+              "ports": [
+                {
+                  "containerPort": 15090,
+                  "name": "http-envoy-prom",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 4,
+                "httpGet": {
+                  "path": "/healthz/ready",
+                  "port": 15021,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 15,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartPolicy": "Always",
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "privileged": false,
+                "readOnlyRootFilesystem": true,
+                "runAsGroup": 1337,
+                "runAsNonRoot": true,
+                "runAsUser": 1337
+              },
+              "startupProbe": {
+                "failureThreshold": 600,
+                "httpGet": {
+                  "path": "/healthz/ready",
+                  "port": 15021,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                  "name": "workload-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/credential-uds",
+                  "name": "credential-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                  "name": "workload-certs"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio",
+                  "name": "istiod-ca-cert"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio/crl",
+                  "name": "istio-ca-crl"
+                },
+                {
+                  "mountPath": "/var/lib/istio/data",
+                  "name": "istio-data"
+                },
+                {
+                  "mountPath": "/etc/istio/proxy",
+                  "name": "istio-envoy"
+                },
+                {
+                  "mountPath": "/var/run/secrets/tokens",
+                  "name": "istio-token"
+                },
+                {
+                  "mountPath": "/etc/istio/pod",
+                  "name": "istio-podinfo"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-nwz6l",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "nodeName": "ip-192-168-35-164.ec2.internal",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "emptyDir": {},
+              "name": "workload-socket"
+            },
+            {
+              "emptyDir": {},
+              "name": "credential-socket"
+            },
+            {
+              "emptyDir": {},
+              "name": "workload-certs"
+            },
+            {
+              "emptyDir": {
+                "medium": "Memory"
+              },
+              "name": "istio-envoy"
+            },
+            {
+              "emptyDir": {},
+              "name": "istio-data"
+            },
+            {
+              "downwardAPI": {
+                "defaultMode": 420,
+                "items": [
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.labels"
+                    },
+                    "path": "labels"
+                  },
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.annotations"
+                    },
+                    "path": "annotations"
+                  }
+                ]
+              },
+              "name": "istio-podinfo"
+            },
+            {
+              "name": "istio-token",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "audience": "istio-ca",
+                      "expirationSeconds": 43200,
+                      "path": "istio-token"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "istio-ca-root-cert"
+              },
+              "name": "istiod-ca-cert"
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "istio-ca-crl",
+                "optional": true
+              },
+              "name": "istio-ca-crl"
+            },
+            {
+              "emptyDir": {
+                "sizeLimit": "32Mi"
+              },
+              "name": "tmp"
+            },
+            {
+              "name": "kube-api-access-nwz6l",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "allocatedResources": {
+            "cpu": "60m",
+            "memory": "104Mi"
+          },
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:50Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:58Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:58:15Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:58:15Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:50Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "containerID": "containerd://29bc6783dc71c02b1d7046827e6b24b7d00311ec25c99c87ca18e87e0c319620",
+              "image": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas:7de8254b2d11284b3ed90fa38a31e13eb97d9023",
+              "imageID": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas@sha256:884efc928fbfbbf5c915879a38e600da7a28ef790b4911204094feaa627d8643",
+              "lastState": {},
+              "name": "estadisticas",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "300m",
+                  "memory": "128Mi"
+                },
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-30T17:58:03Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 10001,
+                  "supplementalGroups": [
+                    10001
+                  ],
+                  "uid": 10001
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/tmp",
+                  "name": "tmp"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-nwz6l",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "192.168.35.164",
+          "hostIPs": [
+            {
+              "ip": "192.168.35.164"
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "40Mi"
+              },
+              "containerID": "containerd://535808e64f21f6ab0dcd87188ffee5de26623ccc0a755d56f97366d62c12bbe5",
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imageID": "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+              "lastState": {},
+              "name": "istio-init",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "terminated": {
+                  "containerID": "containerd://535808e64f21f6ab0dcd87188ffee5de26623ccc0a755d56f97366d62c12bbe5",
+                  "exitCode": 0,
+                  "finishedAt": "2026-11-30T17:57:54Z",
+                  "reason": "Completed",
+                  "startedAt": "2026-11-30T17:57:54Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-nwz6l",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            },
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "40Mi"
+              },
+              "containerID": "containerd://d2577e1e1a637e5bd0e810f70bf2e742ebe4de07c8a1abffbed79939a79f6f13",
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imageID": "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+              "lastState": {},
+              "name": "istio-proxy",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-30T17:57:56Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 1337,
+                  "supplementalGroups": [
+                    1337
+                  ],
+                  "uid": 1337
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                  "name": "workload-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/credential-uds",
+                  "name": "credential-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                  "name": "workload-certs"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio",
+                  "name": "istiod-ca-cert"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio/crl",
+                  "name": "istio-ca-crl"
+                },
+                {
+                  "mountPath": "/var/lib/istio/data",
+                  "name": "istio-data"
+                },
+                {
+                  "mountPath": "/etc/istio/proxy",
+                  "name": "istio-envoy"
+                },
+                {
+                  "mountPath": "/var/run/secrets/tokens",
+                  "name": "istio-token"
+                },
+                {
+                  "mountPath": "/etc/istio/pod",
+                  "name": "istio-podinfo"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-nwz6l",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "192.168.50.53",
+          "podIPs": [
+            {
+              "ip": "192.168.50.53"
+            }
+          ],
+          "qosClass": "Burstable",
+          "resources": {
+            "limits": {
+              "cpu": "2300m",
+              "memory": "1152Mi"
+            },
+            "requests": {
+              "cpu": "53m",
+              "memory": "104Mi"
+            }
+          },
+          "startTime": "2026-11-30T17:57:50Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "istio.io/rev": "default",
+            "kubectl.kubernetes.io/default-container": "generador",
+            "kubectl.kubernetes.io/default-logs-container": "generador",
+            "prometheus.io/path": "/stats/prometheus",
+            "prometheus.io/port": "15020",
+            "prometheus.io/scrape": "true",
+            "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+          },
+          "creationTimestamp": "2026-11-30T17:59:06Z",
+          "generateName": "generador-trafico-79bdddc44f-",
+          "generation": 1,
+          "labels": {
+            "app": "generador-trafico",
+            "pod-template-hash": "79bdddc44f",
+            "security.istio.io/tlsMode": "istio",
+            "service.istio.io/canonical-name": "generador-trafico",
+            "service.istio.io/canonical-revision": "latest",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1c"
+          },
+          "name": "generador-trafico-79bdddc44f-cmpsx",
+          "namespace": "devops-ep3",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "generador-trafico-79bdddc44f",
+              "uid": "e231bbd0-7524-48d0-959e-31f3e9579928"
+            }
+          ],
+          "resourceVersion": "3094",
+          "uid": "f350e099-e363-41d3-a28f-d52e6b75d4f8"
+        },
+        "spec": {
+          "containers": [
+            {
+              "args": [
+                "i=0\nwhile true; do\n  i=$((i + 1))\n  curl -s -o /dev/null \"http://usuarios:8000/\"\n  curl -s -o /dev/null \"http://usuarios:8000/users/\"\n  curl -s -o /dev/null \"http://estadisticas:8001/stats\"\n  if [ $((i % 20)) -eq 0 ]; then\n    curl -s -o /dev/null -X POST \\\n      -H \"Content-Type: application/json\" \\\n      -d \"{\\\"name\\\":\\\"Carga $i\\\",\\\"email\\\":\\\"carga$i@demo.cl\\\"}\" \\\n      \"http://usuarios:8000/users/\"\n  fi\n  sleep 1\ndone\n"
+              ],
+              "command": [
+                "/bin/sh",
+                "-c"
+              ],
+              "image": "curlimages/curl:8.10.1",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "generador",
+              "resources": {
+                "limits": {
+                  "cpu": "100m",
+                  "memory": "64Mi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-gvkcb",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "initContainers": [
+            {
+              "args": [
+                "istio-iptables",
+                "-p",
+                "15001",
+                "-z",
+                "15006",
+                "-u",
+                "1337",
+                "-m",
+                "REDIRECT",
+                "-i",
+                "*",
+                "-x",
+                "",
+                "-b",
+                "*",
+                "-d",
+                "15090,15021,15020",
+                "--log_output_level=default:info"
+              ],
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "istio-init",
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "add": [
+                    "NET_ADMIN",
+                    "NET_RAW"
+                  ],
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "privileged": false,
+                "readOnlyRootFilesystem": false,
+                "runAsGroup": 0,
+                "runAsNonRoot": false,
+                "runAsUser": 0
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-gvkcb",
+                  "readOnly": true
+                }
+              ]
+            },
+            {
+              "args": [
+                "proxy",
+                "sidecar",
+                "--domain",
+                "$(POD_NAMESPACE).svc.cluster.local",
+                "--proxyLogLevel=warning",
+                "--proxyComponentLogLevel=misc:error",
+                "--log_output_level=default:info"
+              ],
+              "env": [
+                {
+                  "name": "PILOT_CERT_PROVIDER",
+                  "value": "istiod"
+                },
+                {
+                  "name": "CA_ADDR",
+                  "value": "istiod.istio-system.svc:15012"
+                },
+                {
+                  "name": "POD_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.name"
+                    }
+                  }
+                },
+                {
+                  "name": "POD_NAMESPACE",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    }
+                  }
+                },
+                {
+                  "name": "INSTANCE_IP",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "status.podIP"
+                    }
+                  }
+                },
+                {
+                  "name": "SERVICE_ACCOUNT",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "spec.serviceAccountName"
+                    }
+                  }
+                },
+                {
+                  "name": "HOST_IP",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "status.hostIP"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_CPU_LIMIT",
+                  "valueFrom": {
+                    "resourceFieldRef": {
+                      "divisor": "1",
+                      "resource": "limits.cpu"
+                    }
+                  }
+                },
+                {
+                  "name": "PROXY_CONFIG",
+                  "value": "{}\n"
+                },
+                {
+                  "name": "ISTIO_META_POD_PORTS",
+                  "value": "[\n]"
+                },
+                {
+                  "name": "ISTIO_META_APP_CONTAINERS",
+                  "value": "generador"
+                },
+                {
+                  "name": "GOMEMLIMIT",
+                  "valueFrom": {
+                    "resourceFieldRef": {
+                      "divisor": "1",
+                      "resource": "limits.memory"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_META_CLUSTER_ID",
+                  "value": "Kubernetes"
+                },
+                {
+                  "name": "ISTIO_META_NODE_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "spec.nodeName"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_META_INTERCEPTION_MODE",
+                  "value": "REDIRECT"
+                },
+                {
+                  "name": "ISTIO_META_WORKLOAD_NAME",
+                  "value": "generador-trafico"
+                },
+                {
+                  "name": "ISTIO_META_OWNER",
+                  "value": "kubernetes://apis/apps/v1/namespaces/devops-ep3/deployments/generador-trafico"
+                },
+                {
+                  "name": "ISTIO_META_MESH_ID",
+                  "value": "cluster.local"
+                },
+                {
+                  "name": "TRUST_DOMAIN",
+                  "value": "cluster.local"
+                }
+              ],
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imagePullPolicy": "IfNotPresent",
+              "lifecycle": {
+                "preStop": {
+                  "exec": {
+                    "command": [
+                      "pilot-agent",
+                      "request",
+                      "--debug-port=15020",
+                      "POST",
+                      "drain"
+                    ]
+                  }
+                }
+              },
+              "name": "istio-proxy",
+              "ports": [
+                {
+                  "containerPort": 15090,
+                  "name": "http-envoy-prom",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 4,
+                "httpGet": {
+                  "path": "/healthz/ready",
+                  "port": 15021,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 15,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartPolicy": "Always",
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "privileged": false,
+                "readOnlyRootFilesystem": true,
+                "runAsGroup": 1337,
+                "runAsNonRoot": true,
+                "runAsUser": 1337
+              },
+              "startupProbe": {
+                "failureThreshold": 600,
+                "httpGet": {
+                  "path": "/healthz/ready",
+                  "port": 15021,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                  "name": "workload-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/credential-uds",
+                  "name": "credential-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                  "name": "workload-certs"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio",
+                  "name": "istiod-ca-cert"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio/crl",
+                  "name": "istio-ca-crl"
+                },
+                {
+                  "mountPath": "/var/lib/istio/data",
+                  "name": "istio-data"
+                },
+                {
+                  "mountPath": "/etc/istio/proxy",
+                  "name": "istio-envoy"
+                },
+                {
+                  "mountPath": "/var/run/secrets/tokens",
+                  "name": "istio-token"
+                },
+                {
+                  "mountPath": "/etc/istio/pod",
+                  "name": "istio-podinfo"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-gvkcb",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "nodeName": "ip-192-168-35-164.ec2.internal",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "emptyDir": {},
+              "name": "workload-socket"
+            },
+            {
+              "emptyDir": {},
+              "name": "credential-socket"
+            },
+            {
+              "emptyDir": {},
+              "name": "workload-certs"
+            },
+            {
+              "emptyDir": {
+                "medium": "Memory"
+              },
+              "name": "istio-envoy"
+            },
+            {
+              "emptyDir": {},
+              "name": "istio-data"
+            },
+            {
+              "downwardAPI": {
+                "defaultMode": 420,
+                "items": [
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.labels"
+                    },
+                    "path": "labels"
+                  },
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.annotations"
+                    },
+                    "path": "annotations"
+                  }
+                ]
+              },
+              "name": "istio-podinfo"
+            },
+            {
+              "name": "istio-token",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "audience": "istio-ca",
+                      "expirationSeconds": 43200,
+                      "path": "istio-token"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "istio-ca-root-cert"
+              },
+              "name": "istiod-ca-cert"
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "istio-ca-crl",
+                "optional": true
+              },
+              "name": "istio-ca-crl"
+            },
+            {
+              "name": "kube-api-access-gvkcb",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "allocatedResources": {
+            "cpu": "20m",
+            "memory": "56Mi"
+          },
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:59:07Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:59:09Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:59:10Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:59:10Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:59:06Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "16Mi"
+              },
+              "containerID": "containerd://2fe790b3350aef727f054f382ac974fa678777af2fba021d2ae65e494c46e080",
+              "image": "docker.io/curlimages/curl:8.10.1",
+              "imageID": "docker.io/curlimages/curl@sha256:d9b4541e214bcd85196d6e92e2753ac6d0ea699f0af5741f8c6cccbfcf00ef4b",
+              "lastState": {},
+              "name": "generador",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "100m",
+                  "memory": "64Mi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "16Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-30T17:59:10Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 10001,
+                  "supplementalGroups": [
+                    10001
+                  ],
+                  "uid": 10001
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-gvkcb",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "192.168.35.164",
+          "hostIPs": [
+            {
+              "ip": "192.168.35.164"
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "40Mi"
+              },
+              "containerID": "containerd://d13d584100cafb64c2e23ad3545c33ad5405915ad2de1f206847199215f6f742",
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imageID": "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+              "lastState": {},
+              "name": "istio-init",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "terminated": {
+                  "containerID": "containerd://d13d584100cafb64c2e23ad3545c33ad5405915ad2de1f206847199215f6f742",
+                  "exitCode": 0,
+                  "finishedAt": "2026-11-30T17:59:07Z",
+                  "reason": "Completed",
+                  "startedAt": "2026-11-30T17:59:07Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-gvkcb",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            },
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "40Mi"
+              },
+              "containerID": "containerd://5ca8a3ca6a3c754e09c24c431a60a75efdde9c517be5ea59fc61c83aeda52ae2",
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imageID": "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+              "lastState": {},
+              "name": "istio-proxy",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-30T17:59:08Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 1337,
+                  "supplementalGroups": [
+                    1337
+                  ],
+                  "uid": 1337
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                  "name": "workload-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/credential-uds",
+                  "name": "credential-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                  "name": "workload-certs"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio",
+                  "name": "istiod-ca-cert"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio/crl",
+                  "name": "istio-ca-crl"
+                },
+                {
+                  "mountPath": "/var/lib/istio/data",
+                  "name": "istio-data"
+                },
+                {
+                  "mountPath": "/etc/istio/proxy",
+                  "name": "istio-envoy"
+                },
+                {
+                  "mountPath": "/var/run/secrets/tokens",
+                  "name": "istio-token"
+                },
+                {
+                  "mountPath": "/etc/istio/pod",
+                  "name": "istio-podinfo"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-gvkcb",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "192.168.34.237",
+          "podIPs": [
+            {
+              "ip": "192.168.34.237"
+            }
+          ],
+          "qosClass": "Burstable",
+          "resources": {
+            "limits": {
+              "cpu": "2100m",
+              "memory": "1088Mi"
+            },
+            "requests": {
+              "memory": "56Mi"
+            }
+          },
+          "startTime": "2026-11-30T17:59:07Z"
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "annotations": {
+            "istio.io/rev": "default",
+            "kubectl.kubernetes.io/default-container": "usuarios",
+            "kubectl.kubernetes.io/default-logs-container": "usuarios",
+            "prometheus.io/path": "/stats/prometheus",
+            "prometheus.io/port": "15020",
+            "prometheus.io/scrape": "true",
+            "sidecar.istio.io/inject": "true",
+            "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+          },
+          "creationTimestamp": "2026-11-30T17:57:50Z",
+          "generateName": "usuarios-68b9677665-",
+          "generation": 1,
+          "labels": {
+            "app": "usuarios",
+            "pod-template-hash": "68b9677665",
+            "security.istio.io/tlsMode": "istio",
+            "service.istio.io/canonical-name": "usuarios",
+            "service.istio.io/canonical-revision": "v1",
+            "topology.kubernetes.io/region": "us-east-1",
+            "topology.kubernetes.io/zone": "us-east-1a",
+            "version": "v1"
+          },
+          "name": "usuarios-68b9677665-w4qt7",
+          "namespace": "devops-ep3",
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "usuarios-68b9677665",
+              "uid": "21737fd1-f400-4168-bbec-e0e6016caff9"
+            }
+          ],
+          "resourceVersion": "2487",
+          "uid": "62df3070-68f3-491e-bc8f-f70d183aa990"
+        },
+        "spec": {
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "DATABASE_URL",
+                  "value": "sqlite:////data/microservicio.db"
+                },
+                {
+                  "name": "PYTHONDONTWRITEBYTECODE",
+                  "value": "1"
+                }
+              ],
+              "image": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/usuarios:7de8254b2d11284b3ed90fa38a31e13eb97d9023",
+              "imagePullPolicy": "IfNotPresent",
+              "livenessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/app-health/usuarios/livez",
+                  "port": 15020,
+                  "scheme": "HTTP"
+                },
+                "initialDelaySeconds": 20,
+                "periodSeconds": 20,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "name": "usuarios",
+              "ports": [
+                {
+                  "containerPort": 8000,
+                  "name": "http",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/app-health/usuarios/readyz",
+                  "port": 15020,
+                  "scheme": "HTTP"
+                },
+                "initialDelaySeconds": 5,
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "256Mi"
+                },
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/data",
+                  "name": "datos"
+                },
+                {
+                  "mountPath": "/tmp",
+                  "name": "tmp"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ttjb8",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "initContainers": [
+            {
+              "args": [
+                "istio-iptables",
+                "-p",
+                "15001",
+                "-z",
+                "15006",
+                "-u",
+                "1337",
+                "-m",
+                "REDIRECT",
+                "-i",
+                "*",
+                "-x",
+                "",
+                "-b",
+                "*",
+                "-d",
+                "15090,15021,15020",
+                "--log_output_level=default:info"
+              ],
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "istio-init",
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "add": [
+                    "NET_ADMIN",
+                    "NET_RAW"
+                  ],
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "privileged": false,
+                "readOnlyRootFilesystem": false,
+                "runAsGroup": 0,
+                "runAsNonRoot": false,
+                "runAsUser": 0
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ttjb8",
+                  "readOnly": true
+                }
+              ]
+            },
+            {
+              "args": [
+                "proxy",
+                "sidecar",
+                "--domain",
+                "$(POD_NAMESPACE).svc.cluster.local",
+                "--proxyLogLevel=warning",
+                "--proxyComponentLogLevel=misc:error",
+                "--log_output_level=default:info"
+              ],
+              "env": [
+                {
+                  "name": "PILOT_CERT_PROVIDER",
+                  "value": "istiod"
+                },
+                {
+                  "name": "CA_ADDR",
+                  "value": "istiod.istio-system.svc:15012"
+                },
+                {
+                  "name": "POD_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.name"
+                    }
+                  }
+                },
+                {
+                  "name": "POD_NAMESPACE",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    }
+                  }
+                },
+                {
+                  "name": "INSTANCE_IP",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "status.podIP"
+                    }
+                  }
+                },
+                {
+                  "name": "SERVICE_ACCOUNT",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "spec.serviceAccountName"
+                    }
+                  }
+                },
+                {
+                  "name": "HOST_IP",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "status.hostIP"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_CPU_LIMIT",
+                  "valueFrom": {
+                    "resourceFieldRef": {
+                      "divisor": "1",
+                      "resource": "limits.cpu"
+                    }
+                  }
+                },
+                {
+                  "name": "PROXY_CONFIG",
+                  "value": "{}\n"
+                },
+                {
+                  "name": "ISTIO_META_POD_PORTS",
+                  "value": "[\n    {\"name\":\"http\",\"containerPort\":8000,\"protocol\":\"TCP\"}\n]"
+                },
+                {
+                  "name": "ISTIO_META_APP_CONTAINERS",
+                  "value": "usuarios"
+                },
+                {
+                  "name": "GOMEMLIMIT",
+                  "valueFrom": {
+                    "resourceFieldRef": {
+                      "divisor": "1",
+                      "resource": "limits.memory"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_META_CLUSTER_ID",
+                  "value": "Kubernetes"
+                },
+                {
+                  "name": "ISTIO_META_NODE_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "spec.nodeName"
+                    }
+                  }
+                },
+                {
+                  "name": "ISTIO_META_INTERCEPTION_MODE",
+                  "value": "REDIRECT"
+                },
+                {
+                  "name": "ISTIO_META_WORKLOAD_NAME",
+                  "value": "usuarios"
+                },
+                {
+                  "name": "ISTIO_META_OWNER",
+                  "value": "kubernetes://apis/apps/v1/namespaces/devops-ep3/deployments/usuarios"
+                },
+                {
+                  "name": "ISTIO_META_MESH_ID",
+                  "value": "cluster.local"
+                },
+                {
+                  "name": "TRUST_DOMAIN",
+                  "value": "cluster.local"
+                },
+                {
+                  "name": "ISTIO_KUBE_APP_PROBERS",
+                  "value": "{\"/app-health/usuarios/livez\":{\"httpGet\":{\"path\":\"/health\",\"port\":8000,\"scheme\":\"HTTP\"},\"timeoutSeconds\":3},\"/app-health/usuarios/readyz\":{\"httpGet\":{\"path\":\"/health\",\"port\":8000,\"scheme\":\"HTTP\"},\"timeoutSeconds\":3}}"
+                }
+              ],
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imagePullPolicy": "IfNotPresent",
+              "lifecycle": {
+                "preStop": {
+                  "exec": {
+                    "command": [
+                      "pilot-agent",
+                      "request",
+                      "--debug-port=15020",
+                      "POST",
+                      "drain"
+                    ]
+                  }
+                }
+              },
+              "name": "istio-proxy",
+              "ports": [
+                {
+                  "containerPort": 15090,
+                  "name": "http-envoy-prom",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 4,
+                "httpGet": {
+                  "path": "/healthz/ready",
+                  "port": 15021,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 15,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartPolicy": "Always",
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "privileged": false,
+                "readOnlyRootFilesystem": true,
+                "runAsGroup": 1337,
+                "runAsNonRoot": true,
+                "runAsUser": 1337
+              },
+              "startupProbe": {
+                "failureThreshold": 600,
+                "httpGet": {
+                  "path": "/healthz/ready",
+                  "port": 15021,
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 1,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                  "name": "workload-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/credential-uds",
+                  "name": "credential-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                  "name": "workload-certs"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio",
+                  "name": "istiod-ca-cert"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio/crl",
+                  "name": "istio-ca-crl"
+                },
+                {
+                  "mountPath": "/var/lib/istio/data",
+                  "name": "istio-data"
+                },
+                {
+                  "mountPath": "/etc/istio/proxy",
+                  "name": "istio-envoy"
+                },
+                {
+                  "mountPath": "/var/run/secrets/tokens",
+                  "name": "istio-token"
+                },
+                {
+                  "mountPath": "/etc/istio/pod",
+                  "name": "istio-podinfo"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ttjb8",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "nodeName": "ip-192-168-7-140.ec2.internal",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "fsGroup": 10001,
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "serviceAccount": "default",
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "emptyDir": {},
+              "name": "workload-socket"
+            },
+            {
+              "emptyDir": {},
+              "name": "credential-socket"
+            },
+            {
+              "emptyDir": {},
+              "name": "workload-certs"
+            },
+            {
+              "emptyDir": {
+                "medium": "Memory"
+              },
+              "name": "istio-envoy"
+            },
+            {
+              "emptyDir": {},
+              "name": "istio-data"
+            },
+            {
+              "downwardAPI": {
+                "defaultMode": 420,
+                "items": [
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.labels"
+                    },
+                    "path": "labels"
+                  },
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.annotations"
+                    },
+                    "path": "annotations"
+                  }
+                ]
+              },
+              "name": "istio-podinfo"
+            },
+            {
+              "name": "istio-token",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "audience": "istio-ca",
+                      "expirationSeconds": 43200,
+                      "path": "istio-token"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "istio-ca-root-cert"
+              },
+              "name": "istiod-ca-cert"
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "istio-ca-crl",
+                "optional": true
+              },
+              "name": "istio-ca-crl"
+            },
+            {
+              "emptyDir": {
+                "sizeLimit": "256Mi"
+              },
+              "name": "datos"
+            },
+            {
+              "emptyDir": {
+                "sizeLimit": "32Mi"
+              },
+              "name": "tmp"
+            },
+            {
+              "name": "kube-api-access-ttjb8",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  },
+                  {
+                    "downwardAPI": {
+                      "items": [
+                        {
+                          "fieldRef": {
+                            "apiVersion": "v1",
+                            "fieldPath": "metadata.namespace"
+                          },
+                          "path": "namespace"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "allocatedResources": {
+            "cpu": "110m",
+            "memory": "168Mi"
+          },
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:51Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodReadyToStartContainers"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:53Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Initialized"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:58:11Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:58:11Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "ContainersReady"
+            },
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-30T17:57:50Z",
+              "observedGeneration": 1,
+              "status": "True",
+              "type": "PodScheduled"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "containerID": "containerd://afb10fa891b2ee131e183d192d9ff4fa8d558eec0806f229e2bb55c7508d1395",
+              "image": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/usuarios:7de8254b2d11284b3ed90fa38a31e13eb97d9023",
+              "imageID": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/usuarios@sha256:3f37577ad82681d3f0296348f6fa68f6e83a3a9a0308aceaac2dd3d1e4d54486",
+              "lastState": {},
+              "name": "usuarios",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "256Mi"
+                },
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-30T17:57:59Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 10001,
+                  "supplementalGroups": [
+                    10001
+                  ],
+                  "uid": 10001
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/data",
+                  "name": "datos"
+                },
+                {
+                  "mountPath": "/tmp",
+                  "name": "tmp"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ttjb8",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "hostIP": "192.168.7.140",
+          "hostIPs": [
+            {
+              "ip": "192.168.7.140"
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "40Mi"
+              },
+              "containerID": "containerd://fb2a64e7b667cd95a52c9388fe51864d55d5e61c52feec0b46efcbcea12d7917",
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imageID": "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+              "lastState": {},
+              "name": "istio-init",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": false,
+              "state": {
+                "terminated": {
+                  "containerID": "containerd://fb2a64e7b667cd95a52c9388fe51864d55d5e61c52feec0b46efcbcea12d7917",
+                  "exitCode": 0,
+                  "finishedAt": "2026-11-30T17:57:52Z",
+                  "reason": "Completed",
+                  "startedAt": "2026-11-30T17:57:51Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 0,
+                  "supplementalGroups": [
+                    0,
+                    10001
+                  ],
+                  "uid": 0
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ttjb8",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            },
+            {
+              "allocatedResources": {
+                "cpu": "10m",
+                "memory": "40Mi"
+              },
+              "containerID": "containerd://5c7496b77d94fe5c33e22cc820670bc2954c51051c278b40e01172363902870d",
+              "image": "docker.io/istio/proxyv2:1.32.0",
+              "imageID": "docker.io/istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0",
+              "lastState": {},
+              "name": "istio-proxy",
+              "ready": true,
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "10m",
+                  "memory": "40Mi"
+                }
+              },
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-30T17:57:52Z"
+                }
+              },
+              "user": {
+                "linux": {
+                  "gid": 1337,
+                  "supplementalGroups": [
+                    1337,
+                    10001
+                  ],
+                  "uid": 1337
+                }
+              },
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                  "name": "workload-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/credential-uds",
+                  "name": "credential-socket"
+                },
+                {
+                  "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                  "name": "workload-certs"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio",
+                  "name": "istiod-ca-cert"
+                },
+                {
+                  "mountPath": "/var/run/secrets/istio/crl",
+                  "name": "istio-ca-crl"
+                },
+                {
+                  "mountPath": "/var/lib/istio/data",
+                  "name": "istio-data"
+                },
+                {
+                  "mountPath": "/etc/istio/proxy",
+                  "name": "istio-envoy"
+                },
+                {
+                  "mountPath": "/var/run/secrets/tokens",
+                  "name": "istio-token"
+                },
+                {
+                  "mountPath": "/etc/istio/pod",
+                  "name": "istio-podinfo"
+                },
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-ttjb8",
+                  "readOnly": true,
+                  "recursiveReadOnly": "Disabled"
+                }
+              ]
+            }
+          ],
+          "observedGeneration": 1,
+          "phase": "Running",
+          "podIP": "192.168.13.237",
+          "podIPs": [
+            {
+              "ip": "192.168.13.237"
+            }
+          ],
+          "qosClass": "Burstable",
+          "resources": {
+            "limits": {
+              "cpu": "2500m",
+              "memory": "1280Mi"
+            },
+            "requests": {
+              "cpu": "104m",
+              "memory": "168Mi"
+            }
+          },
+          "startTime": "2026-11-30T17:57:50Z"
+        }
+      }
+    ],
+    "kind": "List",
+    "metadata": {
+      "resourceVersion": ""
+    }
+  },
+  "services": {
+    "apiVersion": "v1",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": {
+          "creationTimestamp": "2026-11-30T17:56:40Z",
+          "labels": {
+            "app": "istio-egressgateway",
+            "app.kubernetes.io/instance": "istio",
+            "app.kubernetes.io/managed-by": "Helm",
+            "app.kubernetes.io/name": "istio-egressgateway",
+            "app.kubernetes.io/part-of": "istio",
+            "app.kubernetes.io/version": "1.32.0",
+            "helm.sh/chart": "istio-egress-1.32.0",
+            "install.operator.istio.io/owning-resource": "unknown",
+            "install.operator.istio.io/owning-resource-namespace": "istio-system",
+            "istio": "egressgateway",
+            "istio.io/rev": "default",
+            "operator.istio.io/component": "EgressGateways",
+            "operator.istio.io/managed": "Reconcile",
+            "operator.istio.io/version": "1.32.0",
+            "release": "istio"
+          },
+          "name": "istio-egressgateway",
+          "namespace": "istio-system",
+          "resourceVersion": "1905",
+          "uid": "e8de4bb1-20ed-4570-9bd7-241f6e3a3aad"
+        },
+        "spec": {
+          "clusterIP": "10.100.158.177",
+          "clusterIPs": [
+            "10.100.158.177"
+          ],
+          "internalTrafficPolicy": "Cluster",
+          "ipFamilies": [
+            "IPv4"
+          ],
+          "ipFamilyPolicy": "SingleStack",
+          "ports": [
+            {
+              "name": "http2",
+              "port": 80,
+              "protocol": "TCP",
+              "targetPort": 8080
+            },
+            {
+              "name": "https",
+              "port": 443,
+              "protocol": "TCP",
+              "targetPort": 8443
+            }
+          ],
+          "selector": {
+            "app": "istio-egressgateway",
+            "istio": "egressgateway"
+          },
+          "sessionAffinity": "None",
+          "type": "ClusterIP"
+        },
+        "status": {
+          "loadBalancer": {}
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": {
+          "creationTimestamp": "2026-11-30T17:56:40Z",
+          "finalizers": [
+            "service.kubernetes.io/load-balancer-cleanup"
+          ],
+          "labels": {
+            "app": "istio-ingressgateway",
+            "app.kubernetes.io/instance": "istio",
+            "app.kubernetes.io/managed-by": "Helm",
+            "app.kubernetes.io/name": "istio-ingressgateway",
+            "app.kubernetes.io/part-of": "istio",
+            "app.kubernetes.io/version": "1.32.0",
+            "helm.sh/chart": "istio-ingress-1.32.0",
+            "install.operator.istio.io/owning-resource": "unknown",
+            "install.operator.istio.io/owning-resource-namespace": "istio-system",
+            "istio": "ingressgateway",
+            "istio.io/rev": "default",
+            "operator.istio.io/component": "IngressGateways",
+            "operator.istio.io/managed": "Reconcile",
+            "operator.istio.io/version": "1.32.0",
+            "release": "istio"
+          },
+          "name": "istio-ingressgateway",
+          "namespace": "istio-system",
+          "resourceVersion": "1984",
+          "uid": "37d954aa-0194-4cab-9c05-633e52ad6526"
+        },
+        "spec": {
+          "allocateLoadBalancerNodePorts": true,
+          "clusterIP": "10.100.1.198",
+          "clusterIPs": [
+            "10.100.1.198"
+          ],
+          "externalTrafficPolicy": "Cluster",
+          "internalTrafficPolicy": "Cluster",
+          "ipFamilies": [
+            "IPv4"
+          ],
+          "ipFamilyPolicy": "SingleStack",
+          "ports": [
+            {
+              "name": "status-port",
+              "nodePort": 30573,
+              "port": 15021,
+              "protocol": "TCP",
+              "targetPort": 15021
+            },
+            {
+              "name": "http2",
+              "nodePort": 30326,
+              "port": 80,
+              "protocol": "TCP",
+              "targetPort": 8080
+            },
+            {
+              "name": "https",
+              "nodePort": 31492,
+              "port": 443,
+              "protocol": "TCP",
+              "targetPort": 8443
+            },
+            {
+              "name": "tcp",
+              "nodePort": 31286,
+              "port": 31400,
+              "protocol": "TCP",
+              "targetPort": 31400
+            },
+            {
+              "name": "tls",
+              "nodePort": 32142,
+              "port": 15443,
+              "protocol": "TCP",
+              "targetPort": 15443
+            }
+          ],
+          "selector": {
+            "app": "istio-ingressgateway",
+            "istio": "ingressgateway"
+          },
+          "sessionAffinity": "None",
+          "type": "LoadBalancer"
+        },
+        "status": {
+          "loadBalancer": {
+            "ingress": [
+              {
+                "hostname": "a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": {
+          "creationTimestamp": "2026-11-30T17:56:30Z",
+          "labels": {
+            "app": "istiod",
+            "app.kubernetes.io/instance": "istio",
+            "app.kubernetes.io/managed-by": "Helm",
+            "app.kubernetes.io/name": "istiod",
+            "app.kubernetes.io/part-of": "istio",
+            "app.kubernetes.io/version": "1.32.0",
+            "helm.sh/chart": "istiod-1.32.0",
+            "install.operator.istio.io/owning-resource": "unknown",
+            "install.operator.istio.io/owning-resource-namespace": "istio-system",
+            "istio": "pilot",
+            "istio.io/rev": "default",
+            "operator.istio.io/component": "Pilot",
+            "operator.istio.io/managed": "Reconcile",
+            "operator.istio.io/version": "1.32.0",
+            "release": "istio"
+          },
+          "name": "istiod",
+          "namespace": "istio-system",
+          "resourceVersion": "1800",
+          "uid": "cc34e14a-4c06-4667-8047-fe3ab42b1abd"
+        },
+        "spec": {
+          "clusterIP": "10.100.242.215",
+          "clusterIPs": [
+            "10.100.242.215"
+          ],
+          "internalTrafficPolicy": "Cluster",
+          "ipFamilies": [
+            "IPv4"
+          ],
+          "ipFamilyPolicy": "SingleStack",
+          "ports": [
+            {
+              "name": "grpc-xds",
+              "port": 15010,
+              "protocol": "TCP",
+              "targetPort": 15010
+            },
+            {
+              "name": "https-dns",
+              "port": 15012,
+              "protocol": "TCP",
+              "targetPort": 15012
+            },
+            {
+              "name": "https-webhook",
+              "port": 443,
+              "protocol": "TCP",
+              "targetPort": 15017
+            },
+            {
+              "name": "http-monitoring",
+              "port": 15014,
+              "protocol": "TCP",
+              "targetPort": 15014
+            }
+          ],
+          "selector": {
+            "app": "istiod",
+            "istio": "pilot"
+          },
+          "sessionAffinity": "None",
+          "type": "ClusterIP"
+        },
+        "status": {
+          "loadBalancer": {}
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": {
+          "creationTimestamp": "2026-11-30T17:56:50Z",
+          "labels": {
+            "app": "istiod",
+            "app.kubernetes.io/instance": "istio",
+            "app.kubernetes.io/managed-by": "Helm",
+            "app.kubernetes.io/name": "istiod",
+            "app.kubernetes.io/part-of": "istio",
+            "app.kubernetes.io/version": "1.32.0",
+            "helm.sh/chart": "istiod-1.32.0",
+            "install.operator.istio.io/owning-resource": "unknown",
+            "install.operator.istio.io/owning-resource-namespace": "istio-system",
+            "install.operator.istio.io/owning-resource-not-pruned": "true",
+            "istio": "pilot",
+            "istio.io/rev": "default",
+            "istio.io/tag": "default",
+            "operator.istio.io/component": "Pilot",
+            "operator.istio.io/managed": "Reconcile",
+            "operator.istio.io/version": "1.32.0",
+            "release": "istio"
+          },
+          "name": "istiod-revision-tag-default",
+          "namespace": "istio-system",
+          "resourceVersion": "2008",
+          "uid": "e77193d5-4328-4a2e-88da-2f6777a77896"
+        },
+        "spec": {
+          "clusterIP": "10.100.13.237",
+          "clusterIPs": [
+            "10.100.13.237"
+          ],
+          "internalTrafficPolicy": "Cluster",
+          "ipFamilies": [
+            "IPv4"
+          ],
+          "ipFamilyPolicy": "SingleStack",
+          "ports": [
+            {
+              "name": "grpc-xds",
+              "port": 15010,
+              "protocol": "TCP",
+              "targetPort": 15010
+            },
+            {
+              "name": "https-dns",
+              "port": 15012,
+              "protocol": "TCP",
+              "targetPort": 15012
+            },
+            {
+              "name": "https-webhook",
+              "port": 443,
+              "protocol": "TCP",
+              "targetPort": 15017
+            },
+            {
+              "name": "http-monitoring",
+              "port": 15014,
+              "protocol": "TCP",
+              "targetPort": 15014
+            }
+          ],
+          "selector": {
+            "app": "istiod",
+            "istio.io/rev": "default"
+          },
+          "sessionAffinity": "None",
+          "type": "ClusterIP"
+        },
+        "status": {
+          "loadBalancer": {}
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": {
+          "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"kiali\",\"app.kubernetes.io/instance\":\"kiali\",\"app.kubernetes.io/name\":\"kiali\",\"app.kubernetes.io/part-of\":\"kiali\",\"app.kubernetes.io/version\":\"v2.34.1\",\"helm.sh/chart\":\"kiali-server-2.34.1\",\"version\":\"v2.34.1\"},\"name\":\"kiali\",\"namespace\":\"istio-system\"},\"spec\":{\"ports\":[{\"appProtocol\":\"http\",\"name\":\"http\",\"port\":20001,\"protocol\":\"TCP\"},{\"appProtocol\":\"http\",\"name\":\"http-metrics\",\"port\":9090,\"protocol\":\"TCP\"}],\"selector\":{\"app.kubernetes.io/instance\":\"kiali\",\"app.kubernetes.io/name\":\"kiali\"}}}\n"
+          },
+          "creationTimestamp": "2026-11-30T17:57:55Z",
+          "finalizers": [
+            "service.kubernetes.io/load-balancer-cleanup"
+          ],
+          "labels": {
+            "app": "kiali",
+            "app.kubernetes.io/instance": "kiali",
+            "app.kubernetes.io/name": "kiali",
+            "app.kubernetes.io/part-of": "kiali",
+            "app.kubernetes.io/version": "v2.34.1",
+            "helm.sh/chart": "kiali-server-2.34.1",
+            "version": "v2.34.1"
+          },
+          "name": "kiali",
+          "namespace": "istio-system",
+          "resourceVersion": "3932",
+          "uid": "451a1086-b9a8-4ce4-a576-a0a5fbeb4404"
+        },
+        "spec": {
+          "allocateLoadBalancerNodePorts": true,
+          "clusterIP": "10.100.181.62",
+          "clusterIPs": [
+            "10.100.181.62"
+          ],
+          "externalTrafficPolicy": "Cluster",
+          "internalTrafficPolicy": "Cluster",
+          "ipFamilies": [
+            "IPv4"
+          ],
+          "ipFamilyPolicy": "SingleStack",
+          "ports": [
+            {
+              "name": "http",
+              "nodePort": 31160,
+              "port": 80,
+              "protocol": "TCP",
+              "targetPort": 20001
+            }
+          ],
+          "selector": {
+            "app.kubernetes.io/instance": "kiali",
+            "app.kubernetes.io/name": "kiali"
+          },
+          "sessionAffinity": "None",
+          "type": "LoadBalancer"
+        },
+        "status": {
+          "loadBalancer": {
+            "ingress": [
+              {
+                "hostname": "a451a1086b9a84ce4a576a0a5fbeb440-177031177.us-east-1.elb.amazonaws.com"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": {
+          "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"server\",\"app.kubernetes.io/instance\":\"prometheus\",\"app.kubernetes.io/name\":\"prometheus\",\"app.kubernetes.io/part-of\":\"prometheus\",\"app.kubernetes.io/version\":\"v3.10.0\",\"helm.sh/chart\":\"prometheus-28.13.0\"},\"name\":\"prometheus\",\"namespace\":\"istio-system\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":9090,\"protocol\":\"TCP\",\"targetPort\":9090}],\"selector\":{\"app.kubernetes.io/component\":\"server\",\"app.kubernetes.io/instance\":\"prometheus\",\"app.kubernetes.io/name\":\"prometheus\"},\"sessionAffinity\":\"None\",\"type\":\"ClusterIP\"}}\n"
+          },
+          "creationTimestamp": "2026-11-30T17:57:49Z",
+          "labels": {
+            "app.kubernetes.io/component": "server",
+            "app.kubernetes.io/instance": "prometheus",
+            "app.kubernetes.io/name": "prometheus",
+            "app.kubernetes.io/part-of": "prometheus",
+            "app.kubernetes.io/version": "v3.10.0",
+            "helm.sh/chart": "prometheus-28.13.0"
+          },
+          "name": "prometheus",
+          "namespace": "istio-system",
+          "resourceVersion": "2239",
+          "uid": "da63044a-2bbb-468e-905d-295c2536b9ba"
+        },
+        "spec": {
+          "clusterIP": "10.100.108.249",
+          "clusterIPs": [
+            "10.100.108.249"
+          ],
+          "internalTrafficPolicy": "Cluster",
+          "ipFamilies": [
+            "IPv4"
+          ],
+          "ipFamilyPolicy": "SingleStack",
+          "ports": [
+            {
+              "name": "http",
+              "port": 9090,
+              "protocol": "TCP",
+              "targetPort": 9090
+            }
+          ],
+          "selector": {
+            "app.kubernetes.io/component": "server",
+            "app.kubernetes.io/instance": "prometheus",
+            "app.kubernetes.io/name": "prometheus"
+          },
+          "sessionAffinity": "None",
+          "type": "ClusterIP"
+        },
+        "status": {
+          "loadBalancer": {}
+        }
+      }
+    ],
+    "kind": "List",
+    "metadata": {
+      "resourceVersion": ""
+    }
+  },
+  "application_metrics": {
+    "pod_cpu_utilization": {
+      "usuarios": {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "PodName",
+            "Value": "usuarios"
+          }
+        ],
+        "Label": "pod_cpu_utilization",
+        "Datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:18:00-03:00",
+            "Average": 1.1945787603953384,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 0.8036087395679794,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:19:00-03:00",
+            "Average": 1.2050417530781832,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 0.8736798112838869,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:16:00-03:00",
+            "Average": 1.1458140763533828,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:33:00-03:00",
+            "Average": 1.6071644831216056,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:17:00-03:00",
+            "Average": 1.1838888333618873,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:34:00-03:00",
+            "Average": 1.582647245724831,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:14:00-03:00",
+            "Average": 1.0882473552998604,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:31:00-03:00",
+            "Average": 1.55157692809566,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:13:00-03:00",
+            "Average": 1.0595377315776444,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:15:00-03:00",
+            "Average": 1.1471285488444596,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:32:00-03:00",
+            "Average": 1.54382055737907,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:29:00-03:00",
+            "Average": 1.463168354877465,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:11:00-03:00",
+            "Average": 1.028332556174625,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:30:00-03:00",
+            "Average": 1.5365788528014848,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:12:00-03:00",
+            "Average": 1.0726611745028158,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:27:00-03:00",
+            "Average": 1.4667116018684208,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:09:00-03:00",
+            "Average": 0.9935377375874099,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:28:00-03:00",
+            "Average": 1.4539919520365538,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:10:00-03:00",
+            "Average": 1.0257123185319201,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:25:00-03:00",
+            "Average": 1.3915999796165872,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:07:00-03:00",
+            "Average": 0.9797130346703696,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:26:00-03:00",
+            "Average": 1.388144943290786,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:08:00-03:00",
+            "Average": 0.9448102463494134,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 1.5588565860867047,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:22:00-03:00",
+            "Average": 1.31060026832378,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:24:00-03:00",
+            "Average": 1.379829110970875,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 1.2680041312312262,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:23:00-03:00",
+            "Average": 1.3131224359909581,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 0.8652934160191058,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:20:00-03:00",
+            "Average": 1.2433284018144353,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 0.843051331458642,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 0.911035482227902,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:21:00-03:00",
+            "Average": 1.2970734823386243,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      "estadisticas": {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "PodName",
+            "Value": "estadisticas"
+          }
+        ],
+        "Label": "pod_cpu_utilization",
+        "Datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:18:00-03:00",
+            "Average": 0.3129192374772073,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 0.30918017647332596,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:19:00-03:00",
+            "Average": 0.308995801903849,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 0.326303720409944,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:16:00-03:00",
+            "Average": 0.31463408218934524,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:33:00-03:00",
+            "Average": 0.3200613322526337,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:17:00-03:00",
+            "Average": 0.30779117067744977,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:34:00-03:00",
+            "Average": 0.32242210147755423,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:14:00-03:00",
+            "Average": 0.3046285208028904,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:31:00-03:00",
+            "Average": 0.31731776908507636,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:13:00-03:00",
+            "Average": 0.3078603812485424,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:15:00-03:00",
+            "Average": 0.30700896583420373,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:32:00-03:00",
+            "Average": 0.3209062324663502,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:29:00-03:00",
+            "Average": 0.3137179854323193,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:11:00-03:00",
+            "Average": 0.3147133544012963,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:30:00-03:00",
+            "Average": 0.32205093003136254,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:12:00-03:00",
+            "Average": 0.3165284968381786,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:27:00-03:00",
+            "Average": 0.3189898439347302,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:09:00-03:00",
+            "Average": 0.3158951980353418,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:28:00-03:00",
+            "Average": 0.3303473377322586,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:10:00-03:00",
+            "Average": 0.30316745127800865,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:25:00-03:00",
+            "Average": 0.3087322140762037,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:07:00-03:00",
+            "Average": 0.31241418861847337,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:26:00-03:00",
+            "Average": 0.3165903215617638,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:08:00-03:00",
+            "Average": 0.3019501996606257,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 0.553409147521222,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:22:00-03:00",
+            "Average": 0.3172415465206945,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:24:00-03:00",
+            "Average": 0.3165486640820574,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 0.388682043415008,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:23:00-03:00",
+            "Average": 0.3100340328358682,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 0.31348862930815796,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:20:00-03:00",
+            "Average": 0.3117074051399821,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 0.30947490924562887,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 0.31552102947210886,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:21:00-03:00",
+            "Average": 0.3094246035948329,
+            "Unit": "Percent"
+          }
+        ]
+      }
+    },
+    "pod_memory_utilization": {
+      "usuarios": {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "PodName",
+            "Value": "usuarios"
+          }
+        ],
+        "Label": "pod_memory_utilization",
+        "Datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:18:00-03:00",
+            "Average": 2.352736304728386,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 2.333285470022801,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:19:00-03:00",
+            "Average": 2.349172015646211,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 2.351717936419193,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:16:00-03:00",
+            "Average": 2.358642840921705,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:33:00-03:00",
+            "Average": 2.377177144149016,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:17:00-03:00",
+            "Average": 2.3608832512019293,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 2.2902084905439413,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:34:00-03:00",
+            "Average": 2.371983465772132,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:14:00-03:00",
+            "Average": 2.3372571064286536,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:31:00-03:00",
+            "Average": 2.439908631995299,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:13:00-03:00",
+            "Average": 2.3497830366317265,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:15:00-03:00",
+            "Average": 2.3445893582548427,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:32:00-03:00",
+            "Average": 2.36363284563675,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:29:00-03:00",
+            "Average": 2.35507855183953,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:11:00-03:00",
+            "Average": 2.35507855183953,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:30:00-03:00",
+            "Average": 2.4327800538309488,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:12:00-03:00",
+            "Average": 2.336646085443138,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:27:00-03:00",
+            "Average": 2.3609850880328485,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:09:00-03:00",
+            "Average": 2.3581336567671083,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:28:00-03:00",
+            "Average": 2.35507855183953,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:10:00-03:00",
+            "Average": 2.3481536473370177,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:25:00-03:00",
+            "Average": 2.3544675308540137,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:07:00-03:00",
+            "Average": 2.368113666197199,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:26:00-03:00",
+            "Average": 2.3422471111436987,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:08:00-03:00",
+            "Average": 2.3444875214239236,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 2.3693357081682307,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:22:00-03:00",
+            "Average": 2.341126906003587,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:24:00-03:00",
+            "Average": 2.347644463182421,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 2.3733073445740827,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:23:00-03:00",
+            "Average": 2.341534253327264,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 2.3283973021386752,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:20:00-03:00",
+            "Average": 2.3403122113562325,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 2.2966242108918564,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 2.362818150989396,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:21:00-03:00",
+            "Average": 2.3481536473370177,
+            "Unit": "Percent"
+          }
+        ]
+      },
+      "estadisticas": {
+        "dimensions": [
+          {
+            "Name": "ClusterName",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "Namespace",
+            "Value": "devops-ep3"
+          },
+          {
+            "Name": "PodName",
+            "Value": "estadisticas"
+          }
+        ],
+        "Label": "pod_memory_utilization",
+        "Datapoints": [
+          {
+            "Timestamp": "2026-11-30T15:18:00-03:00",
+            "Average": 1.9605097547015695,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:00:00-03:00",
+            "Average": 1.9125446136647217,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:19:00-03:00",
+            "Average": 1.9634121166202174,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:01:00-03:00",
+            "Average": 1.9665181194292325,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:16:00-03:00",
+            "Average": 1.956639970267886,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:33:00-03:00",
+            "Average": 1.956538129703508,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:17:00-03:00",
+            "Average": 1.9501733251783726,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T14:59:00-03:00",
+            "Average": 1.8960979759456824,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:34:00-03:00",
+            "Average": 1.9490531342461455,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:14:00-03:00",
+            "Average": 1.9529738378212387,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:31:00-03:00",
+            "Average": 1.9940140240575874,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:13:00-03:00",
+            "Average": 1.9448268975701266,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:15:00-03:00",
+            "Average": 1.9484930302241887,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:32:00-03:00",
+            "Average": 1.9560798637569567,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:29:00-03:00",
+            "Average": 2.0228338154733465,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:11:00-03:00",
+            "Average": 1.9473728192764739,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:30:00-03:00",
+            "Average": 1.997120039415172,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:12:00-03:00",
+            "Average": 1.9437066934670866,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:27:00-03:00",
+            "Average": 1.976599976994326,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:09:00-03:00",
+            "Average": 1.941517208343289,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:28:00-03:00",
+            "Average": 2.019422288378518,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:10:00-03:00",
+            "Average": 1.9414153715123699,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:25:00-03:00",
+            "Average": 1.9524137340066963,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:07:00-03:00",
+            "Average": 1.9755815999737294,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:26:00-03:00",
+            "Average": 1.9573018975351204,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:08:00-03:00",
+            "Average": 1.9505297403972408,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:05:00-03:00",
+            "Average": 1.9887185521993895,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:22:00-03:00",
+            "Average": 1.9607643358896127,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:24:00-03:00",
+            "Average": 1.9556215875433938,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:06:00-03:00",
+            "Average": 1.980928022292908,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:23:00-03:00",
+            "Average": 1.9630047461698372,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:03:00-03:00",
+            "Average": 1.9581165610703177,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:20:00-03:00",
+            "Average": 1.9556216049662019,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:02:00-03:00",
+            "Average": 1.942790128802512,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:04:00-03:00",
+            "Average": 1.9626992374401016,
+            "Unit": "Percent"
+          },
+          {
+            "Timestamp": "2026-11-30T15:21:00-03:00",
+            "Average": 1.963361188352575,
+            "Unit": "Percent"
+          }
+        ]
+      }
+    }
+  },
+  "status": "passed"
+}

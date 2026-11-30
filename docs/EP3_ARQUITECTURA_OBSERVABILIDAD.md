@@ -1,6 +1,6 @@
 # EP3 - Arquitectura de observabilidad
 
-Este documento responde al indicador **IE5**: describe la arquitectura objetivo,
+Este documento responde al indicador **IE5**: describe la arquitectura implementada,
 que muestra cada herramienta y como se complementan la malla de servicios y la
 observabilidad de infraestructura.
 
@@ -26,7 +26,7 @@ flowchart LR
         S3 --> E1
     end
 
-    S1 & S2 & S3 -->|metricas y trazas| PROM[Prometheus]
+    S1 & S2 & S3 -->|metricas HTTP| PROM[Prometheus]
     PROM --> KIA[Kiali]
     ISTIOD[istiod] -->|configuracion xDS| S1
     ISTIOD --> KIA
@@ -39,7 +39,7 @@ flowchart LR
 La malla responde **que pasa entre servicios**. CloudWatch responde **que pasa en
 la infraestructura que sostiene esos servicios**.
 
-## 2. Componentes previstos
+## 2. Componentes desplegados
 
 | Componente | Version o imagen | Namespace | Funcion |
 | --- | --- | --- | --- |
@@ -66,8 +66,9 @@ la infraestructura que sostiene esos servicios**.
 
 La diferencia clave: si el grafo de Kiali muestra latencia alta en `/stats`, hay
 que mirar CloudWatch para saber si el pod de `estadisticas` esta limitado por CPU
-o memoria. Si CloudWatch muestra CPU normal y Kiali muestra errores 5xx, el
-problema esta en la logica o en el enrutamiento, no en la capacidad.
+o memoria. Si no hay presion global de recursos y Kiali registra errores 5xx,
+corresponde revisar rutas, dependencias y logs antes de atribuir el fallo a
+capacidad. La CPU por si sola no permite descartar todas las causas posibles.
 
 ## 4. Flujo de una peticion
 
@@ -121,19 +122,17 @@ Los recursos que generan costo en este montaje son el cluster EKS, los nodos
 gateway. El orden de limpieza es: aplicacion, observabilidad, cluster y, si
 corresponde, repositorios ECR.
 
-El script `99-limpiar.sh` elimina los recursos y verifica que no queden
-balanceadores ni volumenes disponibles. El detalle de los comandos esta en la
-guia de despliegue.
+El script `99-limpiar.sh` contempla el retiro de recursos. La limpieza final
+todavia no se ejecuto: el entorno sigue activo y el indicador IE6 esta pendiente.
+El detalle de los comandos esta en la guia de despliegue.
 
-## 8. Secciones que debe redactar el equipo
+## 8. Resultados y conclusiones tecnicas
 
-De acuerdo con las indicaciones de uso de IA de la evaluacion, estas secciones
-no se generan con asistencia automatica:
+El [informe principal](../README.md) contiene los resultados de solicitudes,
+latencias, errores, CPU, memoria y logs, sus figuras y el analisis de la prueba
+de fallo. Las conclusiones diferencian recuperacion de disponibilidad de
+recuperacion de latencia y explicitan el alcance de la demostracion.
 
-- Justificacion tecnica de las decisiones de arquitectura.
-- Analisis de los resultados observados en Kiali y CloudWatch.
-- Conclusiones del equipo.
-- Reflexion individual de cada integrante.
-
-Cada integrante debe escribir su reflexion en la seccion de conclusiones del
-README, sin apoyo de IA.
+Los datos originales se conservan en `docs/evidencias/EP3/2026-11-30/`.
+Las figuras son visualizaciones de esos datos; no se presentan como capturas
+de las interfaces de Kiali o de la consola AWS.

@@ -24,8 +24,9 @@ corresponde a una version del verificador que no contaba los sidecars nativos
 de Istio: ese defecto se corrigio y la verificacion posterior aprobo. No es una
 evidencia de entrega aprobada.
 
-**Pendiente:** capturas de la interfaz de Kiali y de la consola, analisis y textos
-del equipo, y la limpieza verificable del indicador IE6. Los recursos siguen
+**Pendiente:** capturas de la interfaz de Kiali y de la consola, y la limpieza
+verificable del indicador IE6. El analisis tecnico y las conclusiones se
+encuentran en el README actualizado. Los recursos siguen
 activos y consumen saldo del laboratorio. SQLite usa `emptyDir` en esta
 demostracion; sus datos se pierden al recrear el pod de usuarios.
 El grafico de CloudWatch se obtuvo por API; no se presenta como captura del navegador.
@@ -37,7 +38,7 @@ El grafico de CloudWatch se obtuvo por API; no se presenta como captura del nave
 | `verificacion-<fecha>.json` | `k8s/scripts/08-verificar-entrega.sh` |
 | `limpieza-<fecha>.log` | `k8s/scripts/99-limpiar.sh` |
 
-## Capturas que debe agregar el equipo
+## Capturas de interfaz pendientes
 
 | Archivo sugerido | Indicador | Contenido |
 | --- | --- | --- |
@@ -51,3 +52,17 @@ El grafico de CloudWatch se obtuvo por API; no se presenta como captura del nave
 
 Las capturas deben corresponder a una ejecucion real del procedimiento descrito
 en `docs/EP3_GUIA_DESPLIEGUE.md`.
+
+## Figuras incorporadas al informe
+
+El README contiene cinco figuras trazables a los registros de la ejecucion:
+
+1. [Malla observada](2026-11-30/figuras/01-malla-observada.png), representada desde el JSON de Kiali.
+2. [Solicitudes y latencia](2026-11-30/figuras/02-prometheus-trafico-latencia.png), desde Prometheus.
+3. [Fallo y recuperacion](2026-11-30/figuras/03-fallo-y-recuperacion.png), desde las muestras HTTP.
+4. [Recursos de nodos](2026-11-30/figuras/04-cloudwatch-nodos.png), desde CloudWatch.
+5. [Recursos de aplicaciones](2026-11-30/figuras/05-cloudwatch-aplicaciones.png), desde consultas explicitas de ambas API.
+
+La [lectura adicional](2026-11-30/readme/estado-y-metricas.json) conserva el estado
+de nodos y pods y las series de CPU y memoria de usuarios y estadisticas. Las
+figuras son graficos de datos y no capturas de las consolas.
