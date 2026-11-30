@@ -113,7 +113,7 @@ justificacion del equipo (ver seccion 8).
 | IE3 | `k8s/istio/` y `k8s/scripts/06-instalar-observabilidad.sh` | Grafo de Kiali con trafico, latencias y errores |
 | IE4 | `k8s/observability/` y el dashboard | Capturas de Container Insights y de CloudWatch Logs |
 | IE5 | Este documento | Diagrama y tablas de la seccion 3 |
-| IE6 | `k8s/scripts/99-limpiar.sh` | Registro en `docs/evidencias/EP3/limpieza-*.log` y consola sin recursos |
+| IE6 | Retiro de los recursos del proyecto | Inventarios, registro y resultado en `docs/evidencias/EP3/limpieza/20261130T202647Z/` |
 
 ## 7. Operacion y costos
 
@@ -122,17 +122,22 @@ Los recursos que generan costo en este montaje son el cluster EKS, los nodos
 gateway. El orden de limpieza es: aplicacion, observabilidad, cluster y, si
 corresponde, repositorios ECR.
 
-El script `99-limpiar.sh` contempla el retiro de recursos. La limpieza final
-todavia no se ejecuto: el entorno sigue activo y el indicador IE6 esta pendiente.
-El detalle de los comandos esta en la guia de despliegue.
+La limpieza final se ejecuto y verifico el 30-11-2026 a las 17:43:59 (UTC-03:00).
+Se comprobaron la eliminacion del cluster, nodos, volumenes, balanceadores y VPC,
+y el retiro de los repositorios ECR, dashboard y grupos de logs de la EP3.
+Los roles IAM preexistentes del Lab se conservaron. Los inventarios y el registro
+estan en `docs/evidencias/EP3/limpieza/20261130T202647Z/`; el informe principal
+enlaza los resultados y precisa el alcance de la comprobacion.
 
 ## 8. Resultados y conclusiones tecnicas
 
 El [informe principal](../README.md) contiene los resultados de solicitudes,
-latencias, errores, CPU, memoria y logs, sus figuras y el analisis de la prueba
+latencias, errores, CPU, memoria y logs, sus capturas y el analisis de la prueba
 de fallo. Las conclusiones diferencian recuperacion de disponibilidad de
 recuperacion de latencia y explicitan el alcance de la demostracion.
 
 Los datos originales se conservan en `docs/evidencias/EP3/2026-11-30/`.
-Las figuras son visualizaciones de esos datos; no se presentan como capturas
-de las interfaces de Kiali o de la consola AWS.
+El informe utiliza once capturas reales de EKS, CloudFormation, Kiali y CloudWatch,
+proporcionadas durante la recoleccion manual y conservadas sin modificaciones en
+`docs/evidencias/EP3/2026-11-30/capturas/`.
+Los pies distinguen las ventanas de las capturas de las consultas de API.

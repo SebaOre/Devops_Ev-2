@@ -22,17 +22,6 @@ aplicación quedaron en **`2/2 Running`**. Se verificaron la interfaz pública, 
 CRUD de usuarios, las estadísticas y la restauración de las respuestas HTTP
 después de un fallo temporal de enrutamiento.
 
-| Indicador | Implementación y evidencia | Estado documentado |
-| --- | --- | --- |
-| [IE1 · EKS — 20%](#ie1) | Configuración reproducible, roles existentes, dos nodos y stacks completos. | Verificado mediante AWS y Kubernetes. |
-| [IE2 · Istio — 20%](#ie2) | Inyección automática, proxies y aplicaciones `2/2`. | Verificado en los cuatro pods. |
-| [IE3 · Malla — 20%](#ie3) | Kiali + Prometheus, tráfico, rutas, latencias y errores. | APIs y resultados registrados; captura de interfaz pendiente. |
-| [IE4 · CloudWatch — 15%](#ie4) | CPU, memoria, agentes y logs. | Series y eventos conservados; captura de consola pendiente. |
-| [IE5 · Arquitectura — 15%](#ie5) | Diagrama, funciones y análisis de decisiones. | Documentado en este informe. |
-| [IE6 · Operación responsable — 10%](#ie6) | Inventario y procedimiento de retiro. | Limpieza final pendiente. |
-
-Los porcentajes son las ponderaciones de la pauta, no una calificación asignada.
-
 ## Arquitectura implementada
 
 ```mermaid
@@ -99,6 +88,24 @@ Los complementos `vpc-cni`, `kube-proxy`, `coredns` y `metrics-server` quedaron
 `eksctl-devops-ep3-nodegroup-workers` finalizaron en `CREATE_COMPLETE`.
 El inventario registró dos balanceadores y ningún NAT Gateway en la VPC del proyecto.
 
+![Consola AWS: clúster devops-ep3 activo y Kubernetes 1.36](docs/evidencias/EP3/2026-11-30/capturas/01-eks-cluster-activo.png)
+
+**Captura 1.** Información del clúster en la consola de Amazon EKS: nombre
+`devops-ep3`, estado **Activo**, Kubernetes **1.36**, plataforma `eks.19` y rol
+preexistente `LabEksClusterRole`. La captura acredita el estado del plano de
+control; la disponibilidad de los nodos se documenta por separado.
+
+![Dos nodos t3.medium preparados y grupo workers activo](docs/evidencias/EP3/2026-11-30/capturas/02-eks-nodos-preparados.png)
+
+**Captura 2.** Los dos nodos `t3.medium` figuran como **Preparado** y el grupo
+`workers` aparece **Activo**, con tamaño deseado de dos nodos.
+
+![Pilas de CloudFormation del clúster y del grupo de nodos en CREATE_COMPLETE](docs/evidencias/EP3/2026-11-30/capturas/11-cloudformation-pilas-completas.png)
+
+**Captura 3.** Las pilas `eksctl-devops-ep3-cluster` y
+`eksctl-devops-ep3-nodegroup-workers` muestran **CREATE_COMPLETE**.
+La captura acredita la creación de la infraestructura del clúster y sus nodos.
+
 **Evidencias:** [estados de AWS e inventario](docs/evidencias/EP3/2026-11-30/infraestructura.json),
 [aprovisionamiento final](docs/evidencias/EP3/2026-11-30/cluster-final-check.log)
 y [lectura posterior de nodos y pods](docs/evidencias/EP3/2026-11-30/readme/estado-y-metricas.json).
@@ -123,6 +130,27 @@ El namespace `devops-ep3` tiene `istio-injection=enabled`. Se desplegaron
 Istio utiliza sidecars nativos: `istio-proxy` aparece en `initContainers` con
 `restartPolicy: Always`. La columna `2/2` considera la aplicación y ese proxy.
 El verificador contempla tanto este formato como los sidecars tradicionales.
+
+![Cuatro pods del namespace devops-ep3 en ejecución](docs/evidencias/EP3/2026-11-30/capturas/03-pods-devops-ep3-ejecucion.png)
+
+**Captura 4.** La consola filtrada por `devops-ep3` muestra usuarios, dos réplicas
+de estadísticas y el generador de tráfico en ejecución. Esta vista muestra el
+estado de los pods; los conteos `2/2` de la tabla proceden del registro de verificación.
+
+<details>
+<summary>Capturas 5 y 6: aplicación usuarios y sidecar nativo de Istio</summary>
+
+![Contenedor usuarios con imagen de ECR, puerto 8000 y estado en ejecución](docs/evidencias/EP3/2026-11-30/capturas/04a-usuarios-contenedor-ejecucion.png)
+
+**Captura 5.** El contenedor `usuarios` ejecuta la imagen publicada en ECR,
+expone `8000/TCP` y utiliza SQLite en `/data`.
+
+![Sidecar istio-proxy 1.32.0 en ejecución dentro de los contenedores init](docs/evidencias/EP3/2026-11-30/capturas/04b-usuarios-istio-proxy-ejecucion.png)
+
+**Captura 6.** `istio-proxy`, imagen `istio/proxyv2:1.32.0`, figura **En ejecución**
+dentro de los contenedores init del mismo pod, conforme al formato de sidecar nativo.
+
+</details>
 
 La [PeerAuthentication](k8s/istio/peerauthentication.yaml) establece mTLS `STRICT`;
 los [DestinationRule](k8s/istio/destinationrule.yaml) definen políticas de
@@ -156,40 +184,39 @@ Se instalaron Kiali y Prometheus desde los manifiestos de Istio 1.32.0. Kiali
 se expuso por LoadBalancer, puerto público 80 y destino 20001. El generador
 consulta ambas API e inserta un usuario cada veinte iteraciones.
 
+<details>
+<summary>Captura 7: exposición de Kiali mediante LoadBalancer</summary>
+
+![Servicio kiali de tipo LoadBalancer en istio-system, puerto 80 hacia 20001](docs/evidencias/EP3/2026-11-30/capturas/10-kiali-loadbalancer-puerto80.png)
+
+**Captura 7.** El servicio `kiali` pertenece a `istio-system`, es de tipo
+`LoadBalancer` y publica HTTP en el puerto **80** hacia el puerto **20001**.
+La consola muestra el nombre DNS asignado por AWS.
+
+</details>
+
 ### Grafo y dependencias
 
-![Grafo elaborado con los nodos y tasas devueltos por Kiali](docs/evidencias/EP3/2026-11-30/figuras/01-malla-observada.png)
+![Interfaz de Kiali con tasas de tráfico, tiempos de respuesta y errores](docs/evidencias/EP3/2026-11-30/capturas/06-kiali-tasas-latencias-errores.png)
 
-**Figura 1.** Representación del JSON devuelto por Kiali, no captura de su
-interfaz. La ventana de 600 segundos contiene seis nodos y siete conexiones.
-Los nodos `Service` y `Workload` se muestran por separado.
+**Captura 8.** Grafo real de Kiali para `devops-ep3`, ventana de cinco minutos
+del 30 de noviembre de 2026, de 16:21:43 a 16:26:43 en la interfaz. Se distinguen
+el generador, estadísticas, usuarios y el ingress. Las conexiones muestran tasas,
+tiempos de respuesta y errores; el resumen registra **2,75 solicitudes/s**,
+**99,75% de éxito** y **0,25% de error**. La conexión naranja señala errores
+en esa ventana; la imagen no identifica su código HTTP ni acredita por sí sola
+su causa. Esta captura y la prueba controlada siguiente corresponden a ventanas distintas.
 
-Se observa la dependencia `estadisticas → usuarios`, el tráfico del generador
-y las solicitudes del ingress. La entrada hacia estadísticas registró 5,0% de
-5xx en esa ventana; el tráfico interno del generador hacia estadísticas conservó
-respuestas 200. Las banderas de Envoy `FI` y `DI,FI` identifican la inyección
-de fallo utilizada. El JSON informa mTLS en los enlaces internos observados.
-
-La proporción de Kiali no equivale a la de la muestra del cliente: agrega
-solicitudes durante 600 segundos, mientras la prueba contó solo sus 160 peticiones.
-**Fuente:** [grafo completo](docs/evidencias/EP3/2026-11-30/observabilidad.json).
+Se observa la dependencia `estadisticas → usuarios` y el tráfico del generador
+hacia ambos servicios. El [registro de API](docs/evidencias/EP3/2026-11-30/observabilidad.json)
+se conserva como respaldo independiente de esta captura.
 
 ### Solicitudes y latencia en Prometheus
 
-![Tasas HTTP y latencias de la malla obtenidas de Prometheus](docs/evidencias/EP3/2026-11-30/figuras/02-prometheus-trafico-latencia.png)
-
-**Figura 2.** Tasas calculadas con `rate[2m]` y p95 del histograma de Envoy en
-una ventana de cinco minutos. Son consultas y ventanas distintas de las de Kiali.
-
-| Serie | Valor registrado |
-| --- | ---: |
-| Estadísticas → usuarios, HTTP 200 | 2,952 solicitudes/s |
-| Generador → usuarios, HTTP 200 | 1,810 solicitudes/s |
-| Generador → estadísticas, HTTP 200 | 0,905 solicitudes/s |
-| Ingress → estadísticas, HTTP 200 | 1,667 solicitudes/s |
-| p95 de usuarios, histograma de la malla | 7,34 ms |
-| p95 de estadísticas, histograma de la malla | 21,93 ms |
-
+Prometheus recopiló las métricas HTTP de Envoy que utiliza Kiali. Se consultaron
+la tasa de solicitudes por origen, destino y código de respuesta, y el histograma
+de duración. Las respuestas originales están en el
+[registro de observabilidad](docs/evidencias/EP3/2026-11-30/observabilidad.json).
 Las consultas ejecutadas fueron:
 
 ```promql
@@ -206,10 +233,9 @@ histogram_quantile(0.95,
 )
 ```
 
-El p95 de estadísticas fue superior al de usuarios. Es coherente con una
-operación que incluye otra consulta HTTP, pero no demuestra que esa dependencia
-explique toda la diferencia. El tiempo de Envoy tampoco equivale al del cliente
-externo, que incluye red, balanceador y procesamiento de entrada.
+El tiempo de Envoy corresponde al tramo observado por el proxy. El tiempo del
+cliente externo incluye además la red, el balanceador y el procesamiento de entrada;
+por ello no se comparan como si fueran la misma medida.
 
 ### Fallo controlado y restauración
 
@@ -217,16 +243,14 @@ Se aplicó temporalmente el [manifiesto de fallo](k8s/istio/opcional-fallo.yaml)
 sobre `/stats`: 15% de abortos HTTP 500 y 10% de demoras de 800 ms configurados.
 Después se reaplicó la ruta normal y se comprobó su estado.
 
-![Errores y latencias en las tres fases de la prueba](docs/evidencias/EP3/2026-11-30/figuras/03-fallo-y-recuperacion.png)
+El [registro de la prueba](docs/evidencias/EP3/2026-11-30/fallo-controlado.json)
+conserva las solicitudes individuales. Sus conteos son:
 
-**Figura 3.** Respuestas y percentiles medidos por el cliente externo en las tres
-fases. La latencia posterior elevada se conserva en la comparación.
-
-| Fase | Solicitudes | HTTP 200 | HTTP 500 | Error observado | p50 externo | p95 externo |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Antes | 40 | 40 | 0 | 0% | 290,58 ms | 560,17 ms |
-| Fallo | 160 | 135 | 25 | 15,625% | 299,82 ms | 1.302,54 ms |
-| Después de restaurar | 40 | 40 | 0 | 0% | 302,19 ms | 3.308,33 ms |
+| Fase | Solicitudes | HTTP 200 | HTTP 500 |
+| --- | ---: | ---: | ---: |
+| Antes | 40 | 40 | 0 |
+| Fallo | 160 | 135 | 25 |
+| Después de restaurar | 40 | 40 | 0 |
 
 Los errores se aproximaron al 15% configurado, sin exigir coincidencia exacta
 por su selección probabilística. La restauración recuperó HTTP 200 en las
@@ -252,60 +276,38 @@ Se registraron los grupos `/aws/containerinsights/devops-ep3/application`,
 
 ### Recursos de los nodos
 
-![CPU y memoria de los dos nodos, separadas por NodeName](docs/evidencias/EP3/2026-11-30/figuras/04-cloudwatch-nodos.png)
+![Dashboard de CloudWatch con CPU y memoria de los dos nodos](docs/evidencias/EP3/2026-11-30/capturas/07-cloudwatch-dashboard-cpu-memoria-nodos.png)
 
-**Figura 4.** Series de CloudWatch con `Average` y períodos de 60 segundos.
-Se muestran los nodos por separado; no se suma el agregado del clúster.
-
-| Nodo | CPU: mínimo–máximo | Memoria: mínimo–máximo |
-| --- | ---: | ---: |
-| `ip-192-168-7-140` | 6,12%–7,75% | 26,18%–29,54% |
-| `ip-192-168-35-164` | 5,93%–6,57% | 19,26%–20,28% |
-
-La ventana no muestra saturación global de CPU o memoria. Describe la carga
-de demostración; no es una prueba de capacidad máxima ni descarta límites de
-un contenedor particular.
+**Captura 9.** Dashboard `DevOps-EP3-devops-ep3` en CloudWatch, intervalo de una
+hora y zona horaria UTC. Los gráficos de CPU y memoria distinguen los dos nodos.
+La ventana mostrada no presenta saturación global de esos recursos; corresponde
+a la carga de demostración y no acredita la capacidad máxima del entorno.
 
 ### Recursos de las aplicaciones
 
-![Series explícitas de CPU y memoria de usuarios y estadísticas](docs/evidencias/EP3/2026-11-30/figuras/05-cloudwatch-aplicaciones.png)
+![CPU y memoria por pod con las leyendas estadísticas, generador de tráfico y usuarios](docs/evidencias/EP3/2026-11-30/capturas/08-cloudwatch-cpu-memoria-pods.png)
 
-**Figura 5.** Lectura adicional con `ClusterName=devops-ep3`,
-`Namespace=devops-ep3` y `PodName=usuarios/estadisticas`. Se consultaron
-expresamente ambas aplicaciones, en lugar de las primeras métricas disponibles.
+**Captura 10.** CloudWatch muestra CPU y memoria del namespace `devops-ep3`
+con las leyendas `estadisticas`, `generador-trafico` y `usuarios`. La serie de CPU
+de usuarios aumenta durante la ventana; las series de memoria se mantienen
+relativamente estables. La imagen no identifica por sí sola la causa de esa variación.
 
-| Serie agrupada bajo PodName | CPU: mínimo–máximo | Memoria: mínimo–máximo |
-| --- | ---: | ---: |
-| `usuarios` | 0,80%–1,61% | 2,29%–2,44% |
-| `estadisticas` | 0,30%–0,55% | 1,90%–2,02% |
+Estas métricas de utilización no representan el porcentaje del límite configurado
+del pod. Los [registros de consultas](docs/evidencias/EP3/2026-11-30/readme/estado-y-metricas.json)
+se conservan como respaldo y corresponden a una ventana distinta de la captura.
 
-Estas métricas `pod_*_utilization` no son el porcentaje del límite declarado
-del pod; AWS define métricas diferentes con sufijo `_over_pod_limit` para ello.
-[Referencia de cálculo de AWS](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-reference-performance-entries-EKS.html).
+### Logs y reinicios
 
-**Datos:** [lectura de aplicaciones y estado](docs/evidencias/EP3/2026-11-30/readme/estado-y-metricas.json),
-[rangos y muestras](docs/evidencias/EP3/2026-11-30/readme/resumen-metricas.json)
-y [lectura original de nodos](docs/evidencias/EP3/2026-11-30/observabilidad.json).
-Se conserva además un [gráfico generado directamente por AWS](docs/evidencias/EP3/2026-11-30/cloudwatch-metricas.png).
+![CloudWatch con reinicios, red de los nodos y logs HTTP de la aplicación](docs/evidencias/EP3/2026-11-30/capturas/09-cloudwatch-logs-reinicios-red.png)
 
-### Logs correlacionados con las solicitudes
+**Captura 11.** El dashboard muestra cero reinicios en las series visibles,
+tráfico de red de ambos nodos y eventos del namespace `devops-ep3`.
+Los logs incluyen solicitudes a `/users/` y `/` con respuesta HTTP 200.
 
-La lectura conservó treinta eventos de CloudWatch Logs. Entre ellos aparecen
-registros de Envoy del pod de estadísticas con solicitudes hacia usuarios y
-solicitudes entrantes a `/stats`.
-
-| Campo observado | Ejemplo |
-| --- | --- |
-| Hora UTC | `2026-11-30T18:06:04Z` |
-| Namespace / pod | `devops-ep3` / `estadisticas-5dd7bbb97f-jt6xh` |
-| Contenedor | `istio-proxy` |
-| Solicitudes | `GET /users/?skip=0&limit=100` y `GET /stats` |
-| Respuesta | HTTP 200 en ambos ejemplos |
-
-Los eventos incluyen timestamp, pod, contenedor y upstream. Acreditan recepción
-de logs y permiten seguir la dependencia entre servicios; no se consideran
-trazas distribuidas. Los originales están en `application_logs` del
-[registro de observabilidad](docs/evidencias/EP3/2026-11-30/observabilidad.json).
+Los eventos permiten relacionar la solicitud con su timestamp, namespace y pod.
+Los registros de las aplicaciones y de Envoy se conservaron en CloudWatch Logs;
+son logs y no trazas distribuidas. El [registro de observabilidad](docs/evidencias/EP3/2026-11-30/observabilidad.json)
+incluye también los eventos obtenidos por API durante la comprobación.
 
 <a id="ie5"></a>
 
@@ -389,34 +391,58 @@ contexto; usuarios incorpora también `frontend/`.
 - [Kiali](http://a451a1086b9a84ce4a576a0a5fbeb440-177031177.us-east-1.elb.amazonaws.com/kiali/).
 - [Dashboard de CloudWatch](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=DevOps-EP3-devops-ep3), con sesión de AWS autorizada.
 
-Los enlaces dejarán de estar disponibles cuando se elimine el entorno. Los
-archivos conservan los resultados independientemente de la infraestructura.
+Estos accesos corresponden al entorno utilizado durante la evaluación. Tras la
+limpieza, la aplicación, Kiali y el dashboard fueron retirados. Las capturas y los
+registros versionados conservan la evidencia sin depender de recursos activos.
 
 <a id="ie6"></a>
 
-## 8. Operación responsable y estado de la limpieza
+## 8. Operación responsable y limpieza verificada
 
-Se fijó el grupo en dos nodos, se desactivó el NAT Gateway y se registró un
-inventario de la VPC. Se utilizaron roles existentes del Lab y una versión de
-EKS con soporte estándar. El inventario permite distinguir los recursos del
-proyecto de los recursos compartidos.
+Durante la ejecución se limitó el grupo a dos nodos, se desactivó el NAT Gateway
+y se utilizaron roles IAM existentes del Learner Lab. Al finalizar, se guardó un
+inventario de los recursos del proyecto y se ejecutó su retiro en `us-east-1`.
 
-| Recurso | Estado al cierre de la evidencia |
-| --- | --- |
-| Clúster `devops-ep3` | Activo |
-| Nodos `t3.medium` | Dos activos, discos de 20 GB por nodo |
-| Balanceadores de ingress y Kiali | Dos públicos |
-| NAT Gateway | Ninguno |
-| ECR y observabilidad | Conservados |
+Se detuvo el generador y se eliminaron las aplicaciones y los agentes de
+observabilidad. Los servicios de Kiali y del ingress se eliminaron desde Kubernetes
+para liberar sus balanceadores antes de retirar EKS. Se retiraron el dashboard y
+los repositorios ECR de ambas aplicaciones; luego se eliminaron el clúster y sus
+nodos mediante `eksctl` y, finalmente, los grupos de logs del proyecto.
 
-**La limpieza final no se ejecutó; IE6 permanece pendiente.** El entorno
-consume saldo del Learner Lab. El [script de limpieza](k8s/scripts/99-limpiar.sh)
-está disponible, pero su existencia no acredita eliminación.
+La comprobación final se realizó el **30-11-2026 a las 17:43:59 (UTC-03:00)**, mediante consultas
+a las API de AWS. Se verificaron los identificadores de la VPC, instancias y
+volúmenes del inventario inicial; se consultaron tanto Classic ELB como ELBv2.
 
-El cierre requiere registrar la eliminación del clúster, nodos y balanceadores,
-comprobar stacks y recursos asociados y conservar el resultado. No se dispone
-de capturas del saldo inicial y final del Lab; no se cuantifica un ahorro ni
-un costo total de ejecución.
+| Recurso del proyecto | Antes de la limpieza | Resultado verificado |
+| --- | --- | --- |
+| Clúster `devops-ep3` | Activo | No existe |
+| Instancias de los nodos | 2 | Ninguna activa |
+| Volúmenes EBS identificados | 2 | Ninguno restante |
+| Balanceadores Classic ELB | 2 | Ninguno restante |
+| Balanceadores ELBv2 | 0 | Ninguno restante |
+| VPC `vpc-0917111d046f97b7e` e interfaces de red | VPC presente | VPC eliminada; ninguna interfaz restante |
+| Pilas de CloudFormation | 2 | `DELETE_COMPLETE` |
+| Repositorios ECR de usuarios y estadísticas | 2 | Eliminados |
+| Dashboard `DevOps-EP3-devops-ep3` | Presente | Eliminado |
+| Grupos de logs de la EP3 | 5 | Eliminados |
+| NAT Gateway | Ninguno | Ninguno activo |
+
+**La limpieza del entorno de la EP3 quedó verificada.** Se conservaron los roles
+IAM preexistentes del laboratorio, el repositorio y las evidencias locales.
+La comprobación se limita a los recursos identificados del proyecto; no representa
+una auditoría de toda la cuenta ni un cálculo del gasto final del Learner Lab.
+
+**Evidencias del cierre:** [inventario anterior](docs/evidencias/EP3/limpieza/20261130T202647Z/antes.json),
+[inventario posterior](docs/evidencias/EP3/limpieza/20261130T202647Z/despues.json),
+[resultado de la verificación](docs/evidencias/EP3/limpieza/20261130T202647Z/resultado.json),
+[registro de ejecución](docs/evidencias/EP3/limpieza/20261130T202647Z/ejecucion.log) y
+[procedimiento ejecutado](docs/evidencias/EP3/limpieza/20261130T202647Z/procedimiento-ejecutado.py).
+Los archivos incluyen fecha e identificadores; sus
+[hashes SHA-256](docs/evidencias/EP3/limpieza/20261130T202647Z/SHA256SUMS.txt) permiten comprobar su integridad.
+La evidencia del cierre corresponde a registros de ejecución y respuestas de AWS.
+El registro conserva una incidencia de codificación al imprimir la salida de
+`eksctl`; se corrigió y se reanudó el cierre. El resultado final se basa en la
+verificación posterior, no en la ausencia de mensajes de error.
 
 ## 9. Conclusiones técnicas y alcance de la entrega
 
@@ -431,21 +457,16 @@ y eventos de los contenedores. Se documentó el comportamiento sin equiparar
 error HTTP con saturación de nodos ni confundir disponibilidad con latencia.
 
 Los límites son explícitos: carga de demostración, muestras breves, SQLite
-efímero y ausencia de trazas distribuidas. La limpieza IE6 sigue pendiente.
-Las figuras se obtuvieron de datos de las API y **no sustituyen las capturas
-de las interfaces de Kiali y de la consola AWS**, que aún deben incorporarse.
-La evaluación no se presenta como completamente cerrada.
+efímero y ausencia de trazas distribuidas. El entorno se retiró y su limpieza
+se comprobó mediante las API de AWS.
+La evidencia visual está formada por once capturas reales de EKS, CloudFormation,
+Kiali y CloudWatch proporcionadas durante la ejecución y conservadas sin modificaciones.
+La entrega conserva el despliegue documentado, sus comprobaciones y la evidencia
+del retiro de los recursos utilizados.
 
-### Procedencia y herramientas utilizadas
+### Ayuda de IA
 
-Se utilizó ChatGPT/Codex como apoyo en la automatización, corrección de scripts,
-organización del repositorio, elaboración de figuras y redacción del informe.
-Los resultados proceden de consultas y pruebas ejecutadas y se conservan sus
-archivos originales para revisión.
-
-Las figuras 1 a 5 proceden de los JSON indicados en cada sección. El gráfico
-adicional de CloudWatch fue generado por la API de AWS. Los registros originales
-conservan sus bytes y [checksums](docs/evidencias/EP3/2026-11-30/SHA256SUMS.txt).
+Se utilizó IA para realizar ajustes, organizar el repositorio y corregir el informe.
 
 **Referencias técnicas:** [versiones de EKS](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html),
 [compatibilidad de Istio](https://istio.io/latest/docs/releases/supported-releases/),

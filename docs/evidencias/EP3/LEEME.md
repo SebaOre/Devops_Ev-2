@@ -14,7 +14,6 @@ Imagenes publicadas con la etiqueta `7de8254b2d11284b3ed90fa38a31e13eb97d9023`.
 | Grafo de Kiali, series Prometheus, CPU/memoria de nodos y pods y eventos de logs | [Observabilidad antes del fallo](2026-11-30/observabilidad-antes-del-fallo.json) |
 | Nueva lectura despues de restaurar la ruta: seis nodos en el grafo y datos de CPU, memoria y logs | [Observabilidad posterior](2026-11-30/observabilidad.json) |
 | Fallo temporal: 25 HTTP 500 de 160 solicitudes; ruta restaurada y 40 HTTP 200 posteriores | [Prueba controlada](2026-11-30/fallo-controlado.json) |
-| Grafico generado por la API de CloudWatch con metricas reales | [CPU y memoria](2026-11-30/cloudwatch-metricas-antes-del-fallo.png) |
 | 67 pruebas aprobadas; cobertura de los servicios 99,60% | [JUnit local](2026-11-30/pytest-local.xml) y [cobertura](2026-11-30/coverage-local.xml) |
 
 Se reutilizo `LabRole` para los nodos despues de comprobar sus permisos. El
@@ -24,12 +23,10 @@ corresponde a una version del verificador que no contaba los sidecars nativos
 de Istio: ese defecto se corrigio y la verificacion posterior aprobo. No es una
 evidencia de entrega aprobada.
 
-**Pendiente:** capturas de la interfaz de Kiali y de la consola, y la limpieza
-verificable del indicador IE6. El analisis tecnico y las conclusiones se
-encuentran en el README actualizado. Los recursos siguen
-activos y consumen saldo del laboratorio. SQLite usa `emptyDir` en esta
-demostracion; sus datos se pierden al recrear el pod de usuarios.
-El grafico de CloudWatch se obtuvo por API; no se presenta como captura del navegador.
+**Cierre verificado:** el entorno de la EP3 fue retirado y se comprobaron los
+recursos identificados en el inventario del proyecto. La evidencia original del
+despliegue y las once capturas se conservan como registros historicos. SQLite
+utilizo `emptyDir` durante la demostracion; no se presenta como persistencia en EKS.
 
 ## Generadas por los scripts
 
@@ -38,31 +35,56 @@ El grafico de CloudWatch se obtuvo por API; no se presenta como captura del nave
 | `verificacion-<fecha>.json` | `k8s/scripts/08-verificar-entrega.sh` |
 | `limpieza-<fecha>.log` | `k8s/scripts/99-limpiar.sh` |
 
-## Capturas de interfaz pendientes
+## Capturas de interfaz incorporadas
 
-| Archivo sugerido | Indicador | Contenido |
+| Archivo | Indicador | Contenido comprobado |
 | --- | --- | --- |
-| `eks-cluster.png` | IE1 | Salida de `eksctl get cluster` y nodos `Ready`. |
-| `pods-2-2.png` | IE2 | `kubectl get pods` con todos los pods en `2/2`. |
-| `kiali-grafo.png` | IE3 | Grafo de la malla con trafico real. |
-| `kiali-latencias.png` | IE3 | Latencia y tasa de error por ruta. |
-| `cloudwatch-dashboard.png` | IE4 | CPU y memoria de nodos y pods. |
-| `cloudwatch-logs.png` | IE4 | Logs de la aplicacion en CloudWatch Logs. |
-| `limpieza-consola.png` | IE6 | Consola sin cluster, balanceadores ni volumenes. |
+| [01-eks-cluster-activo.png](2026-11-30/capturas/01-eks-cluster-activo.png) | IE1 | Consola EKS: devops-ep3 Activo, Kubernetes 1.36, plataforma eks.19 y rol existente del Lab. |
+| [02-eks-nodos-preparados.png](2026-11-30/capturas/02-eks-nodos-preparados.png) | IE1 | Dos nodos t3.medium preparados y grupo workers activo. |
+| [03-pods-devops-ep3-ejecucion.png](2026-11-30/capturas/03-pods-devops-ep3-ejecucion.png) | IE2 | Cuatro pods del namespace devops-ep3 en ejecucion. |
+| [04a-usuarios-contenedor-ejecucion.png](2026-11-30/capturas/04a-usuarios-contenedor-ejecucion.png) | IE2 | Aplicacion usuarios ejecutando la imagen de ECR, puerto 8000 y SQLite en /data. |
+| [04b-usuarios-istio-proxy-ejecucion.png](2026-11-30/capturas/04b-usuarios-istio-proxy-ejecucion.png) | IE2 | istio-proxy 1.32.0 en ejecucion como sidecar nativo del pod. |
+| [10-kiali-loadbalancer-puerto80.png](2026-11-30/capturas/10-kiali-loadbalancer-puerto80.png) | IE3 | Servicio Kiali de tipo LoadBalancer, puerto 80 y destino 20001. |
+| [06-kiali-tasas-latencias-errores.png](2026-11-30/capturas/06-kiali-tasas-latencias-errores.png) | IE3 | Grafo de Kiali con tasas, tiempos de respuesta y errores en una ventana de cinco minutos. |
+| [07-cloudwatch-dashboard-cpu-memoria-nodos.png](2026-11-30/capturas/07-cloudwatch-dashboard-cpu-memoria-nodos.png) | IE4 | CPU y memoria de los dos nodos y vista parcial de recursos de aplicaciones. |
+| [09-cloudwatch-logs-reinicios-red.png](2026-11-30/capturas/09-cloudwatch-logs-reinicios-red.png) | IE4 | Reinicios, red de nodos y logs HTTP recibidos en CloudWatch. |
 
-Las capturas deben corresponder a una ejecucion real del procedimiento descrito
-en `docs/EP3_GUIA_DESPLIEGUE.md`.
+| [11-cloudformation-pilas-completas.png](2026-11-30/capturas/11-cloudformation-pilas-completas.png) | IE1 | Pilas del cluster y del grupo de nodos en CREATE_COMPLETE. |
+| [08-cloudwatch-cpu-memoria-pods.png](2026-11-30/capturas/08-cloudwatch-cpu-memoria-pods.png) | IE4 | CPU y memoria de estadisticas, generador-trafico y usuarios con sus leyendas. |
 
-## Figuras incorporadas al informe
+Las once imagenes fueron proporcionadas por el integrante durante la recoleccion
+manual y se conservan sin modificaciones. Sus hashes figuran en
+[capturas/SHA256SUMS.txt](2026-11-30/capturas/SHA256SUMS.txt). La numeracion de los
+archivos conserva el orden de recoleccion; los pies del README siguen el orden de lectura.
 
-El README contiene cinco figuras trazables a los registros de la ejecucion:
+La tabla de pods de la consola muestra el estado de ejecucion, no la columna
+`2/2`. Ese conteo se acredita mediante el JSON de verificacion y se complementa
+con las capturas de la aplicacion y su proxy. Las ventanas de las capturas
+manuales son distintas de las consultas de API y de la prueba de fallo; sus
+porcentajes y tiempos no deben equipararse.
 
-1. [Malla observada](2026-11-30/figuras/01-malla-observada.png), representada desde el JSON de Kiali.
-2. [Solicitudes y latencia](2026-11-30/figuras/02-prometheus-trafico-latencia.png), desde Prometheus.
-3. [Fallo y recuperacion](2026-11-30/figuras/03-fallo-y-recuperacion.png), desde las muestras HTTP.
-4. [Recursos de nodos](2026-11-30/figuras/04-cloudwatch-nodos.png), desde CloudWatch.
-5. [Recursos de aplicaciones](2026-11-30/figuras/05-cloudwatch-aplicaciones.png), desde consultas explicitas de ambas API.
+## Limpieza final verificada
 
-La [lectura adicional](2026-11-30/readme/estado-y-metricas.json) conserva el estado
-de nodos y pods y las series de CPU y memoria de usuarios y estadisticas. Las
-figuras son graficos de datos y no capturas de las consolas.
+Fecha de comprobacion: **30-11-2026 a las 17:43:59 (UTC-03:00)**. Region: `us-east-1`.
+Cuenta: `431002671892`. VPC del proyecto: `vpc-0917111d046f97b7e`.
+
+- [Inventario anterior](limpieza/20261130T202647Z/antes.json).
+- [Inventario posterior](limpieza/20261130T202647Z/despues.json).
+- [Resultado: passed, sin recursos pendientes dentro del alcance](limpieza/20261130T202647Z/resultado.json).
+- [Registro de los comandos y sus resultados](limpieza/20261130T202647Z/ejecucion.log).
+- [Procedimiento ejecutado](limpieza/20261130T202647Z/procedimiento-ejecutado.py).
+- [Hashes SHA-256](limpieza/20261130T202647Z/SHA256SUMS.txt).
+
+Se verificaron EKS, nodos, EBS, ambos tipos de balanceadores, VPC e interfaces,
+pilas de CloudFormation, repositorios ECR, dashboard y logs de la EP3. Los roles
+IAM compartidos del Lab se conservaron. No se afirma una limpieza de toda la
+cuenta ni un costo final calculado.
+El registro inicial conserva una incidencia de codificacion al imprimir la salida
+de `eksctl`. La ejecucion se reanudo y el resultado final se verifico por API.
+
+## Procedencia de las imagenes
+
+El README utiliza exclusivamente las capturas de interfaz proporcionadas durante
+la recoleccion manual. Se retiraron las cinco visualizaciones reconstruidas;
+los JSON y logs originales permanecen disponibles como respaldo. Los conteos de
+la prueba HTTP y de las pruebas locales remiten a sus registros originales.

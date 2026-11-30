@@ -1,0 +1,57 @@
+[2026-11-30T20:26:52.061782+00:00] Evidencias: C:\Users\SebaOre\Documents\Codex\2026-11-30\referenced-chatgpt-conversation-this-is-an\work\Devops_Ev-2\docs\evidencias\EP3\limpieza\20261130T202647Z
+Inventario inicial: {"eks": true, "vpc": 1, "instances_active": 2, "ebs_volumes": 2, "classic_load_balancers": 2, "v2_load_balancers": 0, "network_interfaces": 11, "nat_gateways_active": 0, "stacks_not_deleted": 2, "ecr_repositories": 2, "dashboards": 1, "log_groups": 5}
+[2026-11-30T20:27:17.254598+00:00] Ejecutando: kubectl -n devops-ep3 delete deployment generador-trafico --ignore-not-found=true
+deployment.apps "generador-trafico" deleted from devops-ep3 namespace
+[2026-11-30T20:27:19.857296+00:00] Ejecutando: kubectl delete namespace devops-ep3 --ignore-not-found=true --wait=true --timeout=300s
+namespace "devops-ep3" deleted
+[2026-11-30T20:28:05.794472+00:00] Ejecutando: kubectl delete namespace amazon-cloudwatch --ignore-not-found=true --wait=true --timeout=300s
+namespace "amazon-cloudwatch" deleted
+[2026-11-30T20:28:18.802616+00:00] Ejecutando: kubectl -n istio-system delete service kiali istio-ingressgateway --ignore-not-found=true --wait=true --timeout=600s
+service "kiali" deleted from istio-system namespace
+service "istio-ingressgateway" deleted from istio-system namespace
+[2026-11-30T20:29:09.309790+00:00] Ejecutando: kubectl delete namespace istio-system --ignore-not-found=true --wait=true --timeout=300s
+namespace "istio-system" deleted
+[2026-11-30T20:29:38.649378+00:00] Retirando dashboard y repositorios exclusivos de la EP3.
+[2026-11-30T20:29:49.044088+00:00] Ejecutando: eksctl delete cluster --name devops-ep3 --region us-east-1 --wait
+[2026-11-30T20:41:35.827573+00:00] ERROR: UnicodeEncodeError: 'charmap' codec can't encode character '\u2139' in position 21: character maps to <undefined>
+
+--- Reanudacion del cierre y verificacion ---
+[2026-11-30T20:42:50.764591+00:00] Evidencias: C:\Users\SebaOre\Documents\Codex\2026-11-30\referenced-chatgpt-conversation-this-is-an\work\Devops_Ev-2\docs\evidencias\EP3\limpieza\20261130T202647Z
+Inventario inicial: {"eks": false, "vpc": 0, "instances_active": 0, "ebs_volumes": 0, "classic_load_balancers": 0, "v2_load_balancers": 0, "network_interfaces": 0, "nat_gateways_active": 0, "stacks_not_deleted": 0, "ecr_repositories": 0, "dashboards": 0, "log_groups": 5}
+[2026-11-30T20:43:14.820591+00:00] Retirando dashboard y repositorios exclusivos de la EP3.
+[2026-11-30T20:43:17.828776+00:00] Retirando logs del proyecto despues de detener agentes y nodos.
+{
+  "timestamp_utc": "2026-11-30T20:43:59.677438+00:00",
+  "status": "passed",
+  "scope": {
+    "cluster": "devops-ep3",
+    "vpc_id": "vpc-0917111d046f97b7e",
+    "volume_ids": [
+      "vol-01b91ea2993466249",
+      "vol-0ef66bcbb57395f85"
+    ],
+    "stack_ids": [
+      "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-cluster/718ce100-ece5-11f1-8007-0e928ef0d7c3",
+      "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-nodegroup-workers/f58f52c0-ece6-11f1-984c-12ffd6984231"
+    ]
+  },
+  "remaining": {
+    "eks": false,
+    "vpc": 0,
+    "instances_active": 0,
+    "ebs_volumes": 0,
+    "classic_load_balancers": 0,
+    "v2_load_balancers": 0,
+    "network_interfaces": 0,
+    "nat_gateways_active": 0,
+    "stacks_not_deleted": 0,
+    "ecr_repositories": 0,
+    "dashboards": 0,
+    "log_groups": 0
+  },
+  "retained": [
+    "Roles IAM preexistentes del Learner Lab",
+    "Evidencias locales y repositorio GitHub"
+  ]
+}
+[2026-11-30T20:43:59.678472+00:00] Limpieza verificada por API. No se modificaron recursos ajenos al proyecto.

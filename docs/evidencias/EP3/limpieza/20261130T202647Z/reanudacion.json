@@ -1,0 +1,120 @@
+{
+  "timestamp_utc": "2026-11-30T20:43:14.819525+00:00",
+  "account": "431002671892",
+  "region": "us-east-1",
+  "scope": {
+    "cluster": "devops-ep3",
+    "vpc_id": "vpc-0917111d046f97b7e",
+    "volume_ids": [
+      "vol-01b91ea2993466249",
+      "vol-0ef66bcbb57395f85"
+    ],
+    "stack_ids": [
+      "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-cluster/718ce100-ece5-11f1-8007-0e928ef0d7c3",
+      "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-nodegroup-workers/f58f52c0-ece6-11f1-984c-12ffd6984231"
+    ]
+  },
+  "cluster": null,
+  "vpcs": [],
+  "instances": [],
+  "volumes": [],
+  "classic_load_balancers": [],
+  "v2_load_balancers": [],
+  "network_interfaces": [],
+  "nat_gateways": [],
+  "stacks": [
+    {
+      "StackId": "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-nodegroup-workers/f58f52c0-ece6-11f1-984c-12ffd6984231",
+      "StackName": "eksctl-devops-ep3-nodegroup-workers",
+      "TemplateDescription": "EKS Managed Nodes (SSH access: false) [created by eksctl]",
+      "CreationTime": "2026-11-30T17:53:33.195000+00:00",
+      "DeletionTime": "2026-11-30T20:30:00.046000+00:00",
+      "StackStatus": "DELETE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "DELETE_STACK",
+          "OperationId": "40e17554-233e-451e-8a42-c3c529e2b582"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-cluster/718ce100-ece5-11f1-8007-0e928ef0d7c3",
+      "StackName": "eksctl-devops-ep3-cluster",
+      "TemplateDescription": "EKS cluster (dedicated VPC: true, dedicated IAM: false) [created and managed by eksctl]",
+      "CreationTime": "2026-11-30T17:42:42.239000+00:00",
+      "DeletionTime": "2026-11-30T20:38:25.947000+00:00",
+      "StackStatus": "DELETE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "DELETE_STACK",
+          "OperationId": "865cf103-ac66-491d-9e12-70b935698182"
+        }
+      ]
+    }
+  ],
+  "repositories": [],
+  "dashboards": [],
+  "log_groups": [
+    {
+      "logGroupName": "/aws/containerinsights/devops-ep3/application",
+      "creationTime": 1796061542969,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    },
+    {
+      "logGroupName": "/aws/containerinsights/devops-ep3/dataplane",
+      "creationTime": 1796061542976,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/dataplane:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/dataplane",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    },
+    {
+      "logGroupName": "/aws/containerinsights/devops-ep3/host",
+      "creationTime": 1796061542968,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/host:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/host",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    },
+    {
+      "logGroupName": "/aws/containerinsights/devops-ep3/performance",
+      "creationTime": 1796061600856,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/performance:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/performance",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    },
+    {
+      "logGroupName": "/aws/eks/devops-ep3/cluster",
+      "creationTime": 1796061016937,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/eks/devops-ep3/cluster:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/eks/devops-ep3/cluster",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    }
+  ]
+}
