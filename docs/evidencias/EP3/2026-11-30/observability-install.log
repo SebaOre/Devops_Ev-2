@@ -1,0 +1,54 @@
+
+[EP3] Instalando Prometheus...
+serviceaccount/prometheus created
+configmap/prometheus created
+clusterrole.rbac.authorization.k8s.io/prometheus created
+clusterrolebinding.rbac.authorization.k8s.io/prometheus created
+service/prometheus created
+deployment.apps/prometheus created
+
+[EP3] Instalando Kiali...
+serviceaccount/kiali created
+configmap/kiali created
+clusterrole.rbac.authorization.k8s.io/kiali created
+clusterrolebinding.rbac.authorization.k8s.io/kiali created
+service/kiali created
+deployment.apps/kiali created
+Waiting for deployment "prometheus" rollout to finish: 0 of 1 updated replicas are available...
+deployment "prometheus" successfully rolled out
+Waiting for deployment "kiali" rollout to finish: 0 of 1 updated replicas are available...
+deployment "kiali" successfully rolled out
+
+[EP3] Exponiendo Kiali con un Service LoadBalancer (IE3)...
+service/kiali patched
+
+[EP3] Instalando CloudWatch Container Insights (IE4)...
+namespace/amazon-cloudwatch created
+serviceaccount/cloudwatch-agent created
+clusterrole.rbac.authorization.k8s.io/cloudwatch-agent-role created
+clusterrolebinding.rbac.authorization.k8s.io/cloudwatch-agent-role-binding created
+role.rbac.authorization.k8s.io/cloudwatch-agent-role created
+rolebinding.rbac.authorization.k8s.io/cloudwatch-agent-role-binding created
+configmap/cwagentconfig created
+daemonset.apps/cloudwatch-agent created
+configmap/fluent-bit-cluster-info created
+serviceaccount/fluent-bit created
+clusterrole.rbac.authorization.k8s.io/fluent-bit-role created
+clusterrolebinding.rbac.authorization.k8s.io/fluent-bit-role-binding created
+configmap/fluent-bit-config created
+daemonset.apps/fluent-bit created
+daemon set "cloudwatch-agent" successfully rolled out
+Waiting for daemon set "fluent-bit" rollout to finish: 0 of 2 updated pods are available...
+Waiting for daemon set "fluent-bit" rollout to finish: 1 of 2 updated pods are available...
+daemon set "fluent-bit" successfully rolled out
+
+[EP3] Creando dashboard de CloudWatch...
+Manifiestos renderizados: 1 archivos en C:/Users/SebaOre/Documents/Codex/2026-11-30/referenced-chatgpt-conversation-this-is-an/work/Devops_Ev-2/tmp/ep3/cloudwatch
+  Dashboard: https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=DevOps-EP3-devops-ep3
+
+[EP3] Esperando el hostname de Kiali...
+  Kiali: http://a451a1086b9a84ce4a576a0a5fbeb440-177031177.us-east-1.elb.amazonaws.com/kiali/
+
+Si Kiali pide iniciar sesion, genera un token temporal:
+  kubectl -n istio-system create token kiali
+

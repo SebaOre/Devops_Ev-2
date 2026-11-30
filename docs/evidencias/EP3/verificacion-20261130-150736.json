@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-11-30T18:07:36+00:00",
+  "cuenta_aws": "431002671892",
+  "region": "us-east-1",
+  "cluster": "devops-ep3",
+  "namespace": "devops-ep3",
+  "kubectl": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"36\",\n    \"gitVersion\": \"v1.36.1\",\n    \"gitCommit\": \"756939600b9a7180fc2df6550a4585b638875e67\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-05-12T09:54:35Z\",\n    \"goVersion\": \"go1.26.2\",\n    \"compiler\": \"gc\",\n    \"platform\": \"windows/amd64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\",\n  \"serverVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"36\",\n    \"emulationMajor\": \"1\",\n    \"emulationMinor\": \"36\",\n    \"minCompatibilityMajor\": \"1\",\n    \"minCompatibilityMinor\": \"35\",\n    \"gitVersion\": \"v1.36.5-eks-91f89a9\",\n    \"gitCommit\": \"8351c9423b324e8b6151f426e0f0803c02fc1f12\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-11-07T01:26:51Z\",\n    \"goVersion\": \"go1.26.10\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/amd64\"\n  }\n}",
+  "nodos": [
+    {
+      "nodo": "ip-192-168-35-164.ec2.internal",
+      "estado": "True",
+      "version": "v1.36.5-eks-9adbfea"
+    },
+    {
+      "nodo": "ip-192-168-7-140.ec2.internal",
+      "estado": "True",
+      "version": "v1.36.5-eks-9adbfea"
+    }
+  ],
+  "pods": [
+    {
+      "pod": "estadisticas-5dd7bbb97f-jt6xh",
+      "estado": "Running",
+      "listos": "2/2",
+      "reinicios": 0
+    },
+    {
+      "pod": "estadisticas-5dd7bbb97f-ttwzq",
+      "estado": "Running",
+      "listos": "2/2",
+      "reinicios": 0
+    },
+    {
+      "pod": "generador-trafico-79bdddc44f-cmpsx",
+      "estado": "Running",
+      "listos": "2/2",
+      "reinicios": 0
+    },
+    {
+      "pod": "usuarios-68b9677665-w4qt7",
+      "estado": "Running",
+      "listos": "2/2",
+      "reinicios": 0
+    }
+  ],
+  "pods_completos_2_2": true,
+  "nodos_completos": true,
+  "cloudwatch_recursos_presentes": true,
+  "verificacion_basica_completa": true,
+  "alcance": "Estado de recursos; las pruebas HTTP, grafo, metricas y logs reales requieren evidencia adicional.",
+  "kiali_url": "http://a451a1086b9a84ce4a576a0a5fbeb440-177031177.us-east-1.elb.amazonaws.com/kiali/",
+  "aplicacion_url": "http://a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com/",
+  "log_groups_cloudwatch": [
+    "/aws/containerinsights/devops-ep3/application",
+    "/aws/containerinsights/devops-ep3/dataplane",
+    "/aws/containerinsights/devops-ep3/host",
+    "/aws/containerinsights/devops-ep3/performance"
+  ],
+  "dashboards_cloudwatch": [
+    "DevOps-EP3-devops-ep3"
+  ]
+}

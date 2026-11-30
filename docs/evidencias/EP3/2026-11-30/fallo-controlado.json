@@ -1,0 +1,994 @@
+{
+  "date": "2026-11-30T18:05:16.954852+00:00",
+  "url": "http://a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com/stats",
+  "status": "passed",
+  "before": {
+    "http_statuses": {
+      "200": 40
+    },
+    "p50_ms": 290.58,
+    "p95_ms": 560.17,
+    "requests": [
+      {
+        "status": 200,
+        "milliseconds": 532.93
+      },
+      {
+        "status": 200,
+        "milliseconds": 562.23
+      },
+      {
+        "status": 200,
+        "milliseconds": 580.7
+      },
+      {
+        "status": 200,
+        "milliseconds": 560.17
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.39
+      },
+      {
+        "status": 200,
+        "milliseconds": 269.6
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.32
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.73
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.01
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.39
+      },
+      {
+        "status": 200,
+        "milliseconds": 270.29
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.97
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.13
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.94
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.42
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.83
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.31
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.64
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.17
+      },
+      {
+        "status": 200,
+        "milliseconds": 270.78
+      },
+      {
+        "status": 200,
+        "milliseconds": 290.64
+      },
+      {
+        "status": 200,
+        "milliseconds": 270.24
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.33
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.4
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.33
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.22
+      },
+      {
+        "status": 200,
+        "milliseconds": 290.52
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.96
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.62
+      },
+      {
+        "status": 200,
+        "milliseconds": 281.11
+      },
+      {
+        "status": 200,
+        "milliseconds": 290.09
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.43
+      },
+      {
+        "status": 200,
+        "milliseconds": 278.77
+      },
+      {
+        "status": 200,
+        "milliseconds": 304.26
+      },
+      {
+        "status": 200,
+        "milliseconds": 310.5
+      },
+      {
+        "status": 200,
+        "milliseconds": 310.86
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.98
+      },
+      {
+        "status": 200,
+        "milliseconds": 304.18
+      },
+      {
+        "status": 200,
+        "milliseconds": 288.53
+      },
+      {
+        "status": 200,
+        "milliseconds": 288.06
+      }
+    ]
+  },
+  "during_fault": {
+    "http_statuses": {
+      "500": 25,
+      "200": 135
+    },
+    "p50_ms": 299.82,
+    "p95_ms": 1302.54,
+    "requests": [
+      {
+        "status": 500,
+        "milliseconds": 255.22
+      },
+      {
+        "status": 200,
+        "milliseconds": 1105.0
+      },
+      {
+        "status": 200,
+        "milliseconds": 1302.54
+      },
+      {
+        "status": 500,
+        "milliseconds": 293.31
+      },
+      {
+        "status": 200,
+        "milliseconds": 1109.61
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.89
+      },
+      {
+        "status": 200,
+        "milliseconds": 1059.45
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.35
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.96
+      },
+      {
+        "status": 500,
+        "milliseconds": 290.11
+      },
+      {
+        "status": 200,
+        "milliseconds": 1289.72
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.9
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.15
+      },
+      {
+        "status": 500,
+        "milliseconds": 299.61
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.9
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.51
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.15
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.91
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.95
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.93
+      },
+      {
+        "status": 500,
+        "milliseconds": 269.74
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.0
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.78
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.37
+      },
+      {
+        "status": 500,
+        "milliseconds": 1099.34
+      },
+      {
+        "status": 500,
+        "milliseconds": 309.99
+      },
+      {
+        "status": 200,
+        "milliseconds": 270.42
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.72
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.25
+      },
+      {
+        "status": 200,
+        "milliseconds": 319.51
+      },
+      {
+        "status": 200,
+        "milliseconds": 319.94
+      },
+      {
+        "status": 200,
+        "milliseconds": 1105.25
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.6
+      },
+      {
+        "status": 200,
+        "milliseconds": 301.13
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.86
+      },
+      {
+        "status": 500,
+        "milliseconds": 270.14
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.75
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.85
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.58
+      },
+      {
+        "status": 200,
+        "milliseconds": 308.3
+      },
+      {
+        "status": 200,
+        "milliseconds": 1109.12
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.01
+      },
+      {
+        "status": 500,
+        "milliseconds": 279.09
+      },
+      {
+        "status": 200,
+        "milliseconds": 284.37
+      },
+      {
+        "status": 500,
+        "milliseconds": 270.14
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.23
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.85
+      },
+      {
+        "status": 200,
+        "milliseconds": 309.27
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.59
+      },
+      {
+        "status": 200,
+        "milliseconds": 277.22
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.25
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.38
+      },
+      {
+        "status": 200,
+        "milliseconds": 302.71
+      },
+      {
+        "status": 200,
+        "milliseconds": 290.86
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.42
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.16
+      },
+      {
+        "status": 200,
+        "milliseconds": 269.42
+      },
+      {
+        "status": 500,
+        "milliseconds": 289.24
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.08
+      },
+      {
+        "status": 200,
+        "milliseconds": 309.75
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.92
+      },
+      {
+        "status": 200,
+        "milliseconds": 1309.34
+      },
+      {
+        "status": 200,
+        "milliseconds": 319.75
+      },
+      {
+        "status": 200,
+        "milliseconds": 290.27
+      },
+      {
+        "status": 500,
+        "milliseconds": 1299.41
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.86
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.55
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.32
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.48
+      },
+      {
+        "status": 200,
+        "milliseconds": 287.81
+      },
+      {
+        "status": 200,
+        "milliseconds": 1300.55
+      },
+      {
+        "status": 200,
+        "milliseconds": 1100.95
+      },
+      {
+        "status": 200,
+        "milliseconds": 301.36
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.92
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.08
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.71
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.26
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.99
+      },
+      {
+        "status": 200,
+        "milliseconds": 303.45
+      },
+      {
+        "status": 200,
+        "milliseconds": 308.82
+      },
+      {
+        "status": 200,
+        "milliseconds": 288.35
+      },
+      {
+        "status": 200,
+        "milliseconds": 270.29
+      },
+      {
+        "status": 200,
+        "milliseconds": 285.87
+      },
+      {
+        "status": 500,
+        "milliseconds": 269.92
+      },
+      {
+        "status": 200,
+        "milliseconds": 269.87
+      },
+      {
+        "status": 500,
+        "milliseconds": 1269.03
+      },
+      {
+        "status": 500,
+        "milliseconds": 289.69
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.65
+      },
+      {
+        "status": 200,
+        "milliseconds": 1058.96
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.98
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.83
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.84
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.01
+      },
+      {
+        "status": 200,
+        "milliseconds": 1319.75
+      },
+      {
+        "status": 200,
+        "milliseconds": 1059.92
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.07
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.07
+      },
+      {
+        "status": 200,
+        "milliseconds": 309.64
+      },
+      {
+        "status": 500,
+        "milliseconds": 269.81
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.89
+      },
+      {
+        "status": 500,
+        "milliseconds": 300.2
+      },
+      {
+        "status": 200,
+        "milliseconds": 329.89
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.76
+      },
+      {
+        "status": 200,
+        "milliseconds": 290.24
+      },
+      {
+        "status": 200,
+        "milliseconds": 310.38
+      },
+      {
+        "status": 200,
+        "milliseconds": 319.71
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.8
+      },
+      {
+        "status": 500,
+        "milliseconds": 1099.21
+      },
+      {
+        "status": 200,
+        "milliseconds": 2077.61
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.16
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.15
+      },
+      {
+        "status": 500,
+        "milliseconds": 1299.29
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.49
+      },
+      {
+        "status": 500,
+        "milliseconds": 268.75
+      },
+      {
+        "status": 200,
+        "milliseconds": 282.27
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.79
+      },
+      {
+        "status": 200,
+        "milliseconds": 2106.93
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.96
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.71
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.64
+      },
+      {
+        "status": 200,
+        "milliseconds": 1310.03
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.82
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.1
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.99
+      },
+      {
+        "status": 200,
+        "milliseconds": 310.11
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.93
+      },
+      {
+        "status": 200,
+        "milliseconds": 1309.17
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.74
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.94
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.68
+      },
+      {
+        "status": 200,
+        "milliseconds": 269.73
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.81
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.88
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.89
+      },
+      {
+        "status": 500,
+        "milliseconds": 1089.68
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.93
+      },
+      {
+        "status": 200,
+        "milliseconds": 1079.67
+      },
+      {
+        "status": 200,
+        "milliseconds": 1099.39
+      },
+      {
+        "status": 200,
+        "milliseconds": 1309.23
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.92
+      },
+      {
+        "status": 500,
+        "milliseconds": 269.42
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.08
+      },
+      {
+        "status": 500,
+        "milliseconds": 260.06
+      },
+      {
+        "status": 200,
+        "milliseconds": 1301.18
+      },
+      {
+        "status": 200,
+        "milliseconds": 290.24
+      },
+      {
+        "status": 200,
+        "milliseconds": 312.1
+      },
+      {
+        "status": 200,
+        "milliseconds": 311.26
+      },
+      {
+        "status": 200,
+        "milliseconds": 269.12
+      },
+      {
+        "status": 200,
+        "milliseconds": 298.33
+      },
+      {
+        "status": 500,
+        "milliseconds": 297.43
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.86
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.65
+      },
+      {
+        "status": 200,
+        "milliseconds": 320.02
+      },
+      {
+        "status": 500,
+        "milliseconds": 290.97
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.65
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.96
+      },
+      {
+        "status": 200,
+        "milliseconds": 1308.27
+      },
+      {
+        "status": 200,
+        "milliseconds": 288.47
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.23
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.85
+      }
+    ]
+  },
+  "route_restored": true,
+  "after": {
+    "http_statuses": {
+      "200": 40
+    },
+    "p50_ms": 302.19,
+    "p95_ms": 3308.33,
+    "requests": [
+      {
+        "status": 200,
+        "milliseconds": 1295.2
+      },
+      {
+        "status": 200,
+        "milliseconds": 344.89
+      },
+      {
+        "status": 200,
+        "milliseconds": 324.01
+      },
+      {
+        "status": 200,
+        "milliseconds": 323.1
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.36
+      },
+      {
+        "status": 200,
+        "milliseconds": 269.01
+      },
+      {
+        "status": 200,
+        "milliseconds": 310.12
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.0
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.75
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.27
+      },
+      {
+        "status": 200,
+        "milliseconds": 279.83
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.73
+      },
+      {
+        "status": 200,
+        "milliseconds": 288.82
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.24
+      },
+      {
+        "status": 200,
+        "milliseconds": 1328.6
+      },
+      {
+        "status": 200,
+        "milliseconds": 3308.33
+      },
+      {
+        "status": 200,
+        "milliseconds": 7337.45
+      },
+      {
+        "status": 200,
+        "milliseconds": 329.88
+      },
+      {
+        "status": 200,
+        "milliseconds": 1319.1
+      },
+      {
+        "status": 200,
+        "milliseconds": 302.45
+      },
+      {
+        "status": 200,
+        "milliseconds": 267.62
+      },
+      {
+        "status": 200,
+        "milliseconds": 311.48
+      },
+      {
+        "status": 200,
+        "milliseconds": 289.81
+      },
+      {
+        "status": 200,
+        "milliseconds": 309.97
+      },
+      {
+        "status": 200,
+        "milliseconds": 311.16
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.75
+      },
+      {
+        "status": 200,
+        "milliseconds": 287.91
+      },
+      {
+        "status": 200,
+        "milliseconds": 1298.14
+      },
+      {
+        "status": 200,
+        "milliseconds": 280.11
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.92
+      },
+      {
+        "status": 200,
+        "milliseconds": 270.74
+      },
+      {
+        "status": 200,
+        "milliseconds": 1287.88
+      },
+      {
+        "status": 200,
+        "milliseconds": 299.8
+      },
+      {
+        "status": 200,
+        "milliseconds": 1288.12
+      },
+      {
+        "status": 200,
+        "milliseconds": 3350.05
+      },
+      {
+        "status": 200,
+        "milliseconds": 301.93
+      },
+      {
+        "status": 200,
+        "milliseconds": 307.71
+      },
+      {
+        "status": 200,
+        "milliseconds": 300.07
+      },
+      {
+        "status": 200,
+        "milliseconds": 310.08
+      },
+      {
+        "status": 200,
+        "milliseconds": 281.04
+      }
+    ]
+  }
+}

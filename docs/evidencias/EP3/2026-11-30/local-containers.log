@@ -1,0 +1,7 @@
+OK: ambos HEALTHCHECK alcanzan el estado healthy
+OK: ambos procesos usan UID 10001 y sus dependencias son compatibles
+OK: frontend disponible y base de datos nueva en /data
+OK: estadisticas consulta usuarios por DNS interno: {"total_users": 2, "unique_domains": 2, "users_by_domain": {"example.com": 1, "example.org": 1}}
+OK: los registros persisten al recrear el contenedor de usuarios
+OK: HTTP 503 al detener usuarios; estadisticas mantiene su salud
+VERIFICACION DEL PASO 3/10 COMPLETADA

@@ -1,0 +1,42 @@
+
+[EP3] Version de Istio: 1.32.0
+✔ No issues found when checking the cluster. Istio is safe to install or upgrade!
+  To get started, check out https://istio.io/latest/docs/setup/getting-started/.
+        |\          
+        | \         
+        |  \        
+        |   \       
+      /||    \      
+     / ||     \     
+    /  ||      \    
+   /   ||       \   
+  /    ||        \  
+ /     ||         \ 
+/______||__________\
+____________________
+  \__       _____/  
+     \_____/        
+
+
+- Processing resources for Istio core.
+✔ Istio core installed ⛵️
+- Processing resources for Istiod.
+- Processing resources for Istiod. Waiting for Deployment/istio-system/istiod
+✔ Istiod installed 🧠
+- Processing resources for Egress gateways, Ingress gateways.
+- Processing resources for Egress gateways, Ingress gateways. Waiting for Dep...
+✔ Egress gateways installed 🛫
+✔ Ingress gateways installed 🛬
+- Pruning removed resources
+✔ Installation complete
+[EP3] Esperando a istiod...
+deployment "istiod" successfully rolled out
+
+[EP3] Esperando al ingress gateway...
+deployment "istio-ingressgateway" successfully rolled out
+
+[EP3] Componentes de Istio:
+NAME                                    READY   STATUS    RESTARTS   AGE
+istio-egressgateway-ffbc5bd56-lbqjl     1/1     Running   0          19s
+istio-ingressgateway-6f797d44bb-khc22   1/1     Running   0          18s
+istiod-6fd4fc8b9d-6cnns                 1/1     Running   0          28s

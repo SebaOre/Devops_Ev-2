@@ -12,8 +12,10 @@ Imagenes publicadas con la etiqueta `7de8254b2d11284b3ed90fa38a31e13eb97d9023`.
 | Dos nodos Ready y aplicaciones con proxy en 2/2 | [Verificacion basica](verificacion-20261130-150736.json) |
 | Interfaz, Swagger, salud, CRUD y estadisticas por la entrada publica; Kiali accesible | [Pruebas HTTP](2026-11-30/funcionamiento.json) |
 | Grafo de Kiali, series Prometheus, CPU/memoria de nodos y pods y eventos de logs | [Observabilidad antes del fallo](2026-11-30/observabilidad-antes-del-fallo.json) |
+| Nueva lectura despues de restaurar la ruta: seis nodos en el grafo y datos de CPU, memoria y logs | [Observabilidad posterior](2026-11-30/observabilidad.json) |
 | Fallo temporal: 25 HTTP 500 de 160 solicitudes; ruta restaurada y 40 HTTP 200 posteriores | [Prueba controlada](2026-11-30/fallo-controlado.json) |
 | Grafico generado por la API de CloudWatch con metricas reales | [CPU y memoria](2026-11-30/cloudwatch-metricas-antes-del-fallo.png) |
+| 67 pruebas aprobadas; cobertura de los servicios 99,60% | [JUnit local](2026-11-30/pytest-local.xml) y [cobertura](2026-11-30/coverage-local.xml) |
 
 Se reutilizo `LabRole` para los nodos despues de comprobar sus permisos. El
 laboratorio rechazo adjuntar nuevas politicas al rol especifico de nodos.

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-30T18:10:11.249844+00:00",
+  "cluster": {
+    "name": "devops-ep3",
+    "status": "ACTIVE",
+    "version": "1.36",
+    "createdAt": "2026-11-30T14:43:09.013000-03:00",
+    "roleArn": "arn:aws:iam::431002671892:role/c227090a5729512l16477360t1w431002-LabEksClusterRole-WF3qAFHHH4vR",
+    "health": null,
+    "vpc": {
+      "subnetIds": [
+        "subnet-094073243f57501cf",
+        "subnet-09e482cd3093d5d87",
+        "subnet-07072cf93c80681ae",
+        "subnet-0199f96090f5a0b48"
+      ],
+      "securityGroupIds": [
+        "sg-0c31e07153614e23d"
+      ],
+      "clusterSecurityGroupId": "sg-0432df7690d9c01a2",
+      "vpcId": "vpc-0917111d046f97b7e",
+      "endpointPublicAccess": true,
+      "endpointPrivateAccess": false,
+      "publicAccessCidrs": [
+        "0.0.0.0/0"
+      ]
+    }
+  },
+  "nodegroup": {
+    "name": "workers",
+    "status": "ACTIVE",
+    "role": "arn:aws:iam::431002671892:role/LabRole",
+    "health": {
+      "issues": []
+    },
+    "instanceTypes": [
+      "t3.medium"
+    ],
+    "scaling": {
+      "minSize": 2,
+      "maxSize": 2,
+      "desiredSize": 2
+    },
+    "diskSize": null
+  },
+  "addons": [
+    {
+      "name": "vpc-cni",
+      "status": "ACTIVE",
+      "version": "v1.22.4-eksbuild.14",
+      "health": {
+        "issues": []
+      }
+    },
+    {
+      "name": "kube-proxy",
+      "status": "ACTIVE",
+      "version": "v1.36.0-eksbuild.65",
+      "health": {
+        "issues": []
+      }
+    },
+    {
+      "name": "coredns",
+      "status": "ACTIVE",
+      "version": "v1.14.7-eksbuild.35",
+      "health": {
+        "issues": []
+      }
+    },
+    {
+      "name": "metrics-server",
+      "status": "ACTIVE",
+      "version": "v0.9.1-eksbuild.2",
+      "health": {
+        "issues": []
+      }
+    }
+  ],
+  "stacks": [
+    {
+      "name": "eksctl-devops-ep3-cluster",
+      "status": "CREATE_COMPLETE"
+    },
+    {
+      "name": "eksctl-devops-ep3-nodegroup-workers",
+      "status": "CREATE_COMPLETE"
+    }
+  ],
+  "nat_gateways": [],
+  "load_balancers": [
+    {
+      "name": "a37d954aa01944cab9c05633e52ad652",
+      "dns": "a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com",
+      "vpc": "vpc-0917111d046f97b7e",
+      "scheme": "internet-facing"
+    },
+    {
+      "name": "a451a1086b9a84ce4a576a0a5fbeb440",
+      "dns": "a451a1086b9a84ce4a576a0a5fbeb440-177031177.us-east-1.elb.amazonaws.com",
+      "vpc": "vpc-0917111d046f97b7e",
+      "scheme": "internet-facing"
+    }
+  ],
+  "status": "passed"
+}

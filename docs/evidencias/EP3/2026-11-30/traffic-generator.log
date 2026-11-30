@@ -1,0 +1,9 @@
+
+[EP3] Desplegando generador de trafico en el namespace devops-ep3...
+deployment.apps/generador-trafico created
+Waiting for deployment "generador-trafico" rollout to finish: 0 of 1 updated replicas are available...
+deployment "generador-trafico" successfully rolled out
+
+[EP3] Trafico activo. Verifica el grafo en Kiali y las metricas en CloudWatch.
+
+[EP3] Para retirarlo: kubectl -n devops-ep3 delete deployment/generador-trafico
