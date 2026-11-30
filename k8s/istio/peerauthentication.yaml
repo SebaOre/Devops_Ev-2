@@ -1,0 +1,12 @@
+# Exige mTLS entre los pods del namespace. El ingress gateway tambien tiene
+# sidecar, por lo que el trafico externo sigue funcionando.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: devops-ep3-strict
+  namespace: devops-ep3
+  labels:
+    app.kubernetes.io/part-of: devops-ep3
+spec:
+  mtls:
+    mode: STRICT

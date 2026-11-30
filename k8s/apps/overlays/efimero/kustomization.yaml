@@ -1,0 +1,32 @@
+# Variante sin almacenamiento persistente.
+#
+# Se usa cuando el cluster no tiene el driver EBS CSI (en el Learner Lab no
+# siempre esta disponible). La base SQLite queda en un emptyDir: los datos se
+# pierden al recrear el pod, lo que es aceptable para la demostracion de
+# observabilidad. La variante por defecto es el volumen gp2.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+patches:
+  - target:
+      kind: Deployment
+      name: usuarios
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/volumes/0
+        value:
+          name: datos
+          emptyDir:
+            sizeLimit: 256Mi
+  - target:
+      kind: PersistentVolumeClaim
+      name: usuarios-datos
+    patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: usuarios-datos
