@@ -1,0 +1,5 @@
+{
+  "timestamp_utc": "2026-11-30T20:41:35.827877+00:00",
+  "error": "'charmap' codec can't encode character '\\u2139' in position 21: character maps to <undefined>",
+  "status": "incomplete"
+}

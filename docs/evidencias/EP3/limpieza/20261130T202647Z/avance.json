@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-11-30T20:40:35.139799+00:00",
+  "cluster": null,
+  "stacks": [
+    {
+      "name": "eksctl-devops-ep3-nodegroup-workers",
+      "status": "DELETE_COMPLETE"
+    },
+    {
+      "name": "eksctl-devops-ep3-cluster",
+      "status": "DELETE_IN_PROGRESS"
+    }
+  ],
+  "nodegroup": null,
+  "instances": [],
+  "latest_nodegroup_events": [
+    {
+      "Timestamp": "2026-11-30T20:38:12.948000+00:00",
+      "ResourceType": "AWS::CloudFormation::Stack",
+      "ResourceStatus": "DELETE_COMPLETE"
+    },
+    {
+      "Timestamp": "2026-11-30T20:38:12.505000+00:00",
+      "ResourceType": "AWS::EC2::LaunchTemplate",
+      "ResourceStatus": "DELETE_COMPLETE"
+    },
+    {
+      "Timestamp": "2026-11-30T20:38:11.054000+00:00",
+      "ResourceType": "AWS::EC2::LaunchTemplate",
+      "ResourceStatus": "DELETE_IN_PROGRESS"
+    },
+    {
+      "Timestamp": "2026-11-30T20:38:10.661000+00:00",
+      "ResourceType": "AWS::EKS::Nodegroup",
+      "ResourceStatus": "DELETE_COMPLETE"
+    },
+    {
+      "Timestamp": "2026-11-30T20:30:02.124000+00:00",
+      "ResourceType": "AWS::EKS::Nodegroup",
+      "ResourceStatus": "DELETE_IN_PROGRESS"
+    }
+  ]
+}

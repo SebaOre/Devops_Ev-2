@@ -1,0 +1,1323 @@
+{
+  "timestamp_utc": "2026-11-30T20:27:17.253004+00:00",
+  "account": "431002671892",
+  "region": "us-east-1",
+  "scope": {
+    "cluster": "devops-ep3",
+    "vpc_id": "vpc-0917111d046f97b7e",
+    "volume_ids": [
+      "vol-01b91ea2993466249",
+      "vol-0ef66bcbb57395f85"
+    ],
+    "stack_ids": [
+      "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-cluster/718ce100-ece5-11f1-8007-0e928ef0d7c3",
+      "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-nodegroup-workers/f58f52c0-ece6-11f1-984c-12ffd6984231"
+    ]
+  },
+  "cluster": {
+    "name": "devops-ep3",
+    "status": "ACTIVE",
+    "arn": "arn:aws:eks:us-east-1:431002671892:cluster/devops-ep3"
+  },
+  "vpcs": [
+    {
+      "OwnerId": "431002671892",
+      "InstanceTenancy": "default",
+      "CidrBlockAssociationSet": [
+        {
+          "AssociationId": "vpc-cidr-assoc-0034f3e92400e8011",
+          "CidrBlock": "192.168.0.0/16",
+          "CidrBlockState": {
+            "State": "associated"
+          }
+        }
+      ],
+      "IsDefault": false,
+      "Tags": [
+        {
+          "Key": "entorno",
+          "Value": "learner-lab"
+        },
+        {
+          "Key": "Name",
+          "Value": "eksctl-devops-ep3-cluster/VPC"
+        },
+        {
+          "Key": "asignatura",
+          "Value": "DOY0101"
+        },
+        {
+          "Key": "eksctl.cluster.k8s.io/v1alpha1/cluster-name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "alpha.eksctl.io/cluster-name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "aws:cloudformation:logical-id",
+          "Value": "VPC"
+        },
+        {
+          "Key": "aws:cloudformation:stack-id",
+          "Value": "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-cluster/718ce100-ece5-11f1-8007-0e928ef0d7c3"
+        },
+        {
+          "Key": "aws:cloudformation:stack-name",
+          "Value": "eksctl-devops-ep3-cluster"
+        },
+        {
+          "Key": "proyecto",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "alpha.eksctl.io/eksctl-version",
+          "Value": "0.232.0"
+        },
+        {
+          "Key": "alpha.eksctl.io/cluster-oidc-enabled",
+          "Value": "false"
+        }
+      ],
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "VpcId": "vpc-0917111d046f97b7e",
+      "State": "available",
+      "CidrBlock": "192.168.0.0/16",
+      "DhcpOptionsId": "dopt-0157bf6c96860b028"
+    }
+  ],
+  "instances": [
+    {
+      "id": "i-00b4386b80643c4d2",
+      "state": "running",
+      "vpc": "vpc-0917111d046f97b7e",
+      "block_devices": [
+        {
+          "DeviceName": "/dev/xvda",
+          "Ebs": {
+            "AttachTime": "2026-11-30T20:13:52+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-01b91ea2993466249",
+            "EbsCardIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-0bd6ffe3b6b7fa258",
+      "state": "running",
+      "vpc": "vpc-0917111d046f97b7e",
+      "block_devices": [
+        {
+          "DeviceName": "/dev/xvda",
+          "Ebs": {
+            "AttachTime": "2026-11-30T20:15:51+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-0ef66bcbb57395f85",
+            "EbsCardIndex": 0
+          }
+        }
+      ]
+    }
+  ],
+  "volumes": [
+    {
+      "id": "vol-01b91ea2993466249",
+      "state": "in-use",
+      "size_gb": 20,
+      "attachments": [
+        {
+          "DeleteOnTermination": true,
+          "EbsCardIndex": 0,
+          "VolumeId": "vol-01b91ea2993466249",
+          "InstanceId": "i-00b4386b80643c4d2",
+          "Device": "/dev/xvda",
+          "State": "attached",
+          "AttachTime": "2026-11-30T20:13:52+00:00"
+        }
+      ]
+    },
+    {
+      "id": "vol-0ef66bcbb57395f85",
+      "state": "in-use",
+      "size_gb": 20,
+      "attachments": [
+        {
+          "DeleteOnTermination": true,
+          "EbsCardIndex": 0,
+          "VolumeId": "vol-0ef66bcbb57395f85",
+          "InstanceId": "i-0bd6ffe3b6b7fa258",
+          "Device": "/dev/xvda",
+          "State": "attached",
+          "AttachTime": "2026-11-30T20:15:51+00:00"
+        }
+      ]
+    }
+  ],
+  "classic_load_balancers": [
+    {
+      "LoadBalancerName": "a37d954aa01944cab9c05633e52ad652",
+      "DNSName": "a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com",
+      "CanonicalHostedZoneName": "a37d954aa01944cab9c05633e52ad652-1340723458.us-east-1.elb.amazonaws.com",
+      "CanonicalHostedZoneNameID": "Z35SXDOTRQ7X7K",
+      "ListenerDescriptions": [
+        {
+          "Listener": {
+            "Protocol": "TCP",
+            "LoadBalancerPort": 15443,
+            "InstanceProtocol": "TCP",
+            "InstancePort": 32142
+          },
+          "PolicyNames": []
+        },
+        {
+          "Listener": {
+            "Protocol": "TCP",
+            "LoadBalancerPort": 31400,
+            "InstanceProtocol": "TCP",
+            "InstancePort": 31286
+          },
+          "PolicyNames": []
+        },
+        {
+          "Listener": {
+            "Protocol": "TCP",
+            "LoadBalancerPort": 443,
+            "InstanceProtocol": "TCP",
+            "InstancePort": 31492
+          },
+          "PolicyNames": []
+        },
+        {
+          "Listener": {
+            "Protocol": "TCP",
+            "LoadBalancerPort": 80,
+            "InstanceProtocol": "TCP",
+            "InstancePort": 30326
+          },
+          "PolicyNames": []
+        },
+        {
+          "Listener": {
+            "Protocol": "TCP",
+            "LoadBalancerPort": 15021,
+            "InstanceProtocol": "TCP",
+            "InstancePort": 30573
+          },
+          "PolicyNames": []
+        }
+      ],
+      "Policies": {
+        "AppCookieStickinessPolicies": [],
+        "LBCookieStickinessPolicies": [],
+        "OtherPolicies": []
+      },
+      "BackendServerDescriptions": [],
+      "AvailabilityZones": [
+        "us-east-1a",
+        "us-east-1c"
+      ],
+      "Subnets": [
+        "subnet-094073243f57501cf",
+        "subnet-09e482cd3093d5d87"
+      ],
+      "VPCId": "vpc-0917111d046f97b7e",
+      "Instances": [
+        {
+          "InstanceId": "i-00b4386b80643c4d2"
+        },
+        {
+          "InstanceId": "i-0bd6ffe3b6b7fa258"
+        }
+      ],
+      "HealthCheck": {
+        "Target": "TCP:30573",
+        "Interval": 10,
+        "Timeout": 5,
+        "UnhealthyThreshold": 6,
+        "HealthyThreshold": 2
+      },
+      "SourceSecurityGroup": {
+        "OwnerAlias": "431002671892",
+        "GroupName": "k8s-elb-a37d954aa01944cab9c05633e52ad652"
+      },
+      "SecurityGroups": [
+        "sg-0728d3541da89f8f3"
+      ],
+      "CreatedTime": "2026-11-30T17:56:43.070000+00:00",
+      "Scheme": "internet-facing"
+    },
+    {
+      "LoadBalancerName": "a451a1086b9a84ce4a576a0a5fbeb440",
+      "DNSName": "a451a1086b9a84ce4a576a0a5fbeb440-177031177.us-east-1.elb.amazonaws.com",
+      "CanonicalHostedZoneName": "a451a1086b9a84ce4a576a0a5fbeb440-177031177.us-east-1.elb.amazonaws.com",
+      "CanonicalHostedZoneNameID": "Z35SXDOTRQ7X7K",
+      "ListenerDescriptions": [
+        {
+          "Listener": {
+            "Protocol": "TCP",
+            "LoadBalancerPort": 80,
+            "InstanceProtocol": "TCP",
+            "InstancePort": 31160
+          },
+          "PolicyNames": []
+        }
+      ],
+      "Policies": {
+        "AppCookieStickinessPolicies": [],
+        "LBCookieStickinessPolicies": [],
+        "OtherPolicies": []
+      },
+      "BackendServerDescriptions": [],
+      "AvailabilityZones": [
+        "us-east-1a",
+        "us-east-1c"
+      ],
+      "Subnets": [
+        "subnet-094073243f57501cf",
+        "subnet-09e482cd3093d5d87"
+      ],
+      "VPCId": "vpc-0917111d046f97b7e",
+      "Instances": [
+        {
+          "InstanceId": "i-00b4386b80643c4d2"
+        },
+        {
+          "InstanceId": "i-0bd6ffe3b6b7fa258"
+        }
+      ],
+      "HealthCheck": {
+        "Target": "TCP:31160",
+        "Interval": 10,
+        "Timeout": 5,
+        "UnhealthyThreshold": 6,
+        "HealthyThreshold": 2
+      },
+      "SourceSecurityGroup": {
+        "OwnerAlias": "431002671892",
+        "GroupName": "k8s-elb-a451a1086b9a84ce4a576a0a5fbeb440"
+      },
+      "SecurityGroups": [
+        "sg-0e62be11c2f007e8e"
+      ],
+      "CreatedTime": "2026-11-30T17:58:41.220000+00:00",
+      "Scheme": "internet-facing"
+    }
+  ],
+  "v2_load_balancers": [],
+  "network_interfaces": [
+    {
+      "Attachment": {
+        "AttachTime": "2026-11-30T20:14:39+00:00",
+        "AttachmentId": "eni-attach-0e876c9b7a05f049e",
+        "DeleteOnTermination": true,
+        "DeviceIndex": 1,
+        "NetworkCardIndex": 0,
+        "InstanceId": "i-00b4386b80643c4d2",
+        "InstanceOwnerId": "431002671892",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1c",
+      "Description": "aws-K8S-i-00b4386b80643c4d2",
+      "Groups": [
+        {
+          "GroupId": "sg-0432df7690d9c01a2",
+          "GroupName": "eks-cluster-sg-devops-ep3-2099794536"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "0e:ff:dc:47:56:5f",
+      "NetworkInterfaceId": "eni-0cc0c03aa1837159a",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-61-248.ec2.internal",
+      "PublicDnsName": "",
+      "PrivateIpAddress": "192.168.61.248",
+      "PrivateIpAddresses": [
+        {
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-61-248.ec2.internal",
+          "PrivateIpAddress": "192.168.61.248"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-47-201.ec2.internal",
+          "PrivateIpAddress": "192.168.47.201"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-37-204.ec2.internal",
+          "PrivateIpAddress": "192.168.37.204"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-32-94.ec2.internal",
+          "PrivateIpAddress": "192.168.32.94"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-57-18.ec2.internal",
+          "PrivateIpAddress": "192.168.57.18"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-51-7.ec2.internal",
+          "PrivateIpAddress": "192.168.51.7"
+        }
+      ],
+      "RequesterId": "AROAWIWOC3MKBM6C6MSE3:i-00b4386b80643c4d2",
+      "RequesterManaged": false,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-09e482cd3093d5d87",
+      "TagSet": [
+        {
+          "Key": "node.k8s.amazonaws.com/createdAt",
+          "Value": "2026-11-30T20:14:37Z"
+        },
+        {
+          "Key": "cluster.k8s.amazonaws.com/name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "eks:eni:owner",
+          "Value": "amazon-vpc-cni"
+        },
+        {
+          "Key": "node.k8s.amazonaws.com/instance_id",
+          "Value": "i-00b4386b80643c4d2"
+        }
+      ],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az6"
+    },
+    {
+      "Association": {
+        "IpOwnerId": "amazon-elb",
+        "PublicDnsName": "ec2-3-208-150-146.compute-1.amazonaws.com",
+        "PublicIp": "3.208.150.146"
+      },
+      "Attachment": {
+        "AttachTime": "2026-11-30T17:57:26+00:00",
+        "AttachmentId": "eni-attach-0e82a53b90f6a133d",
+        "DeleteOnTermination": false,
+        "DeviceIndex": 1,
+        "NetworkCardIndex": 0,
+        "InstanceOwnerId": "amazon-elb",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1c",
+      "ConnectionTrackingConfiguration": {
+        "TcpEstablishedTimeout": 4060
+      },
+      "Description": "ELB a37d954aa01944cab9c05633e52ad652",
+      "Groups": [
+        {
+          "GroupId": "sg-0728d3541da89f8f3",
+          "GroupName": "k8s-elb-a37d954aa01944cab9c05633e52ad652"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "0e:ff:c7:0f:2c:17",
+      "NetworkInterfaceId": "eni-0db2663f1e9225b99",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-33-181.ec2.internal",
+      "PublicDnsName": "ec2-3-208-150-146.compute-1.amazonaws.com",
+      "PublicIpDnsNameOptions": {
+        "DnsHostnameType": "public-ipv4-dns-name",
+        "PublicIpv4DnsName": "ec2-3-208-150-146.compute-1.amazonaws.com"
+      },
+      "PrivateIpAddress": "192.168.33.181",
+      "PrivateIpAddresses": [
+        {
+          "Association": {
+            "IpOwnerId": "amazon-elb",
+            "PublicDnsName": "ec2-3-208-150-146.compute-1.amazonaws.com",
+            "PublicIp": "3.208.150.146"
+          },
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-33-181.ec2.internal",
+          "PrivateIpAddress": "192.168.33.181"
+        }
+      ],
+      "RequesterId": "amazon-elb",
+      "RequesterManaged": true,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-09e482cd3093d5d87",
+      "TagSet": [],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az6"
+    },
+    {
+      "Attachment": {
+        "AttachTime": "2026-11-30T20:14:53+00:00",
+        "AttachmentId": "eni-attach-0b6e84b3539428025",
+        "DeleteOnTermination": true,
+        "DeviceIndex": 2,
+        "NetworkCardIndex": 0,
+        "InstanceId": "i-00b4386b80643c4d2",
+        "InstanceOwnerId": "431002671892",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1c",
+      "Description": "aws-K8S-i-00b4386b80643c4d2",
+      "Groups": [
+        {
+          "GroupId": "sg-0432df7690d9c01a2",
+          "GroupName": "eks-cluster-sg-devops-ep3-2099794536"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "0e:ff:ee:ba:51:23",
+      "NetworkInterfaceId": "eni-07042b232a3ea1cb0",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-44-185.ec2.internal",
+      "PublicDnsName": "",
+      "PrivateIpAddress": "192.168.44.185",
+      "PrivateIpAddresses": [
+        {
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-44-185.ec2.internal",
+          "PrivateIpAddress": "192.168.44.185"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-36-235.ec2.internal",
+          "PrivateIpAddress": "192.168.36.235"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-45-132.ec2.internal",
+          "PrivateIpAddress": "192.168.45.132"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-61-103.ec2.internal",
+          "PrivateIpAddress": "192.168.61.103"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-39-167.ec2.internal",
+          "PrivateIpAddress": "192.168.39.167"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-37-23.ec2.internal",
+          "PrivateIpAddress": "192.168.37.23"
+        }
+      ],
+      "RequesterId": "AROAWIWOC3MKBM6C6MSE3:i-00b4386b80643c4d2",
+      "RequesterManaged": false,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-09e482cd3093d5d87",
+      "TagSet": [
+        {
+          "Key": "eks:eni:owner",
+          "Value": "amazon-vpc-cni"
+        },
+        {
+          "Key": "cluster.k8s.amazonaws.com/name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "node.k8s.amazonaws.com/instance_id",
+          "Value": "i-00b4386b80643c4d2"
+        },
+        {
+          "Key": "node.k8s.amazonaws.com/createdAt",
+          "Value": "2026-11-30T20:14:51Z"
+        }
+      ],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az6"
+    },
+    {
+      "Association": {
+        "IpOwnerId": "amazon",
+        "PublicDnsName": "ec2-13-217-32-53.compute-1.amazonaws.com",
+        "PublicIp": "13.217.32.53"
+      },
+      "Attachment": {
+        "AttachTime": "2026-11-30T20:13:51+00:00",
+        "AttachmentId": "eni-attach-062e85a4581c4f497",
+        "DeleteOnTermination": true,
+        "DeviceIndex": 0,
+        "NetworkCardIndex": 0,
+        "InstanceId": "i-00b4386b80643c4d2",
+        "InstanceOwnerId": "431002671892",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1c",
+      "Description": "",
+      "Groups": [
+        {
+          "GroupId": "sg-0432df7690d9c01a2",
+          "GroupName": "eks-cluster-sg-devops-ep3-2099794536"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "0e:ff:d1:33:ea:bd",
+      "NetworkInterfaceId": "eni-0d3d1a6e6affb5ea5",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-56-90.ec2.internal",
+      "PublicDnsName": "ec2-13-217-32-53.compute-1.amazonaws.com",
+      "PublicIpDnsNameOptions": {
+        "DnsHostnameType": "public-ipv4-dns-name",
+        "PublicIpv4DnsName": "ec2-13-217-32-53.compute-1.amazonaws.com"
+      },
+      "PrivateIpAddress": "192.168.56.90",
+      "PrivateIpAddresses": [
+        {
+          "Association": {
+            "IpOwnerId": "amazon",
+            "PublicDnsName": "ec2-13-217-32-53.compute-1.amazonaws.com",
+            "PublicIp": "13.217.32.53"
+          },
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-56-90.ec2.internal",
+          "PrivateIpAddress": "192.168.56.90"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-34-40.ec2.internal",
+          "PrivateIpAddress": "192.168.34.40"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-35-121.ec2.internal",
+          "PrivateIpAddress": "192.168.35.121"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-38-221.ec2.internal",
+          "PrivateIpAddress": "192.168.38.221"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-33-208.ec2.internal",
+          "PrivateIpAddress": "192.168.33.208"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-52-179.ec2.internal",
+          "PrivateIpAddress": "192.168.52.179"
+        }
+      ],
+      "RequesterManaged": false,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-09e482cd3093d5d87",
+      "TagSet": [
+        {
+          "Key": "alpha.eksctl.io/nodegroup-name",
+          "Value": "workers"
+        },
+        {
+          "Key": "proyecto",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "eks:eni:owner",
+          "Value": "amazon-vpc-cni"
+        },
+        {
+          "Key": "alpha.eksctl.io/nodegroup-type",
+          "Value": "managed"
+        },
+        {
+          "Key": "Name",
+          "Value": "devops-ep3-workers-Node"
+        },
+        {
+          "Key": "eks:cluster-name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "eks:nodegroup-name",
+          "Value": "workers"
+        },
+        {
+          "Key": "node.k8s.amazonaws.com/instance_id",
+          "Value": "i-00b4386b80643c4d2"
+        },
+        {
+          "Key": "cluster.k8s.amazonaws.com/name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "entorno",
+          "Value": "learner-lab"
+        },
+        {
+          "Key": "asignatura",
+          "Value": "DOY0101"
+        }
+      ],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az6"
+    },
+    {
+      "Attachment": {
+        "AttachTime": "2026-11-30T17:59:27+00:00",
+        "AttachmentId": "eni-attach-0bcd36d75c0a05695",
+        "DeleteOnTermination": true,
+        "DeviceIndex": 1,
+        "NetworkCardIndex": 0,
+        "InstanceOwnerId": "213387214632",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1c",
+      "Description": "Amazon EKS devops-ep3",
+      "Groups": [
+        {
+          "GroupId": "sg-0c31e07153614e23d",
+          "GroupName": "eksctl-devops-ep3-cluster-ControlPlaneSecurityGroup-DzHmqDzL6AHl"
+        },
+        {
+          "GroupId": "sg-0432df7690d9c01a2",
+          "GroupName": "eks-cluster-sg-devops-ep3-2099794536"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "0e:ff:d9:67:1a:ff",
+      "NetworkInterfaceId": "eni-0cc5329ddc7465f08",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-103-43.ec2.internal",
+      "PublicDnsName": "",
+      "PrivateIpAddress": "192.168.103.43",
+      "PrivateIpAddresses": [
+        {
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-103-43.ec2.internal",
+          "PrivateIpAddress": "192.168.103.43"
+        }
+      ],
+      "RequesterId": "213387214632",
+      "RequesterManaged": true,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-0199f96090f5a0b48",
+      "TagSet": [],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az6"
+    },
+    {
+      "Association": {
+        "IpOwnerId": "amazon-elb",
+        "PublicDnsName": "ec2-3-218-188-70.compute-1.amazonaws.com",
+        "PublicIp": "3.218.188.70"
+      },
+      "Attachment": {
+        "AttachTime": "2026-11-30T17:59:37+00:00",
+        "AttachmentId": "eni-attach-09eaa0cc4686cf239",
+        "DeleteOnTermination": false,
+        "DeviceIndex": 1,
+        "NetworkCardIndex": 0,
+        "InstanceOwnerId": "amazon-elb",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1c",
+      "ConnectionTrackingConfiguration": {
+        "TcpEstablishedTimeout": 4060
+      },
+      "Description": "ELB a451a1086b9a84ce4a576a0a5fbeb440",
+      "Groups": [
+        {
+          "GroupId": "sg-0e62be11c2f007e8e",
+          "GroupName": "k8s-elb-a451a1086b9a84ce4a576a0a5fbeb440"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "0e:ff:c8:06:8e:53",
+      "NetworkInterfaceId": "eni-09fd8858bf9db29f8",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-46-212.ec2.internal",
+      "PublicDnsName": "ec2-3-218-188-70.compute-1.amazonaws.com",
+      "PublicIpDnsNameOptions": {
+        "DnsHostnameType": "public-ipv4-dns-name",
+        "PublicIpv4DnsName": "ec2-3-218-188-70.compute-1.amazonaws.com"
+      },
+      "PrivateIpAddress": "192.168.46.212",
+      "PrivateIpAddresses": [
+        {
+          "Association": {
+            "IpOwnerId": "amazon-elb",
+            "PublicDnsName": "ec2-3-218-188-70.compute-1.amazonaws.com",
+            "PublicIp": "3.218.188.70"
+          },
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-46-212.ec2.internal",
+          "PrivateIpAddress": "192.168.46.212"
+        }
+      ],
+      "RequesterId": "amazon-elb",
+      "RequesterManaged": true,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-09e482cd3093d5d87",
+      "TagSet": [],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az6"
+    },
+    {
+      "Association": {
+        "IpOwnerId": "amazon-elb",
+        "PublicDnsName": "ec2-44-218-152-204.compute-1.amazonaws.com",
+        "PublicIp": "44.218.152.204"
+      },
+      "Attachment": {
+        "AttachTime": "2026-11-30T17:57:36+00:00",
+        "AttachmentId": "eni-attach-04b49130ea856f10c",
+        "DeleteOnTermination": false,
+        "DeviceIndex": 1,
+        "NetworkCardIndex": 0,
+        "InstanceOwnerId": "amazon-elb",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1a",
+      "ConnectionTrackingConfiguration": {
+        "TcpEstablishedTimeout": 4060
+      },
+      "Description": "ELB a37d954aa01944cab9c05633e52ad652",
+      "Groups": [
+        {
+          "GroupId": "sg-0728d3541da89f8f3",
+          "GroupName": "k8s-elb-a37d954aa01944cab9c05633e52ad652"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "12:ff:dc:20:b0:b9",
+      "NetworkInterfaceId": "eni-02a9a60fd379848e8",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-1-106.ec2.internal",
+      "PublicDnsName": "ec2-44-218-152-204.compute-1.amazonaws.com",
+      "PublicIpDnsNameOptions": {
+        "DnsHostnameType": "public-ipv4-dns-name",
+        "PublicIpv4DnsName": "ec2-44-218-152-204.compute-1.amazonaws.com"
+      },
+      "PrivateIpAddress": "192.168.1.106",
+      "PrivateIpAddresses": [
+        {
+          "Association": {
+            "IpOwnerId": "amazon-elb",
+            "PublicDnsName": "ec2-44-218-152-204.compute-1.amazonaws.com",
+            "PublicIp": "44.218.152.204"
+          },
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-1-106.ec2.internal",
+          "PrivateIpAddress": "192.168.1.106"
+        }
+      ],
+      "RequesterId": "amazon-elb",
+      "RequesterManaged": true,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-094073243f57501cf",
+      "TagSet": [],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az2"
+    },
+    {
+      "Attachment": {
+        "AttachTime": "2026-11-30T17:59:24+00:00",
+        "AttachmentId": "eni-attach-024b921a60ff563f2",
+        "DeleteOnTermination": true,
+        "DeviceIndex": 1,
+        "NetworkCardIndex": 0,
+        "InstanceOwnerId": "213387214632",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1a",
+      "Description": "Amazon EKS devops-ep3",
+      "Groups": [
+        {
+          "GroupId": "sg-0c31e07153614e23d",
+          "GroupName": "eksctl-devops-ep3-cluster-ControlPlaneSecurityGroup-DzHmqDzL6AHl"
+        },
+        {
+          "GroupId": "sg-0432df7690d9c01a2",
+          "GroupName": "eks-cluster-sg-devops-ep3-2099794536"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "12:ff:ca:71:b2:35",
+      "NetworkInterfaceId": "eni-01b63a140c522ce62",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-81-170.ec2.internal",
+      "PublicDnsName": "",
+      "PrivateIpAddress": "192.168.81.170",
+      "PrivateIpAddresses": [
+        {
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-81-170.ec2.internal",
+          "PrivateIpAddress": "192.168.81.170"
+        }
+      ],
+      "RequesterId": "213387214632",
+      "RequesterManaged": true,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-07072cf93c80681ae",
+      "TagSet": [],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az2"
+    },
+    {
+      "Attachment": {
+        "AttachTime": "2026-11-30T20:16:26+00:00",
+        "AttachmentId": "eni-attach-0de53a822f15dd0e2",
+        "DeleteOnTermination": true,
+        "DeviceIndex": 1,
+        "NetworkCardIndex": 0,
+        "InstanceId": "i-0bd6ffe3b6b7fa258",
+        "InstanceOwnerId": "431002671892",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1a",
+      "Description": "aws-K8S-i-0bd6ffe3b6b7fa258",
+      "Groups": [
+        {
+          "GroupId": "sg-0432df7690d9c01a2",
+          "GroupName": "eks-cluster-sg-devops-ep3-2099794536"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "12:ff:f0:29:85:b1",
+      "NetworkInterfaceId": "eni-0ac3c18eb86b84fe5",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-24-120.ec2.internal",
+      "PublicDnsName": "",
+      "PrivateIpAddress": "192.168.24.120",
+      "PrivateIpAddresses": [
+        {
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-24-120.ec2.internal",
+          "PrivateIpAddress": "192.168.24.120"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-9-11.ec2.internal",
+          "PrivateIpAddress": "192.168.9.11"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-16-236.ec2.internal",
+          "PrivateIpAddress": "192.168.16.236"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-16-13.ec2.internal",
+          "PrivateIpAddress": "192.168.16.13"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-1-241.ec2.internal",
+          "PrivateIpAddress": "192.168.1.241"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-22-145.ec2.internal",
+          "PrivateIpAddress": "192.168.22.145"
+        }
+      ],
+      "RequesterId": "AROAWIWOC3MKBM6C6MSE3:i-0bd6ffe3b6b7fa258",
+      "RequesterManaged": false,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-094073243f57501cf",
+      "TagSet": [
+        {
+          "Key": "node.k8s.amazonaws.com/createdAt",
+          "Value": "2026-11-30T20:16:24Z"
+        },
+        {
+          "Key": "node.k8s.amazonaws.com/instance_id",
+          "Value": "i-0bd6ffe3b6b7fa258"
+        },
+        {
+          "Key": "cluster.k8s.amazonaws.com/name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "eks:eni:owner",
+          "Value": "amazon-vpc-cni"
+        }
+      ],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az2"
+    },
+    {
+      "Association": {
+        "IpOwnerId": "amazon",
+        "PublicDnsName": "ec2-35-173-230-146.compute-1.amazonaws.com",
+        "PublicIp": "35.173.230.146"
+      },
+      "Attachment": {
+        "AttachTime": "2026-11-30T20:15:50+00:00",
+        "AttachmentId": "eni-attach-0280d4d22408eceef",
+        "DeleteOnTermination": true,
+        "DeviceIndex": 0,
+        "NetworkCardIndex": 0,
+        "InstanceId": "i-0bd6ffe3b6b7fa258",
+        "InstanceOwnerId": "431002671892",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1a",
+      "Description": "",
+      "Groups": [
+        {
+          "GroupId": "sg-0432df7690d9c01a2",
+          "GroupName": "eks-cluster-sg-devops-ep3-2099794536"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "12:ff:dc:c7:c0:69",
+      "NetworkInterfaceId": "eni-096282b14025ae967",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-26-176.ec2.internal",
+      "PublicDnsName": "ec2-35-173-230-146.compute-1.amazonaws.com",
+      "PublicIpDnsNameOptions": {
+        "DnsHostnameType": "public-ipv4-dns-name",
+        "PublicIpv4DnsName": "ec2-35-173-230-146.compute-1.amazonaws.com"
+      },
+      "PrivateIpAddress": "192.168.26.176",
+      "PrivateIpAddresses": [
+        {
+          "Association": {
+            "IpOwnerId": "amazon",
+            "PublicDnsName": "ec2-35-173-230-146.compute-1.amazonaws.com",
+            "PublicIp": "35.173.230.146"
+          },
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-26-176.ec2.internal",
+          "PrivateIpAddress": "192.168.26.176"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-1-251.ec2.internal",
+          "PrivateIpAddress": "192.168.1.251"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-10-141.ec2.internal",
+          "PrivateIpAddress": "192.168.10.141"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-22-206.ec2.internal",
+          "PrivateIpAddress": "192.168.22.206"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-30-113.ec2.internal",
+          "PrivateIpAddress": "192.168.30.113"
+        },
+        {
+          "Primary": false,
+          "PrivateDnsName": "ip-192-168-22-181.ec2.internal",
+          "PrivateIpAddress": "192.168.22.181"
+        }
+      ],
+      "RequesterManaged": false,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-094073243f57501cf",
+      "TagSet": [
+        {
+          "Key": "alpha.eksctl.io/nodegroup-name",
+          "Value": "workers"
+        },
+        {
+          "Key": "proyecto",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "asignatura",
+          "Value": "DOY0101"
+        },
+        {
+          "Key": "entorno",
+          "Value": "learner-lab"
+        },
+        {
+          "Key": "Name",
+          "Value": "devops-ep3-workers-Node"
+        },
+        {
+          "Key": "cluster.k8s.amazonaws.com/name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "node.k8s.amazonaws.com/instance_id",
+          "Value": "i-0bd6ffe3b6b7fa258"
+        },
+        {
+          "Key": "alpha.eksctl.io/nodegroup-type",
+          "Value": "managed"
+        },
+        {
+          "Key": "eks:eni:owner",
+          "Value": "amazon-vpc-cni"
+        },
+        {
+          "Key": "eks:cluster-name",
+          "Value": "devops-ep3"
+        },
+        {
+          "Key": "eks:nodegroup-name",
+          "Value": "workers"
+        }
+      ],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az2"
+    },
+    {
+      "Association": {
+        "IpOwnerId": "amazon-elb",
+        "PublicDnsName": "ec2-44-220-104-182.compute-1.amazonaws.com",
+        "PublicIp": "44.220.104.182"
+      },
+      "Attachment": {
+        "AttachTime": "2026-11-30T18:02:40+00:00",
+        "AttachmentId": "eni-attach-05b3cf45a51830e86",
+        "DeleteOnTermination": false,
+        "DeviceIndex": 1,
+        "NetworkCardIndex": 0,
+        "InstanceOwnerId": "amazon-elb",
+        "Status": "attached"
+      },
+      "AvailabilityZone": "us-east-1a",
+      "ConnectionTrackingConfiguration": {
+        "TcpEstablishedTimeout": 4060
+      },
+      "Description": "ELB a451a1086b9a84ce4a576a0a5fbeb440",
+      "Groups": [
+        {
+          "GroupId": "sg-0e62be11c2f007e8e",
+          "GroupName": "k8s-elb-a451a1086b9a84ce4a576a0a5fbeb440"
+        }
+      ],
+      "InterfaceType": "interface",
+      "Ipv6Addresses": [],
+      "MacAddress": "12:ff:fb:75:a3:c1",
+      "NetworkInterfaceId": "eni-0e3ff1086709fee8d",
+      "OwnerId": "431002671892",
+      "PrivateDnsName": "ip-192-168-13-91.ec2.internal",
+      "PublicDnsName": "ec2-44-220-104-182.compute-1.amazonaws.com",
+      "PublicIpDnsNameOptions": {
+        "DnsHostnameType": "public-ipv4-dns-name",
+        "PublicIpv4DnsName": "ec2-44-220-104-182.compute-1.amazonaws.com"
+      },
+      "PrivateIpAddress": "192.168.13.91",
+      "PrivateIpAddresses": [
+        {
+          "Association": {
+            "IpOwnerId": "amazon-elb",
+            "PublicDnsName": "ec2-44-220-104-182.compute-1.amazonaws.com",
+            "PublicIp": "44.220.104.182"
+          },
+          "Primary": true,
+          "PrivateDnsName": "ip-192-168-13-91.ec2.internal",
+          "PrivateIpAddress": "192.168.13.91"
+        }
+      ],
+      "RequesterId": "amazon-elb",
+      "RequesterManaged": true,
+      "SourceDestCheck": true,
+      "Status": "in-use",
+      "SubnetId": "subnet-094073243f57501cf",
+      "TagSet": [],
+      "VpcId": "vpc-0917111d046f97b7e",
+      "Operator": {
+        "Managed": false,
+        "HiddenByDefault": false
+      },
+      "AvailabilityZoneId": "use1-az2"
+    }
+  ],
+  "nat_gateways": [],
+  "stacks": [
+    {
+      "StackId": "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-nodegroup-workers/f58f52c0-ece6-11f1-984c-12ffd6984231",
+      "StackName": "eksctl-devops-ep3-nodegroup-workers",
+      "TemplateDescription": "EKS Managed Nodes (SSH access: false) [created by eksctl]",
+      "CreationTime": "2026-11-30T17:53:33.195000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "f5906430-ece6-11f1-984c-12ffd6984231"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:us-east-1:431002671892:stack/eksctl-devops-ep3-cluster/718ce100-ece5-11f1-8007-0e928ef0d7c3",
+      "StackName": "eksctl-devops-ep3-cluster",
+      "TemplateDescription": "EKS cluster (dedicated VPC: true, dedicated IAM: false) [created and managed by eksctl]",
+      "CreationTime": "2026-11-30T17:42:42.239000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "718e8eb0-ece5-11f1-8007-0e928ef0d7c3"
+        }
+      ]
+    }
+  ],
+  "repositories": [
+    {
+      "repositoryArn": "arn:aws:ecr:us-east-1:431002671892:repository/devops-ep3/estadisticas",
+      "registryId": "431002671892",
+      "repositoryName": "devops-ep3/estadisticas",
+      "repositoryUri": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/estadisticas",
+      "createdAt": "2026-11-30T14:48:46.593000-03:00",
+      "imageTagMutability": "MUTABLE",
+      "imageScanningConfiguration": {
+        "scanOnPush": true
+      },
+      "encryptionConfiguration": {
+        "encryptionType": "AES256"
+      }
+    },
+    {
+      "repositoryArn": "arn:aws:ecr:us-east-1:431002671892:repository/devops-ep3/usuarios",
+      "registryId": "431002671892",
+      "repositoryName": "devops-ep3/usuarios",
+      "repositoryUri": "431002671892.dkr.ecr.us-east-1.amazonaws.com/devops-ep3/usuarios",
+      "createdAt": "2026-11-30T14:48:34.199000-03:00",
+      "imageTagMutability": "MUTABLE",
+      "imageScanningConfiguration": {
+        "scanOnPush": true
+      },
+      "encryptionConfiguration": {
+        "encryptionType": "AES256"
+      }
+    }
+  ],
+  "dashboards": [
+    {
+      "DashboardName": "DevOps-EP3-devops-ep3",
+      "DashboardArn": "arn:aws:cloudwatch::431002671892:dashboard/DevOps-EP3-devops-ep3",
+      "LastModified": "2026-11-30T14:59:03-03:00",
+      "Size": 3295
+    }
+  ],
+  "log_groups": [
+    {
+      "logGroupName": "/aws/containerinsights/devops-ep3/application",
+      "creationTime": 1796061542969,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/application",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    },
+    {
+      "logGroupName": "/aws/containerinsights/devops-ep3/dataplane",
+      "creationTime": 1796061542976,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/dataplane:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/dataplane",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    },
+    {
+      "logGroupName": "/aws/containerinsights/devops-ep3/host",
+      "creationTime": 1796061542968,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/host:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/host",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    },
+    {
+      "logGroupName": "/aws/containerinsights/devops-ep3/performance",
+      "creationTime": 1796061600856,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/performance:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/containerinsights/devops-ep3/performance",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    },
+    {
+      "logGroupName": "/aws/eks/devops-ep3/cluster",
+      "creationTime": 1796061016937,
+      "metricFilterCount": 0,
+      "arn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/eks/devops-ep3/cluster:*",
+      "storedBytes": 0,
+      "logGroupClass": "STANDARD",
+      "logGroupArn": "arn:aws:logs:us-east-1:431002671892:log-group:/aws/eks/devops-ep3/cluster",
+      "deletionProtectionEnabled": false,
+      "bearerTokenAuthenticationEnabled": false
+    }
+  ]
+}

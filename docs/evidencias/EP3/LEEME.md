@@ -23,10 +23,10 @@ corresponde a una version del verificador que no contaba los sidecars nativos
 de Istio: ese defecto se corrigio y la verificacion posterior aprobo. No es una
 evidencia de entrega aprobada.
 
-**Pendiente:** limpieza verificable del indicador IE6. El analisis tecnico y las conclusiones se
-encuentran en el README actualizado. Los recursos siguen
-activos y consumen saldo del laboratorio. SQLite usa `emptyDir` en esta
-demostracion; sus datos se pierden al recrear el pod de usuarios.
+**Cierre verificado:** el entorno de la EP3 fue retirado y se comprobaron los
+recursos identificados en el inventario del proyecto. La evidencia original del
+despliegue y las once capturas se conservan como registros historicos. SQLite
+utilizo `emptyDir` durante la demostracion; no se presenta como persistencia en EKS.
 
 ## Generadas por los scripts
 
@@ -63,10 +63,24 @@ con las capturas de la aplicacion y su proxy. Las ventanas de las capturas
 manuales son distintas de las consultas de API y de la prueba de fallo; sus
 porcentajes y tiempos no deben equipararse.
 
-## Cierre pendiente
+## Limpieza final verificada
 
-IE6 permanece pendiente: aun no se ha ejecutado ni acreditado el retiro final
-de los recursos. El procedimiento esta descrito en `docs/EP3_GUIA_DESPLIEGUE.md`.
+Fecha de comprobacion: **30-11-2026 a las 17:43:59 (UTC-03:00)**. Region: `us-east-1`.
+Cuenta: `431002671892`. VPC del proyecto: `vpc-0917111d046f97b7e`.
+
+- [Inventario anterior](limpieza/20261130T202647Z/antes.json).
+- [Inventario posterior](limpieza/20261130T202647Z/despues.json).
+- [Resultado: passed, sin recursos pendientes dentro del alcance](limpieza/20261130T202647Z/resultado.json).
+- [Registro de los comandos y sus resultados](limpieza/20261130T202647Z/ejecucion.log).
+- [Procedimiento ejecutado](limpieza/20261130T202647Z/procedimiento-ejecutado.py).
+- [Hashes SHA-256](limpieza/20261130T202647Z/SHA256SUMS.txt).
+
+Se verificaron EKS, nodos, EBS, ambos tipos de balanceadores, VPC e interfaces,
+pilas de CloudFormation, repositorios ECR, dashboard y logs de la EP3. Los roles
+IAM compartidos del Lab se conservaron. No se afirma una limpieza de toda la
+cuenta ni un costo final calculado.
+El registro inicial conserva una incidencia de codificacion al imprimir la salida
+de `eksctl`. La ejecucion se reanudo y el resultado final se verifico por API.
 
 ## Procedencia de las imagenes
 

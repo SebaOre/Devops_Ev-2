@@ -391,34 +391,58 @@ contexto; usuarios incorpora también `frontend/`.
 - [Kiali](http://a451a1086b9a84ce4a576a0a5fbeb440-177031177.us-east-1.elb.amazonaws.com/kiali/).
 - [Dashboard de CloudWatch](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=DevOps-EP3-devops-ep3), con sesión de AWS autorizada.
 
-Los enlaces dejarán de estar disponibles cuando se elimine el entorno. Los
-archivos conservan los resultados independientemente de la infraestructura.
+Estos accesos corresponden al entorno utilizado durante la evaluación. Tras la
+limpieza, la aplicación, Kiali y el dashboard fueron retirados. Las capturas y los
+registros versionados conservan la evidencia sin depender de recursos activos.
 
 <a id="ie6"></a>
 
-## 8. Operación responsable y estado de la limpieza
+## 8. Operación responsable y limpieza verificada
 
-Se fijó el grupo en dos nodos, se desactivó el NAT Gateway y se registró un
-inventario de la VPC. Se utilizaron roles existentes del Lab y una versión de
-EKS con soporte estándar. El inventario permite distinguir los recursos del
-proyecto de los recursos compartidos.
+Durante la ejecución se limitó el grupo a dos nodos, se desactivó el NAT Gateway
+y se utilizaron roles IAM existentes del Learner Lab. Al finalizar, se guardó un
+inventario de los recursos del proyecto y se ejecutó su retiro en `us-east-1`.
 
-| Recurso | Estado al cierre de la evidencia |
-| --- | --- |
-| Clúster `devops-ep3` | Activo |
-| Nodos `t3.medium` | Dos activos, discos de 20 GB por nodo |
-| Balanceadores de ingress y Kiali | Dos públicos |
-| NAT Gateway | Ninguno |
-| ECR y observabilidad | Conservados |
+Se detuvo el generador y se eliminaron las aplicaciones y los agentes de
+observabilidad. Los servicios de Kiali y del ingress se eliminaron desde Kubernetes
+para liberar sus balanceadores antes de retirar EKS. Se retiraron el dashboard y
+los repositorios ECR de ambas aplicaciones; luego se eliminaron el clúster y sus
+nodos mediante `eksctl` y, finalmente, los grupos de logs del proyecto.
 
-**La limpieza final no se ejecutó; IE6 permanece pendiente.** El entorno
-consume saldo del Learner Lab. El [script de limpieza](k8s/scripts/99-limpiar.sh)
-está disponible, pero su existencia no acredita eliminación.
+La comprobación final se realizó el **30-11-2026 a las 17:43:59 (UTC-03:00)**, mediante consultas
+a las API de AWS. Se verificaron los identificadores de la VPC, instancias y
+volúmenes del inventario inicial; se consultaron tanto Classic ELB como ELBv2.
 
-El cierre requiere registrar la eliminación del clúster, nodos y balanceadores,
-comprobar stacks y recursos asociados y conservar el resultado. No se dispone
-de capturas del saldo inicial y final del Lab; no se cuantifica un ahorro ni
-un costo total de ejecución.
+| Recurso del proyecto | Antes de la limpieza | Resultado verificado |
+| --- | --- | --- |
+| Clúster `devops-ep3` | Activo | No existe |
+| Instancias de los nodos | 2 | Ninguna activa |
+| Volúmenes EBS identificados | 2 | Ninguno restante |
+| Balanceadores Classic ELB | 2 | Ninguno restante |
+| Balanceadores ELBv2 | 0 | Ninguno restante |
+| VPC `vpc-0917111d046f97b7e` e interfaces de red | VPC presente | VPC eliminada; ninguna interfaz restante |
+| Pilas de CloudFormation | 2 | `DELETE_COMPLETE` |
+| Repositorios ECR de usuarios y estadísticas | 2 | Eliminados |
+| Dashboard `DevOps-EP3-devops-ep3` | Presente | Eliminado |
+| Grupos de logs de la EP3 | 5 | Eliminados |
+| NAT Gateway | Ninguno | Ninguno activo |
+
+**La limpieza del entorno de la EP3 quedó verificada.** Se conservaron los roles
+IAM preexistentes del laboratorio, el repositorio y las evidencias locales.
+La comprobación se limita a los recursos identificados del proyecto; no representa
+una auditoría de toda la cuenta ni un cálculo del gasto final del Learner Lab.
+
+**Evidencias del cierre:** [inventario anterior](docs/evidencias/EP3/limpieza/20261130T202647Z/antes.json),
+[inventario posterior](docs/evidencias/EP3/limpieza/20261130T202647Z/despues.json),
+[resultado de la verificación](docs/evidencias/EP3/limpieza/20261130T202647Z/resultado.json),
+[registro de ejecución](docs/evidencias/EP3/limpieza/20261130T202647Z/ejecucion.log) y
+[procedimiento ejecutado](docs/evidencias/EP3/limpieza/20261130T202647Z/procedimiento-ejecutado.py).
+Los archivos incluyen fecha e identificadores; sus
+[hashes SHA-256](docs/evidencias/EP3/limpieza/20261130T202647Z/SHA256SUMS.txt) permiten comprobar su integridad.
+La evidencia del cierre corresponde a registros de ejecución y respuestas de AWS.
+El registro conserva una incidencia de codificación al imprimir la salida de
+`eksctl`; se corrigió y se reanudó el cierre. El resultado final se basa en la
+verificación posterior, no en la ausencia de mensajes de error.
 
 ## 9. Conclusiones técnicas y alcance de la entrega
 
@@ -433,10 +457,12 @@ y eventos de los contenedores. Se documentó el comportamiento sin equiparar
 error HTTP con saturación de nodos ni confundir disponibilidad con latencia.
 
 Los límites son explícitos: carga de demostración, muestras breves, SQLite
-efímero y ausencia de trazas distribuidas. La limpieza IE6 sigue pendiente.
+efímero y ausencia de trazas distribuidas. El entorno se retiró y su limpieza
+se comprobó mediante las API de AWS.
 La evidencia visual está formada por once capturas reales de EKS, CloudFormation,
 Kiali y CloudWatch proporcionadas durante la ejecución y conservadas sin modificaciones.
-La evaluación no se presenta como completamente cerrada.
+La entrega conserva el despliegue documentado, sus comprobaciones y la evidencia
+del retiro de los recursos utilizados.
 
 ### Ayuda de IA
 
