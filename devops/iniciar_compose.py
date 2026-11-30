@@ -15,8 +15,8 @@ def main():
     env = os.environ.copy()
     env.update(images)
     for dockerfile, image in (
-        ("backend/Dockerfile", images["USUARIOS_IMAGE"]),
-        ("estadisticas/Dockerfile", images["ESTADISTICAS_IMAGE"]),
+        ("services/usuarios/Dockerfile", images["USUARIOS_IMAGE"]),
+        ("services/estadisticas/Dockerfile", images["ESTADISTICAS_IMAGE"]),
     ):
         print(f"Construyendo {image}...", flush=True)
         subprocess.run(

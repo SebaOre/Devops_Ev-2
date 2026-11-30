@@ -1,7 +1,7 @@
 # Dependencias completas resueltas con pip 26.2.2 en CPython 3.11 / Linux amd64.
 # SHA-256 de wheels verificados contra los metadatos HTTPS de PyPI.
 # Regenerar en Linux/Python 3.11 con pip-tools:
-# python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --output-file estadisticas/requirements.lock estadisticas/requirements.txt
+# python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --output-file services/estadisticas/requirements.lock services/estadisticas/requirements.txt
 
 annotated-doc==0.0.5 \
     --hash=sha256:117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101

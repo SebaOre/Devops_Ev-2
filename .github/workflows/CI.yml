@@ -7,6 +7,7 @@ on:
       - main
       - "feature/**"
       - "codex/**"
+      - "refactor/**"
 
   pull_request:
     branches:
@@ -44,7 +45,7 @@ jobs:
 
       - name: Validar sintaxis Python
         run: |
-          python -m compileall backend/app estadisticas/app
+          python -m compileall services/usuarios/app services/estadisticas/app
 
       - name: Ejecutar pruebas y verificar cobertura minima del 90 por ciento
         run: python -m pytest
@@ -54,11 +55,11 @@ jobs:
 
       - name: Verificar estructura
         run: |
-          test -f backend/app/main.py
-          test -f backend/requirements.txt
-          test -f backend/frontend/index.html
-          test -f estadisticas/app/main.py
-          test -f estadisticas/requirements.txt
+          test -f services/usuarios/app/main.py
+          test -f services/usuarios/requirements.txt
+          test -f frontend/index.html
+          test -f services/estadisticas/app/main.py
+          test -f services/estadisticas/requirements.txt
 
       - name: Guardar reportes de pruebas y dependencias
         if: always()

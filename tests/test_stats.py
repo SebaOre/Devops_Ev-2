@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from estadisticas.app import services
+from services.estadisticas.app import services
 
 
 @pytest.mark.parametrize("emails, expected", [

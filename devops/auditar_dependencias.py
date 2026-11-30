@@ -12,8 +12,8 @@ def main():
     reports.mkdir(exist_ok=True)
     failed = False
     for name, manifest in (
-        ("usuarios", "backend/requirements.lock"),
-        ("estadisticas", "estadisticas/requirements.lock"),
+        ("usuarios", "services/usuarios/requirements.lock"),
+        ("estadisticas", "services/estadisticas/requirements.lock"),
         ("entorno", None),
     ):
         command = [

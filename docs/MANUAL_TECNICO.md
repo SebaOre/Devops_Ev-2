@@ -31,10 +31,15 @@ El lanzador construye secuencialmente ambas imágenes y ejecuta Compose con
 con los caracteres de esta ruta. Comandos equivalentes:
 
 ```powershell
-docker build -f backend/Dockerfile -t ep2-usuarios:local .
-docker build -f estadisticas/Dockerfile -t ep2-estadisticas:local .
+docker build -f services/usuarios/Dockerfile -t ep2-usuarios:local .
+docker build -f services/estadisticas/Dockerfile -t ep2-estadisticas:local .
 docker compose up -d --no-build --wait
 ```
+
+El contexto de ambas construcciones es la raíz (`.`), aunque los Dockerfile
+estén en `services/`. Usuarios copia además `frontend/` a `/app/frontend` y lo
+sirve desde `/` y `/static`; no se necesita un contenedor adicional para la interfaz.
+Los directorios de trabajo son `/app/services/usuarios` y `/app/services/estadisticas`.
 
 | Dirección local | Función |
 | --- | --- |
@@ -142,6 +147,18 @@ respuestas HTTP simuladas; no requieren Uvicorn ni Docker. `pytest.ini` exige
 cobertura combinada de líneas y ramas de al menos 90%. `.coveragerc` mide los
 servicios Python y genera rutas relativas para SonarQube.
 
+Para iniciar las API sin Docker desde la raíz, con el entorno ya instalado:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn services.usuarios.app.main:app --reload --port 8000
+# En otra terminal:
+.\.venv\Scripts\python.exe -m uvicorn services.estadisticas.app.main:app --reload --port 8001
+```
+
+`services/usuarios/run.bat` inicia usuarios con el mismo entorno `.venv` de la raíz.
+La configuración opcional de usuarios se lee de `services/usuarios/.env`;
+el `.env` de la raíz corresponde a Compose.
+
 | Reporte generado | Contenido |
 | --- | --- |
 | `reports/pytest.xml` | Resultados JUnit. |
@@ -172,8 +189,8 @@ las dependencias transitivas y se resolvieron para CPython 3.11 en Linux amd64:
 
 | Lock | Entorno |
 | --- | --- |
-| `backend/requirements.lock` | Usuarios, 25 paquetes incluidos pip y setuptools. |
-| `estadisticas/requirements.lock` | Estadísticas, 16 paquetes incluidos pip y setuptools. |
+| `services/usuarios/requirements.lock` | Usuarios, 25 paquetes incluidos pip y setuptools. |
+| `services/estadisticas/requirements.lock` | Estadísticas, 16 paquetes incluidos pip y setuptools. |
 | `requirements-ci.lock` | Pruebas y herramientas, 59 paquetes. |
 
 El instalador recibe también los requisitos originales. Si una actualización
@@ -184,8 +201,8 @@ desincronizada, además de la suite y las auditorías.
 Para regenerar en Linux con Python 3.11 y pip-tools:
 
 ```bash
-python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --output-file backend/requirements.lock backend/requirements.txt
-python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --output-file estadisticas/requirements.lock estadisticas/requirements.txt
+python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --output-file services/usuarios/requirements.lock services/usuarios/requirements.txt
+python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --output-file services/estadisticas/requirements.lock services/estadisticas/requirements.txt
 python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --output-file requirements-ci.lock requirements-test.txt requirements-security.txt
 ```
 
@@ -320,8 +337,9 @@ ocupado por otro servicio del equipo.
 
 | Carpeta | Contenido |
 | --- | --- |
-| `backend/` | Usuarios, interfaz en `backend/frontend/` y su Dockerfile. |
-| `estadisticas/` | Segundo microservicio y su Dockerfile. |
+| `services/usuarios/` | API de usuarios, dependencias y Dockerfile. |
+| `frontend/` | Interfaz independiente en el árbol; usuarios la sirve en `/` y `/static`. |
+| `services/estadisticas/` | API de estadísticas, dependencias y Dockerfile. |
 | `tests/` | Pruebas automatizadas. |
 | `.github/` | Pipeline y Dependabot. |
 | `devops/` | Scripts de automatización, `nginx.conf` y `sonarqube-images.json`. |

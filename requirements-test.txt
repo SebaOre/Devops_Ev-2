@@ -1,5 +1,5 @@
--r backend/requirements.txt
--r estadisticas/requirements.txt
+-r services/usuarios/requirements.txt
+-r services/estadisticas/requirements.txt
 pytest==9.2.0
 pytest-cov==7.1.0
 httpx==0.28.1

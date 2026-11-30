@@ -9,10 +9,10 @@ from sqlalchemy.pool import StaticPool
 # Se establece antes de importar la aplicacion para no abrir la base local.
 os.environ["DATABASE_URL"] = "sqlite://"
 
-from backend.app import database
-from backend.app.main import app as users_app
-from estadisticas.app import services
-from estadisticas.app.main import app as stats_app
+from services.usuarios.app import database
+from services.usuarios.app.main import app as users_app
+from services.estadisticas.app import services
+from services.estadisticas.app.main import app as stats_app
 
 
 @pytest.fixture

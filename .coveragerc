@@ -10,8 +10,8 @@ omit =
 
 [report]
 include =
-    backend/app/*
-    estadisticas/app/*
+    services/usuarios/app/*
+    services/estadisticas/app/*
 
 [xml]
 package_depth = 0

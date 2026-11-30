@@ -6,9 +6,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     DATABASE_URL=sqlite:////data/microservicio.db
 
-WORKDIR /app/backend
+WORKDIR /app/services/usuarios
 
-COPY backend/requirements.txt backend/requirements.lock ./
+COPY services/usuarios/requirements.txt services/usuarios/requirements.lock ./
 RUN python -m pip install --only-binary :all: --require-hashes \
         -r requirements.lock -r requirements.txt \
     && groupadd --gid 10001 app \
@@ -16,8 +16,8 @@ RUN python -m pip install --only-binary :all: --require-hashes \
     && mkdir /data \
     && chown app:app /data
 
-COPY backend/app ./app
-COPY backend/frontend ./frontend
+COPY services/usuarios/app ./app
+COPY frontend /app/frontend
 
 USER 10001:10001
 
@@ -29,6 +29,6 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ARG VCS_REF=local
-ARG SOURCE_URL=https://github.com/SebaOre/Devops_Ev-1
+ARG SOURCE_URL=https://github.com/SebaOre/Devops_Ev-2
 LABEL org.opencontainers.image.revision=$VCS_REF \
     org.opencontainers.image.source=$SOURCE_URL
