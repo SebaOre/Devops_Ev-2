@@ -41,16 +41,23 @@ cuenta_aws() {
 }
 
 detectar_rol() {
-  local preferido="$1"
-  shift
-  local nombre arn
-  for nombre in "$preferido" "$@"; do
-    arn="$(aws iam get-role --role-name "$nombre" --query 'Role.Arn' --output text 2>/dev/null || true)"
-    if [[ -n "$arn" && "$arn" != "None" ]]; then
-      printf '%s' "$arn"
-      return 0
-    fi
-  done
+  local patron="$1"
+  local arn
+  # Intento exacto primero (roles preexistentes con nombre fijo).
+  arn="$(aws iam get-role --role-name "$patron" --query 'Role.Arn' --output text 2>/dev/null || true)"
+  if [[ -n "$arn" && "$arn" != "None" ]]; then
+    printf '%s' "$arn"
+    return 0
+  fi
+  # Busqueda por coincidencia parcial: el Learner Lab crea roles con prefijos
+  # y sufijos variables (por ejemplo ...-LabEksClusterRole-...).
+  arn="$(aws iam list-roles \
+    --query "Roles[?contains(RoleName, '${patron}')].Arn" \
+    --output text 2>/dev/null | tr '\t' '\n' | head -n 1)"
+  if [[ -n "$arn" && "$arn" != "None" ]]; then
+    printf '%s' "$arn"
+    return 0
+  fi
   return 1
 }
 
@@ -58,13 +65,19 @@ preparar_variables() {
   requerir_comando aws
   export AWS_ACCOUNT_ID="${AWS_ACCOUNT_ID:-$(cuenta_aws)}"
   export ECR_REGISTRY="${ECR_REGISTRY:-${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com}"
-  export LAB_CLUSTER_ROLE_ARN="${LAB_CLUSTER_ROLE_ARN:-$(detectar_rol LabEksClusterRole LabRole || true)}"
-  export LAB_NODE_ROLE_ARN="${LAB_NODE_ROLE_ARN:-$(detectar_rol LabEksNodeRole LabRole || true)}"
+  export LAB_CLUSTER_ROLE_ARN="${LAB_CLUSTER_ROLE_ARN:-$(detectar_rol LabEksClusterRole)}"
+  if [[ -z "$LAB_CLUSTER_ROLE_ARN" ]]; then
+    export LAB_CLUSTER_ROLE_ARN="${LAB_CLUSTER_ROLE_ARN:-$(detectar_rol LabRole)}"
+  fi
+  export LAB_NODE_ROLE_ARN="${LAB_NODE_ROLE_ARN:-$(detectar_rol LabEksNodeRole)}"
+  if [[ -z "$LAB_NODE_ROLE_ARN" ]]; then
+    export LAB_NODE_ROLE_ARN="${LAB_NODE_ROLE_ARN:-$(detectar_rol LabRole)}"
+  fi
 
   [[ -n "$LAB_CLUSTER_ROLE_ARN" ]] \
-    || fallar "No se encontro un rol de cluster del Learner Lab (LabEksClusterRole o LabRole)."
+    || fallar "No se encontro un rol de cluster del Learner Lab."
   [[ -n "$LAB_NODE_ROLE_ARN" ]] \
-    || fallar "No se encontro un rol de nodos del Learner Lab (LabEksNodeRole o LabRole)."
+    || fallar "No se encontro un rol de nodos del Learner Lab."
 }
 
 renderizar() {
