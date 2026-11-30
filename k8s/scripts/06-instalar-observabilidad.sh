@@ -23,7 +23,7 @@ kubectl -n istio-system rollout status deployment/kiali --timeout=300s
 info "Exponiendo Kiali con un Service LoadBalancer (IE3)..."
 kubectl -n istio-system patch service kiali \
   --type merge \
-  -p '{"spec":{"type":"LoadBalancer"}}'
+  -p '{"spec":{"type":"LoadBalancer","ports":[{"name":"http","port":80,"protocol":"TCP","targetPort":20001}]}}'
 
 info "Instalando CloudWatch Container Insights (IE4)..."
 ClusterName="$CLUSTER_NAME"

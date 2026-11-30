@@ -44,8 +44,20 @@ fi
 aws eks wait nodegroup-active --cluster-name "$CLUSTER_NAME" \
   --nodegroup-name workers --region "$AWS_REGION"
 for addon in vpc-cni kube-proxy coredns metrics-server; do
-  aws eks wait addon-active --cluster-name "$CLUSTER_NAME" \
-    --addon-name "$addon" --region "$AWS_REGION"
+  # EKS puede conservar DEGRADED unos minutos despues de arrancar los nodos.
+  # El waiter de AWS lo considera terminal; aqui se espera la reconciliacion.
+  estado=""
+  for ((intento = 1; intento <= 40; intento++)); do
+    estado="$(aws eks describe-addon --cluster-name "$CLUSTER_NAME" \
+      --addon-name "$addon" --region "$AWS_REGION" --query addon.status --output text)"
+    [[ "$estado" == "ACTIVE" ]] && break
+    case "$estado" in
+      CREATING|UPDATING|DEGRADED) info "Addon $addon: $estado; esperando..." ;;
+      *) fallar "Addon $addon en estado inesperado: $estado" ;;
+    esac
+    sleep 15
+  done
+  [[ "$estado" == "ACTIVE" ]] || fallar "El addon $addon no alcanzo ACTIVE en el plazo esperado."
 done
 
 info "Nodos del cluster:"

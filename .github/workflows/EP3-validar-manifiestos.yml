@@ -78,3 +78,9 @@ jobs:
 
       - name: Validar el script de render
         run: python3 -m compileall -q k8s/scripts/verificar_entrega.py k8s/scripts/render.py
+
+      - name: Validar sintaxis de scripts Bash
+        run: |
+          for script in k8s/scripts/*.sh; do
+            bash -n "$script"
+          done
