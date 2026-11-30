@@ -1,0 +1,18 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: devops-ep3-gateway
+  namespace: devops-ep3
+  labels:
+    app.kubernetes.io/part-of: devops-ep3
+spec:
+  # Selecciona el pod del ingress gateway que instala istioctl (istio-system).
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+        - "*"

@@ -1,4 +1,4 @@
-# EP2 - Pipeline CI/CD de dos microservicios
+# EP2 y EP3 - Pipeline CI/CD y observabilidad de microservicios
 
 **Asignatura:** DOY0101, Ingeniería DevOps.
 
@@ -6,9 +6,38 @@
 
 **Documento principal para corregir la evaluación:** este README.
 
+## EP3: observabilidad con Istio, Kiali y CloudWatch
+
+La Evaluación Parcial N°3 utiliza la misma aplicación de dos microservicios y
+agrega su despliegue en Kubernetes (EKS), una malla de servicios con Istio y la
+observabilidad en dos niveles: malla con Kiali y Prometheus, e infraestructura
+con AWS CloudWatch.
+
+| Indicador | Qué se entrega | Dónde revisarlo |
+| --- | --- | --- |
+| IE1 (20%) | Clúster EKS reproducible con `eksctl` y los roles del Learner Lab. | `k8s/cluster/eksctl-cluster.yaml` |
+| IE2 (20%) | Istio con inyección de sidecars y todos los pods en `2/2`. | `k8s/apps/` y `k8s/scripts/05-desplegar-aplicacion.sh` |
+| IE3 (20%) | Kiali y Prometheus expuestos, con grafo y tráfico real. | `k8s/istio/` y `k8s/scripts/06-instalar-observabilidad.sh` |
+| IE4 (15%) | CloudWatch Container Insights, logs y dashboard. | `k8s/observability/` |
+| IE5 (15%) | Arquitectura de observabilidad documentada. | `docs/EP3_ARQUITECTURA_OBSERVABILIDAD.md` |
+| IE6 (10%) | Limpieza completa y control de costos. | `k8s/scripts/99-limpiar.sh` |
+
+Despliegue completo, en orden:
+
+```bash
+bash k8s/scripts/desplegar-todo.sh
+```
+
+La guía paso a paso, con la verificación y los problemas frecuentes, está en
+[`docs/EP3_GUIA_DESPLIEGUE.md`](docs/EP3_GUIA_DESPLIEGUE.md). Las evidencias se
+conservan en [`docs/evidencias/EP3/`](docs/evidencias/EP3/).
+
+> Las secciones numeradas 1 a 8 documentan la EP2 y se conservan como historial
+> del pipeline de integración y despliegue.
+
 ## Organización según la pauta
 
-El repositorio se agrupa en seis carpetas. La interfaz pertenece al servicio
+El repositorio se agrupa en siete carpetas. La interfaz pertenece al servicio
 de usuarios y la automatización y sus configuraciones están reunidas en `devops/`.
 
 ```text
@@ -17,7 +46,8 @@ backend/        Usuarios: código, frontend y Dockerfile              (punto 1)
 estadisticas/   Estadísticas: código y Dockerfile                    (punto 1)
 tests/          Pruebas automatizadas                               (punto 2)
 devops/         Automatización, Nginx y configuración de SonarQube   (puntos 2 a 4)
-docs/           Manual y evidencias                                  (punto 5)
+docs/           Manual, guía EP3 y evidencias                        (punto 5 y EP3)
+k8s/            Cluster EKS, Istio, Kiali y CloudWatch               (EP3)
 README.md       Informe principal                                   (punto 5)
 compose.yaml    Orquestación de los contenedores                     (punto 4)
 ```
@@ -201,6 +231,11 @@ La asistencia incluyó revisión de requisitos, modificación de código, prueba
 también incluyó interpretación de sus resultados.
 Las firmas de Git identifican la cuenta utilizada y no distinguen por sí solas
 trabajo manual y asistencia.
+
+Para la EP3 la asistencia se aplicó a la estructura de los manifiestos, los
+scripts de despliegue y la redacción técnica de la arquitectura. Las
+justificaciones, conclusiones y reflexiones individuales fueron redactadas por
+cada integrante sin asistencia, conforme a las indicaciones de la evaluación.
 
 [Conclusión del trabajo](#conclusion).
 

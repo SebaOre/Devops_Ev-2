@@ -1,5 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
+# Los scripts se ejecutan en Git Bash y deben conservar finales LF.
+*.sh text eol=lf
+
 # Conservar los bytes originales de las evidencias, incluyendo finales CRLF.
 docs/evidencias/** -text whitespace=cr-at-eol

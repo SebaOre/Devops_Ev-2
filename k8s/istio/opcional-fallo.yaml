@@ -1,0 +1,50 @@
+# Manifiesto OPCIONAL para generar errores controlados y demostrar en Kiali y
+# CloudWatch que la malla detecta anomalias (IE3 e IE4).
+#
+# No forma parte del despliegue normal. Se aplica a proposito durante una
+# ventana de observacion y luego se retira:
+#   kubectl apply -f k8s/istio/opcional-fallo.yaml
+#   kubectl delete -f k8s/istio/opcional-fallo.yaml
+#
+# Inyecta 15% de respuestas 500 y 800 ms de latencia en /stats.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: devops-ep3-fallo-controlado
+  namespace: devops-ep3
+  labels:
+    app.kubernetes.io/part-of: devops-ep3
+    uso: demostracion
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - devops-ep3-gateway
+  http:
+    - name: estadisticas-con-fallo
+      match:
+        - uri:
+            prefix: /stats
+      fault:
+        abort:
+          percentage:
+            value: 15
+          httpStatus: 500
+        delay:
+          percentage:
+            value: 10
+          fixedDelay: 800ms
+      route:
+        - destination:
+            host: estadisticas
+            port:
+              number: 8001
+    - name: usuarios
+      match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: usuarios
+            port:
+              number: 8000

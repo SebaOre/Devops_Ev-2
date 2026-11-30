@@ -13,3 +13,4 @@ reports/
 artifacts/
 tmp/
 .vscode/
+k8s/ep3.env

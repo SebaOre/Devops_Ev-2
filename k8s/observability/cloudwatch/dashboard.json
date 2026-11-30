@@ -1,0 +1,179 @@
+{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "markdown": "# EP3 - Observabilidad de infraestructura\nCluster **${CLUSTER_NAME}** - namespace **${NAMESPACE}** - region **${AWS_REGION}**\nContainer Insights: CPU, memoria, reinicios y logs de contenedores. La malla (rutas, latencias y errores HTTP) se observa en Kiali."
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 2,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "CPU de nodos (%)",
+        "region": "${AWS_REGION}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Average",
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{ContainerInsights,ClusterName,InstanceId,NodeName} MetricName=\"node_cpu_utilization\" ClusterName=\"${CLUSTER_NAME}\"', 'Average', 300)",
+              "id": "cpu_nodos"
+            }
+          ]
+        ],
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100,
+            "label": "%"
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 2,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Memoria de nodos (%)",
+        "region": "${AWS_REGION}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Average",
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{ContainerInsights,ClusterName,InstanceId,NodeName} MetricName=\"node_memory_utilization\" ClusterName=\"${CLUSTER_NAME}\"', 'Average', 300)",
+              "id": "mem_nodos"
+            }
+          ]
+        ],
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100,
+            "label": "%"
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 8,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "CPU por pod (%) - namespace ${NAMESPACE}",
+        "region": "${AWS_REGION}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Average",
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{ContainerInsights,ClusterName,Namespace,PodName} MetricName=\"pod_cpu_utilization\" Namespace=\"${NAMESPACE}\"', 'Average', 300)",
+              "id": "cpu_pods"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 8,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Memoria por pod (%) - namespace ${NAMESPACE}",
+        "region": "${AWS_REGION}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Average",
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{ContainerInsights,ClusterName,Namespace,PodName} MetricName=\"pod_memory_utilization\" Namespace=\"${NAMESPACE}\"', 'Average', 300)",
+              "id": "mem_pods"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 14,
+      "width": 12,
+      "height": 5,
+      "properties": {
+        "title": "Reinicios de contenedores",
+        "region": "${AWS_REGION}",
+        "view": "timeSeries",
+        "stacked": true,
+        "period": 300,
+        "stat": "Maximum",
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{ContainerInsights,ClusterName,Namespace,PodName} MetricName=\"pod_number_of_container_restarts\" Namespace=\"${NAMESPACE}\"', 'Maximum', 300)",
+              "id": "reinicios"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 14,
+      "width": 12,
+      "height": 5,
+      "properties": {
+        "title": "Red de nodos (bytes/s)",
+        "region": "${AWS_REGION}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Average",
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{ContainerInsights,ClusterName,InstanceId,NodeName} MetricName=\"node_network_total_bytes\" ClusterName=\"${CLUSTER_NAME}\"', 'Average', 300)",
+              "id": "red_nodos"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 19,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "title": "Ultimos logs de la aplicacion",
+        "region": "${AWS_REGION}",
+        "view": "table",
+        "query": "SOURCE '/aws/containerinsights/${CLUSTER_NAME}/application' | fields @timestamp, kubernetes.namespace_name as namespace, kubernetes.pod_name as pod, log | sort @timestamp desc | limit 50"
+      }
+    }
+  ]
+}

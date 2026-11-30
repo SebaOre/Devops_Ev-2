@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devops-ep3
+  labels:
+    app.kubernetes.io/part-of: devops-ep3
+    # Habilita la inyeccion automatica de sidecars de Istio en todos los pods
+    # del namespace (IE2).
+    istio-injection: enabled

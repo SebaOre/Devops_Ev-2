@@ -1,0 +1,43 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: devops-ep3
+  namespace: devops-ep3
+  labels:
+    app.kubernetes.io/part-of: devops-ep3
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - devops-ep3-gateway
+  http:
+    # Mismo enrutamiento que resuelve Nginx en Compose: /stats va a
+    # estadisticas y el resto a usuarios.
+    - name: estadisticas
+      match:
+        - uri:
+            prefix: /stats
+      route:
+        - destination:
+            host: estadisticas
+            port:
+              number: 8001
+      timeout: 10s
+      retries:
+        attempts: 2
+        perTryTimeout: 3s
+        retryOn: 5xx,reset,connect-failure
+    - name: usuarios
+      match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: usuarios
+            port:
+              number: 8000
+      timeout: 10s
+      retries:
+        attempts: 2
+        perTryTimeout: 3s
+        retryOn: 5xx,reset,connect-failure

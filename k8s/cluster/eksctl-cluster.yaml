@@ -1,0 +1,49 @@
+# Configuracion reproducible del cluster EKS para la EP3.
+#
+# Los valores ${...} se sustituyen con k8s/scripts/02-crear-cluster.sh a partir
+# del entorno. No se crean roles IAM nuevos: se reutilizan los del Learner Lab.
+#
+# Comprobar los roles disponibles antes de crear el cluster:
+#   aws iam list-roles --query "Roles[?contains(RoleName,'Lab')].[RoleName,Arn]" --output table
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: ${CLUSTER_NAME}
+  region: ${AWS_REGION}
+  version: "1.31"
+  tags:
+    proyecto: devops-ep3
+    asignatura: DOY0101
+    entorno: learner-lab
+
+iam:
+  # Rol existente del Learner Lab. eksctl no debe crear roles.
+  serviceRoleARN: ${LAB_CLUSTER_ROLE_ARN}
+  withOIDC: false
+
+managedNodeGroups:
+  - name: workers
+    instanceType: t3.medium
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 3
+    volumeSize: 20
+    volumeType: gp3
+    privateNetworking: false
+    labels:
+      proyecto: devops-ep3
+      rol: workers
+    tags:
+      proyecto: devops-ep3
+      asignatura: DOY0101
+    iam:
+      # Rol existente del Learner Lab para las instancias.
+      instanceRoleARN: ${LAB_NODE_ROLE_ARN}
+
+cloudWatch:
+  clusterLogging:
+    enableTypes:
+      - api
+      - audit
+      - authenticator

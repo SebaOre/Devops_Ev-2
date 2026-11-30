@@ -1,0 +1,78 @@
+name: EP3 - Validar manifiestos de Kubernetes
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+      - "feature/**"
+      - "codex/**"
+    paths:
+      - "k8s/**"
+      - ".github/workflows/EP3-validar-manifiestos.yml"
+  pull_request:
+    paths:
+      - "k8s/**"
+      - ".github/workflows/EP3-validar-manifiestos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ep3-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    name: Renderizar y validar esquemas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    env:
+      AWS_REGION: us-east-1
+      CLUSTER_NAME: devops-ep3
+      NAMESPACE: devops-ep3
+      ECR_REGISTRY: 000000000000.dkr.ecr.us-east-1.amazonaws.com
+      IMAGE_TAG: ci
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar kubeconform
+        run: |
+          curl -fsSL -o /tmp/kubeconform.tar.gz \
+            https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
+          sudo install -m 0755 /tmp/kubeconform /usr/local/bin/kubeconform
+          kubeconform -v
+
+      - name: Renderizar manifiestos
+        run: |
+          python3 k8s/scripts/render.py k8s/apps tmp/render/apps
+          python3 k8s/scripts/render.py k8s/observability/cloudwatch tmp/render/cloudwatch
+
+      - name: Construir overlays de kustomize
+        run: |
+          kubectl kustomize tmp/render/apps/overlays/ebs > tmp/render/ebs.yaml
+          kubectl kustomize tmp/render/apps/overlays/efimero > tmp/render/efimero.yaml
+
+      - name: Verificar que no queden variables sin resolver
+        run: |
+          if grep -R '\${' tmp/render/ebs.yaml tmp/render/efimero.yaml; then
+            echo "::error::Quedaron variables sin resolver en los manifiestos."
+            exit 1
+          fi
+
+      - name: Validar esquemas de Kubernetes
+        run: |
+          kubeconform -strict -summary -ignore-missing-schemas -kubernetes-version 1.31.0 \
+            tmp/render/ebs.yaml tmp/render/efimero.yaml \
+            k8s/istio k8s/observability/loadgenerator.yaml
+
+      - name: Validar el dashboard de CloudWatch
+        run: python3 -m json.tool tmp/render/cloudwatch/dashboard.json > /dev/null
+
+      - name: Validar el script de render
+        run: python3 -m compileall -q k8s/scripts/verificar_entrega.py k8s/scripts/render.py
