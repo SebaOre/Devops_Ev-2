@@ -32,6 +32,25 @@ def test_both_applications_running_with_sidecars_are_complete(monkeypatch):
     assert all(row["listos"] == "2/2" for row in rows)
 
 
+@pytest.mark.parametrize("ready", [True, False])
+def test_native_sidecars_count_towards_readiness(monkeypatch, ready):
+    items = [pod("usuarios"), pod("estadisticas")]
+    for item in items:
+        sidecar = item["status"]["containerStatuses"].pop()
+        sidecar["ready"] = ready
+        item["spec"] = {"initContainers": [
+            {"name": "istio-init"},
+            {"name": "istio-proxy", "restartPolicy": "Always"},
+        ]}
+        item["status"]["initContainerStatuses"] = [
+            {"name": "istio-init", "ready": True}, sidecar,
+        ]
+    monkeypatch.setattr(verificar_entrega, "ejecutar_json", lambda *args: {"items": items})
+    rows, complete = verificar_entrega.pods_por_estado("devops-ep3")
+    assert complete is ready
+    assert all(row["listos"] == ("2/2" if ready else "1/2") for row in rows)
+
+
 @pytest.mark.parametrize("failure", ["unready", "pending", "no_sidecar", "terminating"])
 def test_incomplete_pod_is_not_accepted(monkeypatch, failure):
     items = [pod("usuarios"), pod("estadisticas")]

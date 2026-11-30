@@ -2,6 +2,32 @@
 
 Esta carpeta conserva la evidencia de ejecucion de la evaluacion parcial 3.
 
+## Ejecucion real del 30 de noviembre de 2026
+
+Rama: `ep3/lab-deployment`. Region: `us-east-1`. Cluster: `devops-ep3`.
+Imagenes publicadas con la etiqueta `7de8254b2d11284b3ed90fa38a31e13eb97d9023`.
+
+| Comprobacion | Evidencia |
+| --- | --- |
+| Dos nodos Ready y aplicaciones con proxy en 2/2 | [Verificacion basica](verificacion-20261130-150736.json) |
+| Interfaz, Swagger, salud, CRUD y estadisticas por la entrada publica; Kiali accesible | [Pruebas HTTP](2026-11-30/funcionamiento.json) |
+| Grafo de Kiali, series Prometheus, CPU/memoria de nodos y pods y eventos de logs | [Observabilidad antes del fallo](2026-11-30/observabilidad-antes-del-fallo.json) |
+| Fallo temporal: 25 HTTP 500 de 160 solicitudes; ruta restaurada y 40 HTTP 200 posteriores | [Prueba controlada](2026-11-30/fallo-controlado.json) |
+| Grafico generado por la API de CloudWatch con metricas reales | [CPU y memoria](2026-11-30/cloudwatch-metricas-antes-del-fallo.png) |
+
+Se reutilizo `LabRole` para los nodos despues de comprobar sus permisos. El
+laboratorio rechazo adjuntar nuevas politicas al rol especifico de nodos.
+El diagnostico `2026-11-30/diagnostico-verificador-sidecars-nativos.json`
+corresponde a una version del verificador que no contaba los sidecars nativos
+de Istio: ese defecto se corrigio y la verificacion posterior aprobo. No es una
+evidencia de entrega aprobada.
+
+**Pendiente:** capturas de la interfaz de Kiali y de la consola, analisis y textos
+del equipo, y la limpieza verificable del indicador IE6. Los recursos siguen
+activos y consumen saldo del laboratorio. SQLite usa `emptyDir` en esta
+demostracion; sus datos se pierden al recrear el pod de usuarios.
+El grafico de CloudWatch se obtuvo por API; no se presenta como captura del navegador.
+
 ## Generadas por los scripts
 
 | Archivo | Origen |

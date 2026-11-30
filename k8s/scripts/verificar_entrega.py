@@ -58,7 +58,17 @@ def pods_por_estado(namespace: str) -> tuple[list[dict], bool]:
     for item in items:
         nombre = item.get("metadata", {}).get("name", "?")
         estado = item.get("status", {}).get("phase", "?")
-        contenedores = item.get("status", {}).get("containerStatuses") or []
+        contenedores = list(item.get("status", {}).get("containerStatuses") or [])
+        # Los sidecars nativos de Kubernetes aparecen como initContainers con
+        # restartPolicy Always, y tambien cuentan en la columna READY de kubectl.
+        sidecars_nativos = {
+            c.get("name") for c in item.get("spec", {}).get("initContainers", [])
+            if c.get("restartPolicy") == "Always"
+        }
+        contenedores.extend(
+            c for c in item.get("status", {}).get("initContainerStatuses", [])
+            if c.get("name") in sidecars_nativos
+        )
         listos = sum(1 for c in contenedores if c.get("ready"))
         total = len(contenedores)
         reinicios = sum(int(c.get("restartCount", 0)) for c in contenedores)

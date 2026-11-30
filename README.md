@@ -13,6 +13,14 @@ agrega su despliegue en Kubernetes (EKS), una malla de servicios con Istio y la
 observabilidad en dos niveles: malla con Kiali y Prometheus, e infraestructura
 con AWS CloudWatch.
 
+**Ejecucion verificada el 30 de noviembre de 2026:** EKS 1.36 activo con dos
+nodos Ready; usuarios, dos replicas de estadisticas y el generador de trafico
+con proxies en `2/2`; Kiali y Prometheus operativos; metricas y logs recibidos
+en CloudWatch. Se comprobaron las rutas publicas y un fallo temporal con
+restauracion posterior. Las [evidencias de esta ejecucion](docs/evidencias/EP3/LEEME.md)
+describen su alcance y limitaciones. Las capturas, los textos del equipo y la
+limpieza IE6 siguen pendientes; el entorno permanece activo en el laboratorio.
+
 | Indicador | Qué se entrega | Dónde revisarlo |
 | --- | --- | --- |
 | IE1 (20%) | Clúster EKS reproducible con `eksctl` y los roles del Learner Lab. | `k8s/cluster/eksctl-cluster.yaml` |
